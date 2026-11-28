@@ -68,6 +68,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
           },
           %{
             title: "Sponsors",
+            # TODO: needs changes when implemented
             url: "/sponsors",
             enabled: false
           },
