@@ -1,0 +1,79 @@
+:root {
+  --gradient-radial-accent: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-accent) 30%, transparent),
+    color-mix(in srgb, var(--color-accent) 10%, transparent)
+  );
+}
+
+/* Hover glow reutilizável para o Softer e outros botões */
+.safira-button--radial-glow:hover:not(:disabled):not(:active) {
+  background-image: var(--gradient-radial-accent);
+}
+
+.safira-button--radial-glow:active {
+  background-image: none;
+}
+
+/* Gradiente de fundo: do azul escuro para o azul elétrico */
+.safira-button--blue-gradient,
+.safira-gradient-blue {
+  background-image: linear-gradient(180deg, var(--color-blue-landing-dark), var(--color-blue-landing));
+}
+
+/* Borda em gradiente: do azul escuro para o azul elétrico */
+.safira-button--blue-gradient-border {
+  background-image:
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(180deg, var(--color-blue-landing-dark), var(--color-blue-landing));
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
+.safira-button--blue-gradient-border:hover:not(:disabled) {
+  background-image:
+    var(--gradient-radial-accent),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(180deg, var(--color-blue-landing-dark), var(--color-blue-landing));
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+}
+
+.safira-button--blue-gradient-border:active:not(:disabled) {
+  background-image:
+    linear-gradient(180deg, var(--color-blue-landing-dark), var(--color-blue-landing)),
+    linear-gradient(180deg, var(--color-blue-landing-dark), var(--color-blue-landing));
+}
+
+.safira-button--highlight {
+  background-image:
+    radial-gradient(ellipse at 18% 22%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 38%),
+    radial-gradient(ellipse at 82% 78%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 42%),
+    linear-gradient(110deg, var(--color-blue-landing) 0%, var(--color-accent) 25%, var(--color-blue-landing) 50%, var(--color-accent) 75%, var(--color-blue-landing) 100%);
+  background-size: 220% 220%, 220% 220%, 300% 100%;
+  background-position: 0% 50%, 100% 50%, 0% 50%;
+  animation: safira-highlight-gradient 7s ease-in-out infinite alternate;
+  transition: background-color 300ms ease, filter 300ms ease;
+}
+
+.safira-button--highlight:hover:not(:disabled) {
+  background-image:
+    linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 40%)),
+    radial-gradient(ellipse at 18% 22%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 38%),
+    radial-gradient(ellipse at 82% 78%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 42%),
+    linear-gradient(110deg, var(--color-blue-landing) 0%, var(--color-accent) 25%, var(--color-blue-landing) 50%, var(--color-accent) 75%, var(--color-blue-landing) 100%);
+  filter: saturate(1.2);
+}
+
+.safira-button--highlight:disabled {
+  animation-play-state: paused;
+}
+
+@keyframes safira-highlight-gradient {
+  from {
+    background-position: 0% 50%, 100% 50%, 0% 50%;
+  }
+  to {
+    background-position: 100% 50%, 0% 50%, 100% 50%;
+  }
+}
