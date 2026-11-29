@@ -1,32 +1,42 @@
-<div class="py-12.5 px-10 md:px-15">
-  <div class="relative z-20 flex flex-col justify-between py-20 lg:h-3/4">
-    <div class="font-pixel uppercase relative z-50 font-bold animate-slide-in">
-      <h5 class="text-accent text-2xl">
+<div class="pb-12.5">
+  <div class="relative w-full min-h-112 md:min-h-140 flex flex-col items-center justify-center px-10 md:px-15 overflow-hidden">
+    <img
+      src={~p"/images/team-photo.svg"}
+      alt="SEI Team"
+      class="absolute inset-0 w-full h-full object-cover object-center z-0"
+    />
+
+    <div class="absolute inset-0 bg-linear-to-b from-black/30 via-black/10 to-black z-10"></div>
+
+    <div class="relative z-20 flex flex-col items-center font-pixel font-bold animate-slide-in gap-6 text-center mt-12">
+      <h5 class="font-pixel text-white font-light text-5xl">
         {gettext("Team")}
       </h5>
-      <h1 class="font-pixel uppercase mb-4 select-none text-4xl font-bold lg:text-8xl">
-        {gettext("CeSIUM has teamed up with the best team possible.")}
+      <h1 class="font-mono text-white select-none text-sm md:text-base font-light max-w-xl">
+        {gettext("Meet the people backstage who are organizing SEI this year.")}
       </h1>
     </div>
-    <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-x-32 gap-y-8">
-      <div class="mt-8">
-        <h2 class="text-4xl mb-4 font-pixel text-white uppercase font-semibold">
-          {gettext("Organization")}
-        </h2>
-        <p class="text-lg">
-          {gettext(
-            "They walk around, full of work, gathering speakers, attracting partners and giving their imagination wings, all for this to be your favorite week."
-          )}
-        </p>
-      </div>
-      <%= for {team, index} <- Enum.with_index(Enum.sort_by(@teams, & &1.priority)) do %>
-        <%= if index == 3 do %>
-          <div class="hidden lg:flex items-center justify-center my-8">
-            <img src="/images/sei-logo.svg" class="w-1/2" />
-          </div>
+  </div>
+  <div class="px-10 md:px-15">
+    <div class="relative z-20 flex flex-col lg:h-3/4">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <%= for {team, index} <- Enum.with_index(Enum.sort_by(@teams, & &1.priority)) do %>
+          <.team team_name={team.name} members={team.team_members} />
         <% end %>
-        <.team team_name={team.name} members={team.team_members} />
-      <% end %>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-4 text-center text-white px-4 mt-16">
+      <img
+        src={~p"/images/sei-cesium-collab.svg"}
+        alt="SEI x CeSIUM"
+      />
+      <p class="font-pixel text-3xl sm:text-4xl font-normal">
+        This is a team you can trust.
+      </p>
+      <p class="font-mono text-sm sm:text-base font-light max-w-3xl leading-relaxed text-neutral-300">
+        SEI is organized by CeSIUM, the student association for Software Engineering at University of Minho. If you’re curious about us, check our website out and discover all the other things we do.
+      </p>
     </div>
   </div>
 </div>

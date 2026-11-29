@@ -9,9 +9,9 @@ defmodule SafiraWeb.Teamcomponent do
 
   def team(assigns) do
     ~H"""
-    <div class="text-left my-8">
-      <h2 class="text-lg font-pixel uppercase text-white mb-2 font-bold">{@team_name}</h2>
-      <div class="grid grid-cols-3 gap-8">
+    <div class="text-left">
+      <h2 class="text-2xl font-pixel-grid text-white font-light mb-4">{@team_name}</h2>
+      <div class="grid grid-cols-3 mb-10">
         <div :for={member <- @members} class="flex flex-col items-start">
           <img
             src={
@@ -20,10 +20,11 @@ defmodule SafiraWeb.Teamcomponent do
                 else: "/images/team/placeholder.png"
             }
             alt={"#{member.name}'s photo"}
-            width="210"
-            height="210"
+            width="188"
+            height="220"
           />
-          <p class="font-pixel text-md text-white uppercase mb-8 font-bold">{member.name}</p>
+          <p class="font-pixel-grid text-lg text-white font-regular mb-1">{member.name}</p>
+          <p class="font-pixel-grid text-sm text-white/50 font-regular">{@team_name}</p>
         </div>
       </div>
     </div>
