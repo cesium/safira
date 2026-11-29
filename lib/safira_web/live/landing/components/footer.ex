@@ -3,88 +3,125 @@ defmodule SafiraWeb.Landing.Components.Footer do
   Footer component.
   """
   use SafiraWeb, :component
-  import SafiraWeb.Landing.Components.Socials
+  import SafiraWeb.Landing.Components.{Overlay, Socials}
 
   alias Safira.Event
 
-  slot :tip, required: false
-
   def footer(assigns) do
     ~H"""
-    <footer class="xl:px-[15rem] md:px-[8rem] px-[2.5rem]">
-      <div class="flex flex-col justify-between gap-16 py-10 lg:flex-row items-center">
-        <div class="flex select-none items-start justify-center lg:justify-start">
-          <img src="/images/sei-logo.svg" width={100} height={100} alt="SEI Logo" />
-          <p class="pl-6 text-white font-semibold lg:flex-1">
-            Semana da <br /> Engenharia <br /> Informática
-          </p>
-        </div>
-        <div class="flex-2">
-          <div class="grid lg:grid-flow-col lg:auto-rows-max gap-8 grid-cols-1 lg:grid-rows-2 select-none justify-items-center whitespace-nowrap font-iregular text-sm text-white">
-            <%= for {link, idx} <- Enum.with_index(footer_links()) do %>
-              <!-- In order to properly align links to the right, if there are an odd number of links
-                   enabled we need to add a fake cell to the grid in order to create space on the left
-                   side of the row and fil it. Otherwise, the links would be left aligned -->
-              <div :if={idx == 1 and rem(length(footer_links()), 2) == 1} class="hidden lg:block">
-              </div>
-              <.link href={link.url} class="block w-full hover:underline text-center lg:text-right">
-                {link.title}
-              </.link>
-            <% end %>
+    <.overlay fade={:out}>
+      <footer class="relative flex min-h-95 flex-col justify-start px-10 md:px-15">
+        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 py-10 ">
+          <div class="flex col-span-2 lg:col-span-1 justify-center select-none items-start gap-4">
+            <img
+              src="/images/sei-logo.svg"
+              width={100}
+              height={100}
+              alt="SEI Logo"
+              class="w-24 md:w-28 h-auto shrink-0"
+            />
+            <div class="flex flex-col">
+              <p class="text-white font-regular  font-pixel lg:flex-1">
+                Semana da <br /> Engenharia <br /> Informática
+              </p>
+              <p class="text-white font-pixel-grid">2027</p>
+            </div>
           </div>
-          <div class="flex justify-center lg:justify-end">
-            <div class="pt-10 lg:pt-5 text-white lg:mt-0">
+
+          <div class="font-geist">
+            <p class="text-white font-medium mb-2 lext-lg ">Find us</p>
+            <div class="flex flex-col">
               <.socials />
             </div>
           </div>
+          <%= for {group, _group_idx} <- Enum.with_index(footer_groups()) do %>
+            <div class="font-geist">
+              <p class="text-white font-light mb-2 text-lg">{group.title}</p>
+              <%= for {link, _link_idx} <- Enum.with_index(group.links) do %>
+                <.link href={link.url} class="block w-full hover:underline text-left mb-2 text-sm">
+                  {link.title}
+                </.link>
+              <% end %>
+            </div>
+          <% end %>
         </div>
-      </div>
-      <div
-        :if={@tip != []}
-        class="hidden lg:flex flex-col items-center w-full justify-center absolute bottom-0 left-0 overflow-clip pointer-events-none"
-      >
-        <div class="group flex flex-col items-center justify-center pointer-events-auto">
-          <p class="bg-white text-black text-center p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
-            {render_slot(@tip)}
-          </p>
-          <img
-            src={~p"/images/star-struck-void.svg"}
-            class="w-32 h-32 translate-y-11 group-hover:translate-y-6 transition-transform"
-          />
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </.overlay>
     """
   end
 
-  defp footer_links do
+  defp footer_groups do
     [
       %{
-        title: "Previous Edition",
-        url: "https://2024.seium.org/",
-        enabled: true
+        title: "Event",
+        links: [
+          %{title: "Homepage", url: ~p"/", enabled: true},
+          %{
+            title: "Schedule",
+            url: ~p"/schedule",
+            enabled: Event.get_feature_flag!("schedule_enabled")
+          },
+          %{
+            title: "Speakers",
+            url: ~p"/speakers",
+            enabled: Event.get_feature_flag!("speakers_enabled")
+          },
+          %{
+            title: "Sponsors",
+            # TODO: needs changes when implemented
+            url: "/sponsors",
+            enabled: false
+          },
+          %{
+            title: "Challenges",
+            url: ~p"/challenges",
+            enabled: Event.get_feature_flag!("challenges_enabled")
+          }
+        ]
       },
       %{
-        title: "Report a Problem",
-        url: "https://cesium.link/f/safira-bugs",
-        enabled: true
+        title: "Information",
+        links: [
+          %{title: "Team", url: ~p"/team", enabled: Event.get_feature_flag!("team_enabled")},
+          %{
+            title: "Info & Help",
+            url: ~p"/faqs",
+            enabled: Event.get_feature_flag!("faqs_enabled")
+          },
+          %{
+            title: "General Regulation",
+            url: "/docs/regulation.pdf",
+            enabled: Event.get_feature_flag!("general_regulation_enabled")
+          },
+          %{
+            title: "Survival Guide",
+            url: "/docs/survival-guide.pdf",
+            enabled: Event.get_feature_flag!("survival_guide_enabled")
+          },
+          %{title: "Privacy Policy", url: "/docs/privacy_policy.pdf", enabled: true},
+          %{title: "Previous Edition (SEI '25)", url: "https://2025.seium.org/", enabled: true}
+        ]
       },
       %{
-        title: "Survival Guide",
-        url: "/docs/survival-guide.pdf",
-        enabled: Event.get_feature_flag!("survival_guide_enabled")
-      },
-      %{
-        title: "General Regulation",
-        url: "/docs/regulation.pdf",
-        enabled: Event.get_feature_flag!("general_regulation_enabled")
-      },
-      %{
-        title: "Privacy Policy",
-        url: "/docs/privacy_policy.pdf",
-        enabled: true
+        title: "Interaction",
+        links: [
+          %{
+            title: "App",
+            url: ~p"/app",
+            enabled: Event.get_feature_flag("login_enabled")
+          },
+          %{
+            title: "Report a Problem",
+            url: "https://cesium.link/f/safira-bugs",
+            enabled: true
+          }
+        ]
       }
     ]
-    |> Enum.filter(fn x -> x.enabled end)
+    |> Enum.map(fn group ->
+      Map.update!(group, :links, fn links ->
+        Enum.filter(links, & &1.enabled)
+      end)
+    end)
   end
 end
