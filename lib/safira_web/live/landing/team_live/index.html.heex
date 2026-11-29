@@ -19,9 +19,9 @@
   </div>
   <div class="px-10 md:px-15">
     <div class="relative z-20 flex flex-col lg:h-3/4">
-      <div class="grid grid-cols-1 lg:grid-cols-2">
-        <%= for {team, index} <- Enum.with_index(Enum.sort_by(@teams, & &1.priority)) do %>
-          <.team team_name={team.name} members={team.team_members} />
+      <div class="grid grid-cols-3 gap-2 md:grid-cols-6">
+        <%= for team <- Enum.sort_by(@teams, & &1.priority), {member, index} <- Enum.with_index(team.team_members) do %>
+          <.team_member member={member} team_name={team.name} show_heading={index == 0} />
         <% end %>
       </div>
     </div>
