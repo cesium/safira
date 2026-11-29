@@ -29,10 +29,10 @@ defmodule SafiraWeb.Teamcomponent do
           class="absolute inset-0 size-full object-cover"
         />
         <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/35 to-transparent px-2.5 pb-2.5 lg:px-5 lg:pb-5 pt-10">
-          <p class="font-pixel-grid text-base md:text-xl text-white font-semibold">
+          <p class="font-pixel-grid text-xs sm:text-sm lg:text-xl text-white font-semibold leading-tight">
             {@member.name}
           </p>
-          <p class="font-pixel-grid text-sm md:text-base text-white/70 font-regular mt-1">
+          <p class="hidden lg:block font-pixel-grid text-xs lg:text-base text-white/70 font-regular mt-1">
             {@team_name}
           </p>
         </div>
