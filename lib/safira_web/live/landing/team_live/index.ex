@@ -12,7 +12,11 @@ defmodule SafiraWeb.Landing.TeamLive.Index do
 
     sorted_teams =
       Enum.map(teams, fn team ->
-        %{team | team_members: Enum.sort_by(team.team_members, & &1.name)}
+        %{
+          team
+          | name: translate_team_name(team.name),
+            team_members: Enum.sort_by(team.team_members, & &1.name)
+        }
       end)
 
     {:ok,
@@ -20,4 +24,14 @@ defmodule SafiraWeb.Landing.TeamLive.Index do
      |> assign(teams: sorted_teams)
      |> assign(:current_page, :team)}
   end
+
+  defp translate_team_name("Organization"), do: gettext("Organization")
+  defp translate_team_name("Technology"), do: gettext("Technology")
+  defp translate_team_name("Design"), do: gettext("Design")
+  defp translate_team_name("Communication"), do: gettext("Communication")
+  defp translate_team_name("Program"), do: gettext("Program")
+  defp translate_team_name("Sponsorships"), do: gettext("Sponsorships")
+  defp translate_team_name("Entertainment"), do: gettext("Entertainment")
+  defp translate_team_name("Logistics"), do: gettext("Logistics")
+  defp translate_team_name(name), do: name
 end

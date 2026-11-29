@@ -2,7 +2,7 @@
   <div class="relative w-full min-h-112 md:min-h-140 flex flex-col items-center justify-center px-10 md:px-15 overflow-hidden">
     <img
       src={~p"/images/team-photo.svg"}
-      alt="SEI Team"
+      alt={gettext("SEI Team")}
       class="absolute inset-0 w-full h-full object-cover object-center z-0"
     />
 
@@ -29,13 +29,13 @@
     <div class="flex flex-col items-center gap-4 text-center text-white px-4 mt-16">
       <img
         src={~p"/images/sei-cesium-collab.svg"}
-        alt="SEI x CeSIUM"
+        alt={gettext("SEI x CeSIUM")}
       />
       <p class="font-pixel text-3xl sm:text-4xl font-normal">
-        This is a team you can trust.
+        {gettext("This is a team you can trust.")}
       </p>
       <p class="font-mono text-sm sm:text-base font-light max-w-3xl leading-relaxed text-neutral-300">
-        SEI is organized by CeSIUM, the student association for Software Engineering at University of Minho. If you’re curious about us, check our website out and discover all the other things we do.
+        {gettext("SEI is organized by CeSIUM, the student association for Software Engineering at University of Minho. If you’re curious about us, check our website out and discover all the other things we do.")}
       </p>
     </div>
   </div>
