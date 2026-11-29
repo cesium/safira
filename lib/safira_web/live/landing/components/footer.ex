@@ -11,7 +11,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
     ~H"""
     <.overlay fade={:out}>
       <footer class="relative flex min-h-95 flex-col justify-start px-10 md:px-15">
-        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start gap-16 py-10">
+        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 py-10 ">
           <div class="flex col-span-2 lg:col-span-1 justify-center select-none items-start gap-4">
             <img
               src="/images/sei-logo.svg"
@@ -21,22 +21,22 @@ defmodule SafiraWeb.Landing.Components.Footer do
               class="w-24 md:w-28 h-auto shrink-0"
             />
             <div class="flex flex-col">
-              <p class="text-white font-semibold lg:flex-1">
+              <p class="text-white font-regular  font-pixel lg:flex-1">
                 Semana da <br /> Engenharia <br /> Informática
               </p>
-              <p class="text-white">2027</p>
+              <p class="text-white font-pixel-grid">2027</p>
             </div>
           </div>
 
           <div class="font-geist">
-            <p class="text-white font-semibold mb-2 ">Find us</p>
+            <p class="text-white font-medium mb-2 lext-lg ">Find us</p>
             <div class="flex flex-col">
               <.socials />
             </div>
           </div>
           <%= for {group, _group_idx} <- Enum.with_index(footer_groups()) do %>
             <div class="font-geist">
-              <p class="text-white font-semibold mb-2">{group.title}</p>
+              <p class="text-white font-light mb-2 text-lg">{group.title}</p>
               <%= for {link, _link_idx} <- Enum.with_index(group.links) do %>
                 <.link href={link.url} class="block w-full hover:underline text-left mb-2 text-sm">
                   {link.title}
