@@ -5,7 +5,12 @@
     </div>
 
     <div class="mx-auto lg:mx-0 w-full sm:w-fit lg:ml-auto">
-      <.search_bar />
+      <.search_bar
+        name="badge_search"
+        value={@search_query}
+        placeholder={gettext("Search for badges")}
+        event="update-search"
+      />
     </div>
   </div>
 
@@ -15,7 +20,7 @@
       phx-update="stream"
       phx-viewport-bottom={@badges_has_more && "load-more-badges"}
       class={[
-        "grid grid-cols-1 gap-x-10 gap-y-5 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
+        "grid grid-cols-2 gap-x-10 gap-y-5 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
         @badges_has_more && "pb-50"
       ]}
     >

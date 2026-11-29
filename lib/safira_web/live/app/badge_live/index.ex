@@ -6,7 +6,7 @@ defmodule SafiraWeb.App.BadgeLive.Index do
   import SafiraWeb.Components.Badge
   import SafiraWeb.Components.SearchBar
 
-  @badge_page_size 18
+  @badge_page_size 36
 
   @impl true
   def mount(_params, _session, socket) do
@@ -14,36 +14,25 @@ defmodule SafiraWeb.App.BadgeLive.Index do
       Contest.subscribe_to_attendee_redeems_update(socket.assigns.current_user.attendee.id)
     end
 
-    {:ok, attendee_redeems, next_cursor, has_more} =
-      Contest.list_attendee_badgedex_badges(
-        socket.assigns.current_user.attendee.id,
-        "",
-        false,
-        limit: @badge_page_size
-      )
+    socket =
+      socket
+      |> assign(:current_page, :badges)
+      |> assign(:selection, :all)
+      |> assign(:search_query, "")
+      |> assign(:badges_page, 0)
+      |> assign(:badges_has_more, true)
+      |> stream(:badges, [])
 
-    {:ok,
-     socket
-     |> assign(:current_page, :badges)
-     |> assign(:selection, :all)
-     |> stream(:badges, attendee_redeems)
-     |> assign(:search_query, "")
-     |> assign(:badges_cursor, next_cursor)
-     |> assign(:badges_has_more, has_more)
-     |> assign(:loading_more_badges, false)}
+    {:ok, load_badges(socket, 1, reset: true)}
   end
 
   @impl true
-  def handle_event("set-selection", %{"selection" => "all"}, socket) do
-    socket
-    |> assign(:selection, :all)
-    |> reload_badges()
-  end
-
-  def handle_event("set-selection", %{"selection" => "redeemed"}, socket) do
-    socket
-    |> assign(:selection, :redeemed)
-    |> reload_badges()
+  def handle_event("set-selection", %{"selection" => selection}, socket)
+      when selection in ["all", "redeemed"] do
+    {:noreply,
+     socket
+     |> assign(:selection, String.to_existing_atom(selection))
+     |> load_badges(1, reset: true)}
   end
 
   def handle_event("set-selection", _, socket) do
@@ -51,19 +40,14 @@ defmodule SafiraWeb.App.BadgeLive.Index do
   end
 
   def handle_event("update-search", %{"badge_search" => search_term}, socket) do
-    socket
-    |> assign(:search_query, search_term)
-    |> reload_badges()
+    {:noreply,
+     socket
+     |> assign(:search_query, String.trim(search_term))
+     |> load_badges(1, reset: true)}
   end
 
   def handle_event("load-more-badges", _, socket) do
-    if socket.assigns.badges_has_more and not socket.assigns.loading_more_badges do
-      socket
-      |> assign(:loading_more_badges, true)
-      |> load_more_badges()
-    else
-      {:noreply, socket}
-    end
+    {:noreply, load_badges(socket, socket.assigns.badges_page + 1, at: -1)}
   end
 
   @impl true
@@ -74,44 +58,33 @@ defmodule SafiraWeb.App.BadgeLive.Index do
      |> stream_insert(:badges, Map.put(redeem.badge, :redeemed_at, redeem.inserted_at), at: 0)}
   end
 
-  defp reload_badges(socket) do
+  defp load_badges(socket, page, stream_opts) do
     attendee_id = socket.assigns.current_user.attendee.id
     only_owned = socket.assigns.selection == :redeemed
 
     case Contest.list_attendee_badgedex_badges(
            attendee_id,
-           socket.assigns.search_query,
-           only_owned,
-           limit: @badge_page_size
+           badges_params(page, socket.assigns.search_query),
+           only_owned
          ) do
-      {:ok, badges, next_cursor, has_more} ->
-        {:noreply,
-         socket
-         |> stream(:badges, badges, reset: true)
-         |> assign(:badges_cursor, next_cursor)
-         |> assign(:badges_has_more, has_more)
-         |> assign(:loading_more_badges, false)}
+      {:ok, {badges, meta}} ->
+        socket
+        |> stream(:badges, badges, stream_opts)
+        |> assign(:badges_page, page)
+        |> assign(:badges_has_more, meta.has_next_page?)
+
+      {:error, _meta} ->
+        assign(socket, :badges_has_more, false)
     end
   end
 
-  defp load_more_badges(socket) do
-    attendee_id = socket.assigns.current_user.attendee.id
-    only_owned = socket.assigns.selection == :redeemed
+  defp badges_params(page, search_query) do
+    params = %{page: page, page_size: @badge_page_size}
 
-    case Contest.list_attendee_badgedex_badges(
-           attendee_id,
-           socket.assigns.search_query,
-           only_owned,
-           limit: @badge_page_size,
-           after: socket.assigns.badges_cursor
-         ) do
-      {:ok, badges, next_cursor, has_more} ->
-        {:noreply,
-         socket
-         |> stream(:badges, badges, at: -1)
-         |> assign(:badges_cursor, next_cursor)
-         |> assign(:badges_has_more, has_more)
-         |> assign(:loading_more_badges, false)}
+    if search_query == "" do
+      params
+    else
+      Map.put(params, :filters, [%{field: :name, op: :ilike_and, value: search_query}])
     end
   end
 end
