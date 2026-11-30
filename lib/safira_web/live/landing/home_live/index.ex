@@ -3,7 +3,15 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
   use SafiraWeb, :landing_view
 
   import SafiraWeb.Landing.Components.Overlay
-  import SafiraWeb.Landing.HomeLive.Components.{Hero, Partners, Pitch, Sponsors, Speakers}
+
+  import SafiraWeb.Landing.HomeLive.Components.{
+    Hero,
+    Partners,
+    Pitch,
+    Sponsors,
+    Speakers,
+    InfoSection
+  }
 
   alias Safira.{Activities, Event}
 
