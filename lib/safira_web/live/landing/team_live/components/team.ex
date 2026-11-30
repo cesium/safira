@@ -11,8 +11,11 @@ defmodule SafiraWeb.Teamcomponent do
   def team_member(assigns) do
     ~H"""
     <div>
-      <div class="h-10 mb-3 mt-2">
-        <h2 :if={@show_heading} class="text-xl md:text-3xl font-pixel-grid text-white font-light">
+      <div class="h-10 mt-1 mb-1">
+        <h2
+          :if={@show_heading}
+          class="text-base sm:text-lg lg:text-3xl font-pixel-grid text-white font-light"
+        >
           {@team_name}
         </h2>
       </div>
