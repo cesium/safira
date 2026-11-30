@@ -15,26 +15,42 @@ defmodule SafiraWeb.Sponsor.HomeLive.Components.Attendee do
 
   def attendee(assigns) do
     ~H"""
-    <li id={@id} class="block py-4 md:px-4 text-center">
-      <div class="px-4">
-        <div class="m-auto w-fit">
-          <.avatar size={:lg} handle={@handle} src={@image} />
-        </div>
-        <div class="flex flex-row gap-1.5 justify-center items-center mt-2">
-          <p class="text-center text-sm line-clamp-2">
-            {short_name(@name)}
-          </p>
-          <.link
-            :if={not is_nil(@cv)}
-            href={@cv}
-            target="_blank"
-            class="hover:text-accent underline text-sm shrink-0"
-            title={gettext("Download CV")}
-            aria-label={gettext("Download CV")}
-          >
-            <.icon name="hero-document-arrow-down" class="w-5 h-5 mb-0.5" />
-          </.link>
-        </div>
+    <li
+      id={@id}
+      class="rounded-2xl border border-lightShade bg-light p-3 text-center"
+    >
+      <div class="mx-auto w-fit">
+        <.avatar size={:lg} handle={@handle} src={@image} />
+      </div>
+
+      <p class="mt-3 font-semibold text-dark dark:text-light">
+        {short_name(@name)}
+      </p>
+
+      <p class="text-sm text-darkMuted dark:text-lightMuted">
+        @{String.trim_leading(@handle, "@")}
+      </p>
+
+      <div class="my-3 border-t border-lightShade dark:border-darkShade"></div>
+      <div class="h-8">
+        <.link
+          :if={not is_nil(@cv)}
+          href={@cv}
+          target="_blank"
+          class="flex h-full w-full items-center justify-center gap-2 rounded-lg border border-lightShade bg-lightShade/30 px-4 font-semibold text-sm hover:bg-lightShade/60"
+          title={gettext("Download CV")}
+          aria-label={gettext("Download CV")}
+        >
+          <.icon name="hero-document-arrow-down" class="h-5 w-5" />
+          <span>{gettext("Download CV")}</span>
+        </.link>
+
+        <p
+          :if={is_nil(@cv)}
+          class="flex h-full w-full items-center justify-center rounded-lg  px-4 text-sm text-darkMuted dark:text-lightMuted"
+        >
+          {gettext("No CV uploaded")}
+        </p>
       </div>
     </li>
     """

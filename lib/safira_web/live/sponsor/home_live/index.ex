@@ -5,7 +5,6 @@ defmodule SafiraWeb.Sponsor.HomeLive.Index do
   alias Safira.Contest
 
   import SafiraWeb.Sponsor.HomeLive.Components.Attendee
-  import SafiraWeb.Components.Forms
   import SafiraWeb.Components.Table
   import SafiraWeb.Components.TableSearch
 
@@ -33,7 +32,6 @@ defmodule SafiraWeb.Sponsor.HomeLive.Index do
          |> assign(:meta, meta)
          |> assign(:params, params)
          |> assign(:all, all_active)
-         |> assign(:form, to_form(%{"all" => all_active}))
          |> stream(:users, users, reset: true)}
 
       {:error, _reason} ->
@@ -42,22 +40,6 @@ defmodule SafiraWeb.Sponsor.HomeLive.Index do
          |> put_flash(:error, gettext("Invalid search parameters"))
          |> push_patch(to: ~p"/sponsor")}
     end
-  end
-
-  @impl true
-  def handle_event("validate", %{"all" => all}, socket) do
-    new_params =
-      socket.assigns.params
-      |> Map.delete("page")
-
-    new_params =
-      if string_to_bool(all) do
-        Map.put(new_params, "all", "true")
-      else
-        Map.delete(new_params, "all")
-      end
-
-    {:noreply, push_patch(socket, to: ~p"/sponsor?#{new_params}")}
   end
 
   defp list_users(false, nil, _),
