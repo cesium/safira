@@ -2,7 +2,7 @@ defmodule SafiraWeb.Landing.TeamLive.Index do
   use SafiraWeb, :landing_view
 
   alias Safira.Teams
-  import SafiraWeb.Teamcomponent
+  import SafiraWeb.TeamMembercomponent
 
   on_mount {SafiraWeb.VerifyFeatureFlag, "team_enabled"}
 

@@ -1,4 +1,4 @@
-defmodule SafiraWeb.Teamcomponent do
+defmodule SafiraWeb.TeamMembercomponent do
   @moduledoc """
   Team member card component.
   """
