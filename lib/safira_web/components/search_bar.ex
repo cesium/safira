@@ -14,7 +14,7 @@ defmodule SafiraWeb.Components.SearchBar do
     <form
       phx-change={@event}
       phx-submit={@event}
-      class="flex items-center gap-1 bg-light/5 rounded-4xl px-3 border"
+      class="flex items-center gap-1 bg-light/5 rounded-4xl px-3 border-2"
     >
       <.icon name="hero-magnifying-glass" class="h-5 w-5" />
       <input
