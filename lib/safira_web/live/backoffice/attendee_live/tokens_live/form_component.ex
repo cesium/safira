@@ -130,7 +130,7 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
       {:ok, _attendee} ->
         {:noreply, socket |> push_navigate(to: socket.assigns.patch)}
 
-      {:error, %Ecto.Changeset{} = changeset} ->
+      {:error, _, %Ecto.Changeset{} = changeset, _} ->
         {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
     end
   end

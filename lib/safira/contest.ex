@@ -881,7 +881,7 @@ defmodule Safira.Contest do
     Multi.new()
     |> Multi.update(
       attendee_update_tokens_operation_name,
-      Attendee.changeset(attendee, %{tokens: tokens})
+      Attendee.update_tokens_changeset(attendee, %{tokens: tokens})
     )
     |> Multi.run(daily_tokens_fetch_operation_name, fn repo, _changes ->
       {:ok,
@@ -914,7 +914,7 @@ defmodule Safira.Contest do
     Multi.new()
     |> Multi.update(
       attendee_update_tokens_operation_name,
-      Attendee.changeset(attendee, %{tokens: max(attendee.tokens - tokens, 0)})
+      Attendee.update_tokens_changeset(attendee, %{tokens: max(attendee.tokens - tokens, 0)})
     )
     |> Multi.run(daily_tokens_fetch_operation_name, fn repo, _changes ->
       {:ok,
