@@ -224,6 +224,37 @@ defmodule Safira.Contest do
   end
 
   @doc """
+  Lists all badges with their respective redeem status associated with an attendee, paginated and ordered by redeemed date.
+
+  ## Examples
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36})
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36}, true)
+  """
+  def list_attendee_badgedex_badges(attendee_id, params, only_owned \\ false) do
+    query =
+      Badge
+      |> join(:inner, [b], c in assoc(b, :category), as: :category)
+      |> join(:left, [b], br in BadgeRedeem,
+        as: :badge_redeem,
+        on: br.badge_id == b.id and br.attendee_id == ^attendee_id
+      )
+      |> where([category: c, badge_redeem: br], not c.hidden or not is_nil(br.id))
+      |> preload([category: c], category: c)
+      |> select_merge([badge_redeem: br], %{redeemed_at: br.inserted_at})
+
+    query =
+      if only_owned do
+        where(query, [badge_redeem: br], not is_nil(br.id))
+      else
+        query
+      end
+
+    Flop.validate_and_run(query, params, for: Badge)
+  end
+
+  @doc """
   Lists all badges that can currently be redeemed.
 
   ## Examples

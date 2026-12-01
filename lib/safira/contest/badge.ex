@@ -25,6 +25,7 @@ defmodule Safira.Contest.Badge do
     field :counts_for_day, :boolean, default: true
     field :givable, :boolean, default: true
     field :is_checkpoint, :boolean, default: false
+    field :redeemed_at, :utc_datetime, virtual: true
 
     belongs_to :category, Safira.Contest.BadgeCategory
     has_one :company, Companies.Company

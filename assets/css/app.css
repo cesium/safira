@@ -91,6 +91,7 @@
   --font-pixel-grid: 'Geist Pixel', ui-monospace, monospace;
   --font-pixel-grid--font-variation-settings: 'ELSH' 25;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-geist: 'Geist', ui-sans-serif, system-ui, sans-serif;
 
   --animate-slide-in: slide-in 1.5s ease-in-out;
   --animate-fade-in: fade-in 0.5s ease-in-out;
