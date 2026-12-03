@@ -1,19 +1,28 @@
-<.page title={gettext("Badgedex")} size={:xl} title_class="font-terminal uppercase">
-  <:actions>
-    <div class="flex flex-row items-center gap-6">
-      <p class="font-semibold text-2xl uppercase font-terminal"><%= gettext("Show") %></p>
-      <.action_button
-        class="!w-24 !m-0 !h-12"
-        phx-click="swap-selection"
-        title={next_selection_text(@selection)}
+<.page title={gettext("Badgedex")} size={:xl} title_class="uppercase">
+  <div class="relative flex flex-col lg:flex-row lg:items-center gap-5">
+    <div class="mx-auto lg:absolute lg:left-1/2 lg:-translate-x-1/2 w-fit">
+      <.badge_filter selection={@selection} />
+    </div>
+
+    <div class="mx-auto lg:mx-0 w-full sm:w-fit lg:ml-auto">
+      <.search_bar
+        name="badge_search"
+        value={@search_query}
+        placeholder={gettext("Search for badges")}
+        event="update-search"
       />
     </div>
-  </:actions>
-  <div class="flex w-full items-center justify-center flex-col mt-6">
+  </div>
+
+  <div class="flex w-full items-center justify-center flex-col mt-8">
     <div
       id="badges"
       phx-update="stream"
-      class="grid grid-cols-1 gap-x-10 gap-y-5 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+      phx-viewport-bottom={@badges_has_more && "load-more-badges"}
+      class={[
+        "grid grid-cols-2 gap-x-10 gap-y-5 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
+        @badges_has_more && "pb-50"
+      ]}
     >
       <%= for {id, badge} <- @streams.badges do %>
         <.link id={id} patch={~p"/app/badges/#{badge.id}"}>

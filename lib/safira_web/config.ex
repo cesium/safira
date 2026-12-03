@@ -10,31 +10,37 @@ defmodule SafiraWeb.Config do
 
     [
       %{
+        key: :schedule,
         title: "Schedule",
         url: "/schedule",
         feature_flag: "schedule_enabled"
       },
       %{
+        key: :team,
         title: "Team",
         url: "/team",
         feature_flag: "team_enabled"
       },
       %{
+        key: :challenges,
         title: "Challenges",
         url: "/challenges",
         feature_flag: "challenges_enabled"
       },
       %{
+        key: :speakers,
         title: "Speakers",
         url: "/speakers",
         feature_flag: "speakers_enabled"
       },
       %{
+        key: :faqs,
         title: "FAQs",
         url: "/faqs",
         feature_flag: "faqs_enabled"
       },
       %{
+        key: :call_for_staff,
         title: "Call for Staff",
         url: "https://forms.gle/XWHoNu4LjC8BogF68",
         feature_flag: "call_for_staff_enabled"
@@ -61,25 +67,11 @@ defmodule SafiraWeb.Config do
           enabled: true
         },
         %{
-          key: :wheel,
-          title: "Wheel",
-          image: "/images/icons/wheel.svg",
-          url: "/app/wheel",
+          key: :games,
+          title: "Minigames",
+          image: "/images/icons/games.svg",
+          url: "/app/games",
           enabled: attendee_eligible?
-        },
-        %{
-          key: :coin_flip,
-          title: "Coin Flip",
-          image: "/images/icons/coin-flip.svg",
-          url: "/app/coin_flip",
-          enabled: attendee_eligible?
-        },
-        %{
-          key: :slots,
-          title: "Slots",
-          image: "/images/icons/slots.svg",
-          url: "/app/slots",
-          enabled: true
         },
         %{
           key: :leaderboard,
@@ -100,13 +92,6 @@ defmodule SafiraWeb.Config do
           title: "Vault",
           image: "/images/icons/vault.svg",
           url: "/app/vault",
-          enabled: true
-        },
-        %{
-          key: :credential,
-          title: "Credential",
-          image: "/images/icons/scanner.svg",
-          url: "/app/credential",
           enabled: true
         }
       ]
@@ -205,7 +190,7 @@ defmodule SafiraWeb.Config do
         title: "Schedule",
         icon: "hero-calendar-days",
         url: "/dashboard/schedule/activities",
-        scope: %{"schedule" => ["edit"]}
+        scope: %{"schedule" => ["show"]}
       },
       %{
         key: :scanner,

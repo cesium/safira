@@ -2,8 +2,8 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.Simulator.Index do
   @moduledoc false
   use SafiraWeb, :live_component
 
-  import SafiraWeb.App.WheelLive.Components.Wheel
-  import SafiraWeb.App.WheelLive.Components.ResultModal
+  import SafiraWeb.App.GamesLive.WheelLive.Components.Wheel
+  import SafiraWeb.App.GamesLive.WheelLive.Components.ResultModal
 
   alias Safira.Minigames
 
@@ -19,8 +19,8 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.Simulator.Index do
           <.wheel />
 
           <.button phx-click="spin-wheel" disabled={@in_spin?} phx-target={@myself}>
-            <p class="uppercase font-terminal text-xl px-4">
-              <%= gettext("Spin the wheel") %>
+            <p class="uppercase font-pixel text-xl px-4">
+              {gettext("Spin the wheel")}
             </p>
           </.button>
         </div>

@@ -10,3 +10,7 @@ export { CredentialScene } from "./credential-scene.js";
 export { ReelAnimation } from "./reel_animation.js";
 export { PaytableModal } from "./paytable_modal.js";
 export { ZipUpload } from "./zip_upload.js";
+export { Dock } from "./dock.js";
+export { ScratchCard } from "./scratch_card.js";
+export { Metaballs } from "./metaballs.js";
+export { HeroScrollLink } from "./hero_scroll_link.js";

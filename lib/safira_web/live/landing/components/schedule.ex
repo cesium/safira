@@ -24,7 +24,13 @@ defmodule SafiraWeb.Landing.Components.Schedule do
       <div class="mb-20 2xl:mb-0">
         <div class="sticky top-12">
           <.schedule_day
-            date={fetch_current_date_from_params(assigns.params) || assigns.event_start_date}
+            date={
+              get_day(
+                fetch_current_date_from_params(assigns.params),
+                assigns.event_start_date,
+                assigns.event_end_date
+              )
+            }
             url={@url}
             params={@params}
             filters={fetch_filters_from_params(assigns.params)}
@@ -34,14 +40,26 @@ defmodule SafiraWeb.Landing.Components.Schedule do
           <.filters
             :if={@has_filters?}
             url={@url}
-            current_day={fetch_current_date_from_params(assigns.params) || assigns.event_start_date}
+            current_day={
+              get_day(
+                fetch_current_date_from_params(assigns.params),
+                assigns.event_start_date,
+                assigns.event_end_date
+              )
+            }
             filters={fetch_filters_from_params(assigns.params)}
           />
         </div>
       </div>
       <div>
         <.schedule_table
-          date={fetch_current_date_from_params(assigns.params) || assigns.event_start_date}
+          date={
+            get_day(
+              fetch_current_date_from_params(assigns.params),
+              assigns.event_start_date,
+              assigns.event_end_date
+            )
+          }
           filters={fetch_filters_from_params(assigns.params)}
           user_role={get_user_role(assigns.current_user)}
           enrolments={assigns.enrolments}
@@ -55,7 +73,7 @@ defmodule SafiraWeb.Landing.Components.Schedule do
   defp filters(assigns) do
     ~H"""
     <div class="block relative mt-8">
-      <span class="w-full font-iregular text-lg uppercase"><%= gettext("Filter by") %></span>
+      <span class="w-full font-mono text-lg uppercase">{gettext("Filter by")}</span>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 pt-4">
         <%= for category <- fetch_categories() do %>
@@ -69,7 +87,7 @@ defmodule SafiraWeb.Landing.Components.Schedule do
             }
             patch={filter_url(@url, @current_day, @filters, category.id)}
           >
-            <%= category.name %>
+            {category.name}
           </.link>
         <% end %>
       </div>
@@ -105,31 +123,31 @@ defmodule SafiraWeb.Landing.Components.Schedule do
     <div id={@activity.id} class="mx-2 sm:w-full border-t border-white p-[10px] ml-[10px] relative">
       <div class="relative h-full">
         <!-- Times -->
-        <p class="text-lg font-iregular font-bold text-white xs:text-xl">
-          <%= "#{@activity.time_start |> Timex.format!("{h24}:{m}")} - #{@activity.time_end |> Timex.format!("{h24}:{m}")}" %>
+        <p class="text-lg font-mono font-bold text-white xs:text-xl">
+          {"#{@activity.time_start |> Timex.format!("{h24}:{m}")} - #{@activity.time_end |> Timex.format!("{h24}:{m}")}"}
         </p>
         <!-- Title -->
-        <p class="font-iregular text-xl text-white">
-          <span :if={@activity.category} class="font-iregular font-bold">
-            <%= @activity.category.name %>
+        <p class="font-mono text-xl text-white">
+          <span :if={@activity.category} class="font-mono font-bold">
+            {@activity.category.name}
           </span>
           <span class={!@activity.category && "font-bold"}>
-            <%= @activity.title %>
+            {@activity.title}
           </span>
         </p>
         <!-- Speakers -->
-        <ul class="my-[0.4em] flex font-iregular text-sm text-gray-400 z-10 gap-2 xl:gap-0">
+        <ul class="my-[0.4em] flex font-mono text-sm text-gray-400 z-10 gap-2 xl:gap-0">
           <li
             :for={{speaker, index} <- Enum.with_index(@activity.speakers, fn el, i -> {el, i} end)}
             class="list-none xl:float-left"
           >
             <%= if index == length(@activity.speakers) - 1 and length(@activity.speakers) != 1 do %>
               <bdi class="ml-[5px] hidden xl:inline">
-                <%= gettext("and") %>
+                {gettext("and")}
               </bdi>
             <% else %>
               <span class="hidden xl:inline">
-                <%= if index != 0, do: "," %>
+                {if index != 0, do: ","}
               </span>
             <% end %>
             <!-- Must be an <a> tag as to force page to reload completely so the #id rerouting works -->
@@ -137,13 +155,13 @@ defmodule SafiraWeb.Landing.Components.Schedule do
               href={"/speakers?date=#{@activity.date}&speaker_id=#{speaker.id}#sp-#{speaker.id}-#{@activity.id}"}
               class="my-[0.4em] hover:underline"
             >
-              <%= speaker.name %>
+              {speaker.name}
             </a>
           </li>
         </ul>
 
         <p id={"schedule-#{@activity.id}"} class="overflow-hidden pb-4" style="display: none;">
-          <%= @activity.description %>
+          {@activity.description}
         </p>
         <!-- Spacing -->
         <div class="h-20 w-2"></div>
@@ -152,34 +170,34 @@ defmodule SafiraWeb.Landing.Components.Schedule do
           <div class="flex flex-wrap justify-center">
             <!-- Location -->
             <div class="flex w-auto items-center">
-              <p class="float-right font-iregular text-sm text-gray-400">
-                <%= @activity.location %>
+              <p class="float-right font-mono text-sm text-gray-400">
+                {@activity.location}
               </p>
             </div>
             <!-- Enrol -->
             <div class="float-right mr-5 flex flex-1 items-center justify-end">
               <p
                 :if={enrolments_enabled(@activity, @user_role, @enrolments)}
-                class="relative hover:underline cursor-pointer -mr-3 font-iregular text-lg text-accent sm:mr-1"
+                class="relative hover:underline cursor-pointer -mr-3 font-mono text-lg text-accent sm:mr-1"
                 phx-click="enrol"
                 phx-target={@myself}
                 data-confirm={"#{gettext("You are enrolling for")} #{@activity.title}. #{gettext("This action cannot be undone. Are you sure?")}"}
                 phx-value-activity_id={@activity.id}
               >
-                <%= gettext("Enrol") %>
+                {gettext("Enrol")}
               </p>
               <p
                 :if={already_enrolled(@activity, @enrolments)}
-                class="relative -mr-3 font-iregular text-lg text-accent sm:mr-1"
+                class="relative -mr-3 font-mono text-lg text-accent sm:mr-1"
                 phx-value-activity_id={@activity.id}
               >
-                <%= gettext("Enrolled") %>
+                {gettext("Enrolled")}
               </p>
             </div>
             <!-- Expand -->
             <button
               :if={not is_nil(@activity.description) and @activity.description != ""}
-              class="font-terminal uppercase w-16 select-none rounded-full px-2 text-xl text-white border border-white hover:bg-white/20 transition-colors"
+              class="font-pixel uppercase w-16 select-none rounded-full px-2 text-xl text-white border border-white hover:bg-white/20 transition-colors"
               phx-click={
                 JS.toggle(
                   to: "#schedule-#{@activity.id}",
@@ -204,8 +222,8 @@ defmodule SafiraWeb.Landing.Components.Schedule do
     ~H"""
     <div id={@activity.id} class="mx-2 sm:w-full border-t border-white p-[10px] ml-[10px] relative">
       <div class="relative h-full flex flex-row justify-between items-center">
-        <p class="font-iregular text-xl text-white font-bold">
-          <%= @activity.title %>
+        <p class="font-mono text-xl text-white font-bold">
+          {@activity.title}
         </p>
         <div>
           <%= if (@activity.title |> String.downcase() |> String.contains?("lunch")) do %>
@@ -234,11 +252,11 @@ defmodule SafiraWeb.Landing.Components.Schedule do
         </div>
 
         <div class="-mt-8 md:-mt-10">
-          <h5 class="font-terminal uppercase text-2xl text-accent md:text-3xl">
-            <%= @date |> Timex.format!("{D} {Mshort}") %>
+          <h5 class="font-pixel uppercase text-2xl text-accent md:text-3xl">
+            {@date |> Timex.format!("{D} {Mshort}")}
           </h5>
-          <h2 class="font-terminal uppercase">
-            <%= @date |> Timex.format!("{WDfull}") %>
+          <h2 class="font-pixel uppercase">
+            {@date |> Timex.format!("{WDfull}")}
           </h2>
         </div>
 
@@ -405,6 +423,24 @@ defmodule SafiraWeb.Landing.Components.Schedule do
     end
   end
 
+  defp get_day(params_date, start_date, end_date) do
+    now = Date.utc_today()
+
+    cond do
+      not is_nil(params_date) ->
+        params_date
+
+      Date.compare(now, start_date) == :lt ->
+        start_date
+
+      Date.compare(now, end_date) == :gt ->
+        end_date
+
+      true ->
+        now
+    end
+  end
+
   defp fetch_filters_from_params(params) do
     Map.get(params, "filters", [])
   end
@@ -465,6 +501,12 @@ defmodule SafiraWeb.Landing.Components.Schedule do
     not_full = activity.max_enrolments > activity.enrolment_count
     is_staff = user_role == :staff
 
+    # This assumes the event happens in Portugal
+    already_happened =
+      NaiveDateTime.new!(activity.date, activity.time_end)
+      |> Timex.to_datetime("Europe/Lisbon")
+      |> DateTime.compare(DateTime.utc_now()) == :lt
+
     enrolled_at_same_time =
       Enum.any?(enrolments, fn e ->
         Time.compare(e.activity.time_start, activity.time_end) == :lt and
@@ -472,6 +514,7 @@ defmodule SafiraWeb.Landing.Components.Schedule do
           e.activity.date == activity.date
       end)
 
-    not_full and activity.has_enrolments and not enrolled_at_same_time and not is_staff
+    not_full and activity.has_enrolments and not enrolled_at_same_time and not is_staff and
+      not already_happened
   end
 end

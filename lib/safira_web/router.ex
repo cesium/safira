@@ -107,20 +107,25 @@ defmodule SafiraWeb.Router do
 
         live "/leaderboard", LeaderboardLive.Index, :index
 
-        live "/credential", CredentialLive.Index, :index
+        scope "/games", GamesLive do
+          live "/", Index, :index
+          live "/wheel", WheelLive.Index, :index
+          live "/coin_flip", CoinFlipLive.Index, :index
 
-        live "/wheel", WheelLive.Index, :index
+          scope "/scratch_card", ScratchCardLive do
+            live "/", Index, :index
+            live "/paytable", Index, :show_paytable
+          end
 
-        live "/coin_flip", CoinFlipLive.Index, :index
+          scope "/slots", SlotsLive do
+            live "/", Index, :index
+            live "/paytable", Index, :show_paytable
+          end
+        end
 
         scope "/badges", BadgeLive do
           live "/", Index, :index
           live "/:id", Show, :show
-        end
-
-        scope "/slots", SlotsLive do
-          live "/", Index, :index
-          live "/paytable", Index, :show_paytable
         end
 
         scope "/store", StoreLive do
@@ -176,6 +181,8 @@ defmodule SafiraWeb.Router do
           live "/:id", Show, :show
           live "/:id/edit/tokens", Show, :tokens_edit
           live "/:id/edit/eligibility", Show, :eligibility_edit
+          live "/:id/redeem", Show, :redeem
+          live "/:id/credential", Show, :credential
         end
 
         scope "/event", EventLive do
@@ -235,6 +242,7 @@ defmodule SafiraWeb.Router do
             live "/new", Index, :new
             live "/:id/edit", Index, :edit
             live "/:id/enrolments", Index, :enrolments
+            live "/:id/enrolments/new", Index, :enrolments_new
 
             scope "/speakers" do
               live "/", Index, :speakers
@@ -285,6 +293,8 @@ defmodule SafiraWeb.Router do
               live "/new", Index, :triggers_new
               live "/:trigger_id/edit", Index, :triggers_edit
             end
+
+            live "/redeems", Index, :redeem
           end
 
           scope "/categories" do
@@ -308,12 +318,13 @@ defmodule SafiraWeb.Router do
             end
           end
 
-          scope "/challenges", ChallengeLive do
-            live "/", Index, :index
-            live "/new", Index, :new
+          # ChallengeLive lives outside the MinigamesLive namespace, so drop the inherited alias.
+          scope "/challenges", alias: false do
+            live "/", SafiraWeb.Backoffice.ChallengeLive.Index, :index
+            live "/new", SafiraWeb.Backoffice.ChallengeLive.Index, :new
 
             scope "/:id" do
-              live "/edit", Index, :edit
+              live "/edit", SafiraWeb.Backoffice.ChallengeLive.Index, :edit
             end
           end
 
@@ -332,6 +343,12 @@ defmodule SafiraWeb.Router do
           end
 
           live "/coin_flip", Index, :edit_coin_flip
+
+          scope "/scratch_card" do
+            live "/", Index, :edit_scratch_card
+            live "/drops", Index, :edit_scratch_card_drops
+            live "/symbols", Index, :edit_scratch_card_symbols
+          end
         end
 
         scope "/scanner", ScannerLive do
@@ -345,6 +362,8 @@ defmodule SafiraWeb.Router do
             live "/", Index, :index
             live "/:id", Show, :show
           end
+
+          live "/enrolments/:id", EnrolmentLive.Index, :index
         end
 
         live "/profile_settings", ProfileSettingsLive, :edit

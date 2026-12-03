@@ -4,8 +4,8 @@ defmodule Safira.Contest.BadgeRedeem do
   """
   use Safira.Schema
 
-  alias Safira.Contest.Badge
   alias Safira.Accounts.{Attendee, Staff}
+  alias Safira.Contest.Badge
 
   @required_fields ~w(badge_id attendee_id)a
   @optional_fields ~w(redeemed_by_id)a
@@ -16,8 +16,12 @@ defmodule Safira.Contest.BadgeRedeem do
            default_limit: 10,
            max_limit: 50,
            join_fields: [
-             name: [binding: :user, field: :name]
+             name: [
+               binding: :badge,
+               field: :name
+             ]
            ]}
+
   schema "badge_redeems" do
     belongs_to :badge, Badge
 

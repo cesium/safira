@@ -104,6 +104,15 @@ defmodule Safira.Contest do
     |> Repo.all()
   end
 
+  def list_attendee_redeems_meta(attendee_id, params) do
+    BadgeRedeem
+    |> join(:inner, [br], b in Badge, on: b.id == br.badge_id, as: :badge)
+    |> where([br, b], br.attendee_id == ^attendee_id)
+    |> preload([:badge, attendee: [:user], redeemed_by: [:user]])
+    |> order_by([br], desc: br.inserted_at)
+    |> Flop.validate_and_run(params, for: BadgeRedeem)
+  end
+
   @doc """
   Lists all badge redeems belonging to a badge.
 
@@ -168,7 +177,7 @@ defmodule Safira.Contest do
     |> where([br], br.badge_id == ^badge_id)
     |> join(:inner, [br], a in assoc(br, :attendee), as: :attendee)
     |> join(:inner, [br, a], u in assoc(a, :user), as: :user)
-    |> preload(attendee: [:user])
+    |> preload(attendee: [:user], redeemed_by: [:user])
     |> apply_filters(opts)
     |> Flop.validate_and_run(params, for: BadgeRedeem)
   end
@@ -212,6 +221,37 @@ defmodule Safira.Contest do
     |> Enum.filter(fn badge ->
       !only_owned or badge.redeemed_at != nil
     end)
+  end
+
+  @doc """
+  Lists all badges with their respective redeem status associated with an attendee, paginated and ordered by redeemed date.
+
+  ## Examples
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36})
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36}, true)
+  """
+  def list_attendee_badgedex_badges(attendee_id, params, only_owned \\ false) do
+    query =
+      Badge
+      |> join(:inner, [b], c in assoc(b, :category), as: :category)
+      |> join(:left, [b], br in BadgeRedeem,
+        as: :badge_redeem,
+        on: br.badge_id == b.id and br.attendee_id == ^attendee_id
+      )
+      |> where([category: c, badge_redeem: br], not c.hidden or not is_nil(br.id))
+      |> preload([category: c], category: c)
+      |> select_merge([badge_redeem: br], %{redeemed_at: br.inserted_at})
+
+    query =
+      if only_owned do
+        where(query, [badge_redeem: br], not is_nil(br.id))
+      else
+        query
+      end
+
+    Flop.validate_and_run(query, params, for: Badge)
   end
 
   @doc """
@@ -374,6 +414,33 @@ defmodule Safira.Contest do
   """
   def get_daily_prize!(id) do
     Repo.get!(DailyPrize, id)
+  end
+
+  def revoke_badge_redeem_from_attendee(badge_redeem_id) do
+    revoke_badge_redeem_transaction(badge_redeem_id)
+  end
+
+  defp revoke_badge_redeem_transaction(badge_redeem_id) do
+    Multi.new()
+    |> Multi.run(:badge_redeem, fn _repo, _changes ->
+      {:ok, get_badge_redeem!(badge_redeem_id, preloads: [:badge, :attendee])}
+    end)
+    |> Multi.delete(:remove_badge_from_attendee, fn %{badge_redeem: badge_redeem} ->
+      badge_redeem
+    end)
+    |> Multi.update(:attendee_update_entries, fn %{badge_redeem: badge_redeem} ->
+      Attendee.changeset(badge_redeem.attendee, %{
+        entries: max(badge_redeem.attendee.entries - badge_redeem.badge.entries, 0)
+      })
+    end)
+    |> Multi.merge(fn %{badge_redeem: badge_redeem} ->
+      remove_attendee_tokens_by_day_transaction(
+        badge_redeem.attendee,
+        badge_redeem.badge.tokens,
+        badge_redeem.inserted_at
+      )
+    end)
+    |> Repo.transaction()
   end
 
   @doc """
@@ -726,6 +793,8 @@ defmodule Safira.Contest do
         fragment("row_number() OVER (ORDER BY ? DESC, ? DESC)", rd.redeem_count, dt.tokens),
       name: u.name,
       handle: u.handle,
+      user_id: u.id,
+      picture: u.picture,
       badges: rd.redeem_count,
       tokens: dt.tokens
     })
@@ -763,6 +832,20 @@ defmodule Safira.Contest do
     |> join(:inner, [br], b in Badge, on: br.badge_id == b.id)
     |> where([br, b], b.category_id == ^category.id)
     |> Repo.aggregate(:count, :id)
+  end
+
+  def list_final_draw do
+    br_query =
+      BadgeRedeem
+      |> group_by([br], br.attendee_id)
+      |> having([br], count(br.id) >= 10)
+      |> select([br, at, u], %{attendee_id: br.attendee_id, count: count(br.id)})
+
+    Attendee
+    |> join(:inner, [at], br in subquery(br_query), on: br.attendee_id == at.id)
+    |> where([at, br], not at.ineligible)
+    |> preload(:user)
+    |> Repo.all()
   end
 
   @doc """
@@ -808,6 +891,43 @@ defmodule Safira.Contest do
     end)
     |> Multi.insert_or_update(daily_tokens_update_operation_name, fn changes ->
       DailyTokens.changeset(Map.get(changes, daily_tokens_fetch_operation_name), %{tokens: tokens})
+    end)
+  end
+
+  @doc """
+  Transaction for removing tokens from the attendee and the daily tokens by day.
+  """
+  def remove_attendee_tokens_by_day_transaction(
+        attendee,
+        tokens,
+        date,
+        attendee_update_tokens_operation_name \\ :attendee_update_tokens,
+        daily_tokens_fetch_operation_name \\ :daily_tokens_fetch,
+        daily_tokens_update_operation_name \\ :daily_tokens_update
+      ) do
+    date =
+      case date do
+        %DateTime{} -> DateTime.to_date(date)
+        %Date{} -> date
+      end
+
+    Multi.new()
+    |> Multi.update(
+      attendee_update_tokens_operation_name,
+      Attendee.changeset(attendee, %{tokens: max(attendee.tokens - tokens, 0)})
+    )
+    |> Multi.run(daily_tokens_fetch_operation_name, fn repo, _changes ->
+      {:ok,
+       repo.one(
+         from dt in DailyTokens, where: dt.attendee_id == ^attendee.id and dt.date == ^date
+       ) || %DailyTokens{date: date, attendee_id: attendee.id}}
+    end)
+    |> Multi.insert_or_update(daily_tokens_update_operation_name, fn changes ->
+      daily_tokens = Map.get(changes, daily_tokens_fetch_operation_name)
+
+      DailyTokens.changeset(daily_tokens, %{
+        tokens: if(daily_tokens.tokens, do: max(daily_tokens.tokens - tokens, 0), else: 0)
+      })
     end)
   end
 

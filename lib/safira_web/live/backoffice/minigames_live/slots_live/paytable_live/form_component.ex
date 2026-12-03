@@ -15,7 +15,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
       <.page title={gettext("Slots Paytable")} subtitle={gettext("Configures the slots paytable.")}>
         <div class="pt-8">
           <div class="flex flex-row justify-between items-center">
-            <h2 class="font-semibold"><%= gettext("Entries") %></h2>
+            <h2 class="font-semibold">{gettext("Entries")}</h2>
             <.button phx-click="add-entry" phx-target={@myself}>
               <.icon name="hero-plus" class="w-5 h-5" />
             </.button>
@@ -32,8 +32,18 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
                 >
                   <.field type="hidden" name="identifier" value={id} />
                   <div class="grid space-x-2 grid-cols-9 pl-1">
-                    <.field field={form[:multiplier]} type="number" wrapper_class="col-span-2" />
-                    <.field field={form[:probability]} type="number" wrapper_class="col-span-2" />
+                    <.field
+                      field={form[:multiplier]}
+                      id={"multiplier-#{id}"}
+                      type="number"
+                      wrapper_class="col-span-2"
+                    />
+                    <.field
+                      field={form[:probability]}
+                      id={"probability-#{id}"}
+                      type="number"
+                      wrapper_class="col-span-2"
+                    />
                     <.link
                       phx-click="delete-entry"
                       phx-value-id={id}

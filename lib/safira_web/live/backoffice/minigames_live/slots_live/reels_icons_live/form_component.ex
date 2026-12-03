@@ -33,7 +33,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelIcons.FormComponent do
               />
               <div class="mt-4 flex gap-4 overflow-x-auto p-2 border rounded-md">
                 <%= for entry <- @uploads.images.entries do %>
-                  <div class="relative group flex-shrink-0 bg-dark rounded-lg">
+                  <div class="relative group shrink-0 bg-dark rounded-lg">
                     <.live_img_preview entry={entry} class="size-32 object-cover rounded-lg" />
                     <div class="absolute inset-0 flex items-center justify-center bg-primary bg-opacity-50 opacity-0 group-hover:opacity-100 rounded-lg">
                       <button
@@ -47,7 +47,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelIcons.FormComponent do
                       </button>
                     </div>
                     <%= for err <- upload_errors(@uploads.images, entry) do %>
-                      <div class="mt-1 text-red-500 text-sm"><%= err %></div>
+                      <div class="mt-1 text-red-500 text-sm">{err}</div>
                     <% end %>
                   </div>
                 <% end %>
@@ -59,12 +59,12 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelIcons.FormComponent do
               </div>
             </div>
             <p class="text-slate-500">
-              <.icon name="hero-exclamation-triangle" class="text-warning-600 mr-1" /><%= gettext(
+              <.icon name="hero-exclamation-triangle" class="text-warning-600 mr-1" />{gettext(
                 "Each icon should be a square image."
-              ) %>
+              )}
             </p>
             <div class="flex justify-end">
-              <.button phx-disable-with="Saving..."><%= gettext("Save Configuration") %></.button>
+              <.button phx-disable-with="Saving...">{gettext("Save Configuration")}</.button>
             </div>
           </.simple_form>
         </div>
