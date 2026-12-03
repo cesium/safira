@@ -103,8 +103,11 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
       {:ok, _} ->
         {:noreply, stream_delete(socket, :redeems, badge_redeem)}
 
-      {:error, _reason} ->
-        {:noreply, socket}
+      {:error, _, _, _} ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Failed to revoke the badge redeem."))
+         |> push_patch(to: ~p"/dashboard/badges/#{socket.assigns.badge.id}/redeems")}
     end
   end
 
