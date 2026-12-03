@@ -1,4 +1,4 @@
-defmodule SafiraWeb.PrizeLive.MinigamesLive.FormComponent do
+defmodule SafiraWeb.PrizeLive.FormComponent do
   use SafiraWeb, :live_component
 
   alias Safira.Minigames

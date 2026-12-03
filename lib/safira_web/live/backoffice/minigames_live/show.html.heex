@@ -2,17 +2,17 @@
   <:actions>
     <div class="flex flex-row gap-4 justify-center items-center">
       <.table_search
-        id="drops-table-attendee-name-search"
+        id="drops-table-search"
         params={@params}
-        field={:prize_name}
+        field={:prize_or_attendee_name}
         path={~p"/dashboard/minigames/drops"}
-        placeholder={gettext("Search for Prizes")}
+        placeholder={gettext("Search by prize or attendee")}
       />
     </div>
   </:actions>
   <div class="py-4">
     <.table id="items-table" items={@streams.items} meta={@meta} params={@params}>
-      <:col :let={{_id, item}} label="Attendee" field={:attendee_name}>
+      <:col :let={{_id, item}} sortable label="Attendee" field={:attendee_name}>
         <div class="flex gap-4 flex-center items-center">
           <.avatar
             handle={item.attendee.user.handle}
@@ -30,28 +30,24 @@
           </div>
         </div>
       </:col>
-      <:col :let={{_id, item}} label="Prize" field={:name}>
+      <:col :let={{_id, item}} label="Prize">
         {item.prize.name}
       </:col>
       <:col :let={{_id, item}} sortable label="Gotten at" field={:inserted_at}>
         {relative_datetime(item.inserted_at)}
       </:col>
-      <:col :let={{_id, item}} label="Status">
-        <%= if item.redeemed_at do %>
-          <p class="text-green-500 border-2 select-none border-green-500 bg-green-500/10 rounded-2xl font-medium text-center px-1 py-1">
-            {gettext("Delivered")}
-          </p>
-        <% else %>
-          <p class="text-gray-500 border-2 select-none border-gray-500 bg-gray-500/10 rounded-2xl font-medium text-center px-1 py-1">
-            {gettext("Waiting")}
-          </p>
-        <% end %>
+      <:col :let={{_id, item}} sortable label="Redeemed at" field={:redeemed_at}>
+        {relative_datetime(item.redeemed_at)}
       </:col>
-      <:action :let={{_id, item}}>
-        <div class="sr-only">
-          <.link navigate={~p"/dashboard/store/products/#{item}"}>Show</.link>
-        </div>
-      </:action>
+      <:col :let={{_id, item}} label="Status">
+        <span class="inline-flex items-center gap-2 whitespace-nowrap">
+          <span class={[
+            "size-2 rounded-full",
+            if(item.redeemed_at, do: "bg-success-500", else: "bg-darkMuted dark:bg-lightMuted")
+          ]} />
+          {if item.redeemed_at, do: gettext("Delivered"), else: gettext("Waiting")}
+        </span>
+      </:col>
     </.table>
   </div>
 </.page>

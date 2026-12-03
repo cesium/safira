@@ -29,6 +29,25 @@ defmodule Safira.Inventory do
   end
 
   @doc """
+  Lists the minigame prizes attendees have won, paginated and filtered with Flop params.
+
+  ## Examples
+
+      iex> list_prize_items(%{"page" => 1})
+      {:ok, {[%Item{}, ...], %Flop.Meta{}}}
+
+  """
+  def list_prize_items(params) do
+    Item
+    |> join(:inner, [i], p in assoc(i, :prize), as: :prize)
+    |> join(:inner, [i], a in assoc(i, :attendee), as: :attendee)
+    |> join(:inner, [attendee: a], u in assoc(a, :user), as: :user)
+    |> where([i], i.type == :prize)
+    |> preload([prize: p, attendee: a, user: u], prize: p, attendee: {a, user: u})
+    |> Flop.validate_and_run(params, for: Item)
+  end
+
+  @doc """
   Gets a single item.
 
   Raises `Ecto.NoResultsError` if the Item does not exist.
