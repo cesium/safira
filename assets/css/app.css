@@ -15,7 +15,6 @@
   --color-light: #ffffff;
   --color-blue-landing: #1300C4;
   --color-blue-landing-dark: #0A085D;
-  --color-purple-landing: #DC01DF4D;
   --color-light-muted: #a1a1aa;
   --color-light-shade: #e5e7eb;
   --color-dark: #09090b;
@@ -96,6 +95,18 @@
   --animate-slide-in: slide-in 1.5s ease-in-out;
   --animate-fade-in: fade-in 0.5s ease-in-out;
   --animate-fade-in-slow: fade-in 1.5s ease-in-out;
+  --animate-gradient-slide: gradient-slide 7s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-slide {
+  from {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+  to {
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes slide-in {
