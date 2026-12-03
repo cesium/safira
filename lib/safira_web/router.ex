@@ -304,9 +304,8 @@ defmodule SafiraWeb.Router do
           end
         end
 
-        scope "/minigames", MinigamesLive do
-          live "/", Index, :index
-          live "/drops", Show, :show
+        scope "/minigames" do
+          live "/drops", MinigamesLive.Show, :show
 
           scope "/prizes", PrizeLive do
             live "/", Index, :index
@@ -318,36 +317,37 @@ defmodule SafiraWeb.Router do
             end
           end
 
-          # ChallengeLive lives outside the MinigamesLive namespace, so drop the inherited alias.
-          scope "/challenges", alias: false do
-            live "/", SafiraWeb.Backoffice.ChallengeLive.Index, :index
-            live "/new", SafiraWeb.Backoffice.ChallengeLive.Index, :new
+          scope "/challenges", ChallengeLive do
+            live "/", Index, :index
+            live "/new", Index, :new
 
             scope "/:id" do
-              live "/edit", SafiraWeb.Backoffice.ChallengeLive.Index, :edit
+              live "/edit", Index, :edit
             end
           end
 
           scope "/wheel" do
-            live "/", Index, :edit_wheel
-            live "/drops", Index, :edit_wheel_drops
-            live "/simulator", Index, :simulate_wheel
+            live "/", MinigamesLive.Index, :edit_wheel
+            live "/drops", MinigamesLive.Index, :edit_wheel_drops
+            live "/simulator", MinigamesLive.Index, :simulate_wheel
           end
 
           scope "/slots" do
-            live "/", Index, :edit_slots
-            live "/reels_icons", Index, :edit_slots_reel_icons_icons
-            live "/reels_position", Index, :edit_slots_reel_icons_position
-            live "/paytable", Index, :edit_slots_paytable
-            live "/payline", Index, :edit_slots_payline
+            live "/", MinigamesLive.Index, :edit_slots
+            live "/reels_icons", MinigamesLive.Index, :edit_slots_reel_icons_icons
+            live "/reels_position", MinigamesLive.Index, :edit_slots_reel_icons_position
+            live "/paytable", MinigamesLive.Index, :edit_slots_paytable
+            live "/payline", MinigamesLive.Index, :edit_slots_payline
           end
 
-          live "/coin_flip", Index, :edit_coin_flip
+          live "/", MinigamesLive.Index, :index
+
+          live "/coin_flip", MinigamesLive.Index, :edit_coin_flip
 
           scope "/scratch_card" do
-            live "/", Index, :edit_scratch_card
-            live "/drops", Index, :edit_scratch_card_drops
-            live "/symbols", Index, :edit_scratch_card_symbols
+            live "/", MinigamesLive.Index, :edit_scratch_card
+            live "/drops", MinigamesLive.Index, :edit_scratch_card_drops
+            live "/symbols", MinigamesLive.Index, :edit_scratch_card_symbols
           end
         end
 
