@@ -42,7 +42,7 @@ defmodule Safira.Spotlights do
       {:error, :company_can_create_spotlight, msg, _details} ->
         {:error, msg}
 
-      {:error, reason} ->
+      {:error, _, reason, _} ->
         {:error, "Failed to create spotlight: #{inspect(reason)}"}
     end
   end
@@ -53,8 +53,7 @@ defmodule Safira.Spotlights do
       if Companies.can_create_spotlight?(company_id) do
         {:ok, company_id}
       else
-        {:error, :company_can_create_spotlight,
-         "this company has reached the max spotlights count", %{}}
+        {:error, "this company has reached the max spotlights count"}
       end
     end)
     |> Multi.run(:no_current_spotlight, fn _repo, _changes ->
