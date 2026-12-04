@@ -92,6 +92,10 @@ defmodule Safira.Accounts do
     Attendee.changeset(attendee, attrs)
   end
 
+  def change_attendee_tokens(%Attendee{} = attendee, attrs \\ %{}) do
+    Attendee.update_tokens_changeset(attendee, attrs)
+  end
+
   @doc """
   Checks if an attendee with a given id exists.
   """
@@ -161,14 +165,20 @@ defmodule Safira.Accounts do
   def list_staffs(params) do
     User
     |> where(type: :staff)
-    |> Flop.validate_and_run(params, for: User)
+    |> Flop.validate_and_run(params,
+      for: User,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   def list_staffs(%{} = params, opts) when is_list(opts) do
     User
     |> apply_filters(opts)
     |> where(type: :staff)
-    |> Flop.validate_and_run(params, for: User)
+    |> Flop.validate_and_run(params,
+      for: User,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   def update_user(%User{} = user, attrs) do

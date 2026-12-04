@@ -30,7 +30,15 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
             type="select"
             required
           />
-          <.field field={assigns.form[:tokens]} type="number" value={0} label="Tokens" required />
+          <.field
+            field={assigns.form[:tokens]}
+            type="number"
+            value={0}
+            min="1"
+            step="1"
+            label="Tokens"
+            required
+          />
           <:actions>
             <.button phx-disable-with="Saving...">
               {gettext("Save Tokens")}
@@ -75,7 +83,7 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
 
   @impl true
   def update(%{attendee: attendee} = assigns, socket) do
-    form = Accounts.change_attendee(attendee, %{})
+    form = Accounts.change_attendee_tokens(attendee, %{})
 
     {:ok,
      socket
@@ -90,35 +98,17 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
   @impl true
   def handle_event(
         "validate",
-        %{"attendee" => %{"tokens" => tokens} = attendee_params, "set_action" => action} =
-          _params,
+        %{"attendee" => attendee_params, "set_action" => action},
         socket
       ) do
-    case {tokens, action} do
-      {"", _} ->
-        {:noreply, socket}
+    changeset = Accounts.change_attendee_tokens(socket.assigns.attendee, attendee_params)
+    amount = if changeset.valid?, do: Ecto.Changeset.get_field(changeset, :tokens)
 
-      {tokens, "Add"} ->
-        tokens_int = String.to_integer(tokens)
-        changeset = Accounts.change_attendee(socket.assigns.attendee, attendee_params)
-
-        {:noreply,
-         socket
-         |> assign(:form, to_form(changeset, action: :validate))
-         |> assign(:option, "Add")
-         |> assign(:current_tokens, socket.assigns.attendee.tokens + tokens_int)}
-
-      {tokens, "Remove"} ->
-        tokens_int = String.to_integer(tokens)
-        current_tokens = max(0, socket.assigns.attendee.tokens - tokens_int)
-        changeset = Accounts.change_attendee(socket.assigns.attendee, attendee_params)
-
-        {:noreply,
-         socket
-         |> assign(:form, to_form(changeset, action: :validate))
-         |> assign(:option, "Remove")
-         |> assign(:current_tokens, current_tokens)}
-    end
+    {:noreply,
+     socket
+     |> assign(:form, to_form(changeset, action: :validate))
+     |> assign(:option, action)
+     |> assign(:current_tokens, new_balance(socket.assigns.attendee.tokens, amount, action))}
   end
 
   @impl true
@@ -127,11 +117,15 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
     tokens = socket.assigns.current_tokens
 
     case Contest.change_attendee_tokens(attendee, tokens) do
-      {:ok, _attendee} ->
+      {:ok, _changes} ->
         {:noreply, socket |> push_navigate(to: socket.assigns.patch)}
 
-      {:error, _, %Ecto.Changeset{} = changeset, _} ->
-        {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
+      {:error, _, _, _} ->
+        {:noreply,
+         socket
+         |> assign(live_action: :default)
+         |> assign(:current_tokens, attendee.tokens)
+         |> put_flash(:error, gettext("Could not update the tokens. Please try again."))}
     end
   end
 
@@ -141,6 +135,13 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
   end
 
   def handle_event("cancel", _params, socket) do
-    {:noreply, assign(socket, live_action: :default)}
+    {:noreply,
+     socket
+     |> assign(live_action: :default)
+     |> assign(:current_tokens, socket.assigns.attendee.tokens)}
   end
+
+  defp new_balance(current, nil, _action), do: current
+  defp new_balance(current, amount, "Add"), do: current + amount
+  defp new_balance(current, amount, "Remove"), do: max(0, current - amount)
 end
