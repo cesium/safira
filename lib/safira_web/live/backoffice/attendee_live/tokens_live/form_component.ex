@@ -33,17 +33,14 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
           <.field
             field={assigns.form[:tokens]}
             type="number"
-            value={@amount}
+            value={0}
             min="1"
             step="1"
             label="Tokens"
             required
           />
-          <p :if={@amount != "" and is_nil(@amount_int)} class="text-sm text-red-600">
-            {gettext("Tokens must be a whole number greater than 0.")}
-          </p>
           <:actions>
-            <.button phx-disable-with="Saving..." disabled={is_nil(@amount_int)}>
+            <.button phx-disable-with="Saving...">
               {gettext("Save Tokens")}
             </.button>
           </:actions>
@@ -86,15 +83,13 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
 
   @impl true
   def update(%{attendee: attendee} = assigns, socket) do
-    form = Accounts.change_attendee(attendee, %{})
+    form = Accounts.change_attendee_tokens(attendee, %{})
 
     {:ok,
      socket
      |> assign(assigns)
      |> assign(:current_tokens, attendee.tokens)
      |> assign(:option, "Add")
-     |> assign(:amount, "")
-     |> assign(:amount_int, nil)
      |> assign_new(:form, fn ->
        to_form(form)
      end)}
@@ -103,17 +98,17 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
   @impl true
   def handle_event(
         "validate",
-        %{"attendee" => %{"tokens" => tokens}, "set_action" => action},
+        %{"attendee" => attendee_params, "set_action" => action},
         socket
       ) do
-    amount_int = parse_amount(tokens)
+    changeset = Accounts.change_attendee_tokens(socket.assigns.attendee, attendee_params)
+    amount = if changeset.valid?, do: Ecto.Changeset.get_field(changeset, :tokens)
 
     {:noreply,
      socket
+     |> assign(:form, to_form(changeset, action: :validate))
      |> assign(:option, action)
-     |> assign(:amount, tokens)
-     |> assign(:amount_int, amount_int)
-     |> assign(:current_tokens, new_balance(socket.assigns.attendee.tokens, amount_int, action))}
+     |> assign(:current_tokens, new_balance(socket.assigns.attendee.tokens, amount, action))}
   end
 
   @impl true
@@ -121,42 +116,29 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.TokensLive.FormComponent do
     attendee = socket.assigns.attendee
     tokens = socket.assigns.current_tokens
 
-    if is_nil(socket.assigns.amount_int) do
-      {:noreply, assign(socket, live_action: :default)}
-    else
-      case Contest.change_attendee_tokens(attendee, tokens) do
-        {:ok, _changes} ->
-          {:noreply, socket |> push_navigate(to: socket.assigns.patch)}
+    case Contest.change_attendee_tokens(attendee, tokens) do
+      {:ok, _changes} ->
+        {:noreply, socket |> push_navigate(to: socket.assigns.patch)}
 
-        {:error, _operation, _value, _changes} ->
-          {:noreply,
-           socket
-           |> assign(live_action: :default)
-           |> put_flash(:error, gettext("Could not update the tokens. Please try again."))}
-      end
+      {:error, _, _, _} ->
+        {:noreply,
+         socket
+         |> assign(live_action: :default)
+         |> assign(:current_tokens, attendee.tokens)
+         |> put_flash(:error, gettext("Could not update the tokens. Please try again."))}
     end
   end
 
   @impl true
   def handle_event("confirm-modal", _params, socket) do
-    if is_nil(socket.assigns.amount_int) do
-      {:noreply, socket}
-    else
-      {:noreply, assign(socket, live_action: :confirm_tokens)}
-    end
+    {:noreply, assign(socket, live_action: :confirm_tokens)}
   end
 
   def handle_event("cancel", _params, socket) do
-    {:noreply, assign(socket, live_action: :default)}
-  end
-
-  # Tokens are always whole numbers; the action (Add/Remove) gives the direction,
-  # so the amount must be a positive integer. Anything else ("", "1.5", "1e2", "-5") is invalid.
-  defp parse_amount(value) do
-    case Integer.parse(value) do
-      {amount, ""} when amount > 0 -> amount
-      _ -> nil
-    end
+    {:noreply,
+     socket
+     |> assign(live_action: :default)
+     |> assign(:current_tokens, socket.assigns.attendee.tokens)}
   end
 
   defp new_balance(current, nil, _action), do: current

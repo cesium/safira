@@ -92,6 +92,10 @@ defmodule Safira.Accounts do
     Attendee.changeset(attendee, attrs)
   end
 
+  def change_attendee_tokens(%Attendee{} = attendee, attrs \\ %{}) do
+    Attendee.update_tokens_changeset(attendee, attrs)
+  end
+
   @doc """
   Checks if an attendee with a given id exists.
   """
