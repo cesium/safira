@@ -29,7 +29,7 @@ defmodule SafiraWeb.Components.Button do
     ~H"""
     <button
       class={[
-        "m-auto flex items-center justify-center gap-2 px-4.5 py-3.75 select-none cursor-pointer transition-all duration-300 ease-in-out font-pixel text-xl font-semibold text-white disabled:cursor-not-allowed disabled:opacity-30",
+        "m-auto flex items-center justify-center gap-2 px-4.5 py-3.75 select-none cursor-pointer transition-colors duration-300 ease-in-out font-pixel text-xl font-semibold text-white disabled:cursor-not-allowed disabled:opacity-30",
         icon_position_class(@icon_pos),
         variant_class(@variant),
         @class
