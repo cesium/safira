@@ -9,22 +9,12 @@
 @source "../../lib/safira_web.ex";
 @source "../../lib/safira_web";
 
-@font-face {
-  font-family: 'Terminal';
-  src: url('/fonts/Terminal/TerminalGrotesque.ttf') format('truetype');
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter-Regular';
-  src: url('/fonts/Inter/Inter-Regular.ttf') format('truetype');
-  font-display: swap;
-}
-
 @theme {
-  --color-primary: #04041c;
-  --color-accent: #ffdb0d;
+  --color-primary: #000000;
+  --color-accent: #dc01df;
   --color-light: #ffffff;
+  --color-blue-landing: #1300C4;
+  --color-blue-landing-dark: #0A085D;
   --color-light-muted: #a1a1aa;
   --color-light-shade: #e5e7eb;
   --color-dark: #09090b;
@@ -96,12 +86,27 @@
   --color-info-900: var(--color-blue-900);
   --color-info-950: var(--color-blue-950);
 
-  --font-terminal: 'Terminal', ui-monospace, monospace;
-  --font-iregular: 'Inter-Regular', ui-sans-serif, sans-serif;
+  --font-pixel: 'Geist Pixel', ui-monospace, monospace;
+  --font-pixel-grid: 'Geist Pixel', ui-monospace, monospace;
+  --font-pixel-grid--font-variation-settings: 'ELSH' 25;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-geist: 'Geist', ui-sans-serif, system-ui, sans-serif;
 
   --animate-slide-in: slide-in 1.5s ease-in-out;
   --animate-fade-in: fade-in 0.5s ease-in-out;
   --animate-fade-in-slow: fade-in 1.5s ease-in-out;
+  --animate-gradient-slide: gradient-slide 7s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-slide {
+  from {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+  to {
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes slide-in {
@@ -271,7 +276,7 @@ select:-webkit-autofill:focus {
   .markdown-body code,
   .markdown-body kbd,
   .markdown-body samp {
-    font-family: var(--font-terminal);
+    font-family: var(--font-pixel);
     font-size: 0.9em;
     background: color-mix(in srgb, currentColor, transparent 92%);
     border-radius: 0.35rem;

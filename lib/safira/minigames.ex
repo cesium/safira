@@ -324,7 +324,7 @@ defmodule Safira.Minigames do
           Contest.enqueue_badge_trigger_execution_job(attendee, :play_wheel_event)
           {:ok, get_drop_type(result.drop), result.drop}
 
-        {:error, _} ->
+        {:error, _, _, _} ->
           {:error, "An error occurred while spinning the wheel."}
       end
     else
@@ -809,7 +809,7 @@ defmodule Safira.Minigames do
           broadcast_coin_flip_rooms_update("delete", coin_flip_room)
           {:ok, coin_flip_room}
 
-        {:error, changeset} ->
+        {:error, _, changeset, _} ->
           {:error, changeset}
       end
     end
@@ -1445,7 +1445,7 @@ defmodule Safira.Minigames do
           {:ok, result.target, result.paytable_entry.multiplier,
            result.attendee_state_tokens.tokens, result.winnings}
 
-        {:error, _} ->
+        {:error, _, _, _} ->
           {:error, "An error occurred while spinning the slots."}
       end
     else
