@@ -15,9 +15,11 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Speakers do
           Here's a selection of this year's speakers
         </h2>
         <div class="xs:w-70 w-60 sm:w-80">
-          <.link navigate={~p"/speakers"}>
-            <.action_button title="MEET THE SPEAKERS" title_class="!text-lg !font-mono font-bold" />
-          </.link>
+          <.action_button
+            navigate={~p"/speakers"}
+            title="MEET THE SPEAKERS"
+            title_class="!text-lg !font-mono font-bold"
+          />
         </div>
       </div>
       <ul
