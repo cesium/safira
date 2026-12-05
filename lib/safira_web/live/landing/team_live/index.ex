@@ -3,6 +3,7 @@ defmodule SafiraWeb.Landing.TeamLive.Index do
 
   alias Safira.Teams
   import SafiraWeb.TeamMemberComponent
+  import SafiraWeb.Components.Button
 
   on_mount {SafiraWeb.VerifyFeatureFlag, "team_enabled"}
 
