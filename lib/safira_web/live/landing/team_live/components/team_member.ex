@@ -33,7 +33,8 @@ defmodule SafiraWeb.TeamMemberComponent do
             "absolute inset-0 size-full",
             if(@member.image,
               do: "object-cover",
-              else: "object-contain -translate-y-1 p-2 sm:-translate-y-2 sm:p-4 md:-translate-y-4 md:p-6 lg:-translate-y-6 lg:p-8"
+              else:
+                "object-contain -translate-y-1 p-2 sm:-translate-y-2 sm:p-4 md:-translate-y-4 md:p-6 lg:-translate-y-6 lg:p-8"
             )
           ]}
         />
