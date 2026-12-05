@@ -20,17 +20,15 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
         <:speaker><.speaker_info speaker={@speaker} /></:speaker>
         <:activity><.activity_info activity={@activity} /></:activity>
         <:action :if={@schedule_url}>
-          <.link href={@schedule_url}>
-            <.action_button
-              variant="softer"
-              title={gettext("Go to Schedule")}
-              icon="hero-arrow-right"
-              icon_pos="right"
-              class="m-0! py-2!"
-              title_class="text-base font-normal"
-              tabindex="-1"
-            />
-          </.link>
+          <.action_button
+            navigate={@schedule_url}
+            variant="softer"
+            title={gettext("Go to Schedule")}
+            icon="hero-arrow-right"
+            icon_pos="right"
+            class="m-0! py-2!"
+            title_class="text-base font-normal"
+          />
         </:action>
       </.row>
 
@@ -111,22 +109,18 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   defp social(assigns) do
     ~H"""
-    <.link
+    <.action_button
       :if={@profile not in [nil, ""]}
       href={social_media_link(@platform, @profile)}
       target="_blank"
       rel="noopener noreferrer"
-    >
-      <.action_button
-        variant="standard"
-        title={social_media_label(@platform)}
-        icon={social_media_icon(@platform)}
-        icon_pos="top"
-        class="m-0! gap-1! px-3! py-1.5!"
-        title_class="text-base font-normal"
-        tabindex="-1"
-      />
-    </.link>
+      variant="standard"
+      title={social_media_label(@platform)}
+      icon={social_media_icon(@platform)}
+      icon_pos="top"
+      class="m-0! gap-1! px-3! py-1.5!"
+      title_class="text-base font-normal"
+    />
     """
   end
 
