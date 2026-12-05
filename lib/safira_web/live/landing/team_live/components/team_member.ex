@@ -39,10 +39,10 @@ defmodule SafiraWeb.TeamMemberComponent do
           ]}
         />
         <div class="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/70 to-transparent p-2.5 lg:p-4">
-          <p class="font-pixel-grid text-xs sm:text-sm lg:text-xl text-white font-semibold leading-tight">
+          <p class="font-pixel-grid text-sm lg:text-xl text-white font-semibold leading-tight">
             {@member.name}
           </p>
-          <p class="hidden lg:block font-pixel-grid text-xs lg:text-base text-white/70 mt-1">
+          <p class="font-pixel-grid text-xs lg:text-base text-white/70 mt-1">
             {@team_name}
           </p>
         </div>

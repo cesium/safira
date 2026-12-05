@@ -1,5 +1,5 @@
 <div class="pb-12.5">
-  <div class="relative w-full min-h-112 md:min-h-140 flex flex-col items-center justify-center px-10 md:px-15 overflow-hidden">
+  <div class="relative w-full min-h-112 aspect-32/11 flex flex-col items-center justify-center px-10 md:px-15 overflow-hidden">
     <img
       src={~p"/images/team/team-photo.webp"}
       alt={gettext("SEI Team")}
@@ -18,23 +18,24 @@
     </div>
   </div>
   <div class="px-10 md:px-15 pt-4">
-    <div class="grid grid-cols-3 gap-2.5 md:grid-cols-6 items-end">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:grid-cols-4 lg:grid-cols-6 items-end">
       <%= for team <- @teams, {member, index} <- Enum.with_index(team.team_members) do %>
         <.team_member member={member} team_name={team.name} show_heading={index == 0} />
       <% end %>
     </div>
   </div>
 
-  <div class="flex flex-col items-center gap-4 text-center text-white mt-16 px-4">
+  <div class="flex flex-col items-center gap-4 text-center text-white mt-16 px-10 md:px-15">
     <img
       src={~p"/images/sei-cesium-collab.svg"}
       loading="lazy"
       alt={gettext("SEI x CeSIUM")}
+      class="px-8"
     />
-    <p class="font-pixel text-2xl sm:text-4xl font-medium">
+    <p class="font-pixel text-2xl sm:text-3xl font-medium">
       {gettext("This is a team you can trust.")}
     </p>
-    <p class="font-mono text-xs sm:text-base font-light max-w-3xl text-white">
+    <p class="font-mono text-sm sm:text-base font-light max-w-2xl text-white">
       {gettext(
         "SEI is organized by CeSIUM, the student association for Software Engineering at University of Minho. If you're curious about us, check our website out and discover all the other things we do."
       )}
