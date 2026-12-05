@@ -18,17 +18,24 @@ defmodule SafiraWeb.TeamMemberComponent do
         {@team_name}
       </h2>
       <div class="relative aspect-188/220 overflow-hidden">
+        <div :if={!@member.image} class="absolute inset-0 bg-blue-landing-dark"></div>
         <img
           src={
             if @member.image,
               do: Uploaders.Member.url({@member.image, @member}, :original, signed: true),
-              else: "/images/team/placeholder.png"
+              else: "/images/heart-eyes-void.svg"
           }
           loading="lazy"
           alt={"#{@member.name}'s photo"}
           width="188"
           height="220"
-          class="absolute inset-0 size-full object-cover"
+          class={[
+            "absolute inset-0 size-full",
+            if(@member.image,
+              do: "object-cover",
+              else: "object-contain -translate-y-1 p-2 sm:-translate-y-2 sm:p-4 md:-translate-y-4 md:p-6 lg:-translate-y-6 lg:p-8"
+            )
+          ]}
         />
         <div class="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/70 to-transparent p-2.5 lg:p-4">
           <p class="font-pixel-grid text-xs sm:text-sm lg:text-xl text-white font-semibold leading-tight">
