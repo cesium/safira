@@ -163,6 +163,17 @@ select:-webkit-autofill:focus {
 
 /* Rendered markdown (in a layer so utility classes passed to <.markdown> win) */
 @layer components {
+  .countdown-border {
+    border: 2px solid transparent;
+    border-image: linear-gradient(
+        to right,
+        var(--color-blue-landing),
+        var(--color-accent),
+        var(--color-blue-landing)
+      )
+      1;
+  }
+
   .markdown-body {
     background-color: transparent !important;
     color: inherit;

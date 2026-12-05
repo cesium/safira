@@ -24,8 +24,8 @@ defmodule SafiraWeb.Landing.FAQLive.Components.Countdown do
       |> assign(:seconds_left, pad_value(seconds_left))
 
     ~H"""
-    <div class={[@class, "w-fit shrink-0 bg-linear-to-r from-blue-landing via-accent to-blue-landing p-0.5 select-none"]}>
-      <div class="bg-black px-2 py-4 sm:px-6 sm:py-5">
+    <div class={[@class, "countdown-border w-fit shrink-0 select-none"]}>
+      <div class="px-2 py-4 sm:px-6 sm:py-5">
         <div class="flex items-start gap-2 sm:gap-3">
           <.section label={gettext("days")} value={@days_left} />
           <span class="pt-0.5 font-pixel-grid text-2xl leading-none sm:text-4xl">:</span>
