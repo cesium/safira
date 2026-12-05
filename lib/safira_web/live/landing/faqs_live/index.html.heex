@@ -1,14 +1,25 @@
 <div class="py-12.5 px-10 md:px-15">
   <div class="flex flex-col gap-14 py-12 text-white sm:gap-16 sm:py-16 lg:gap-20 lg:py-20">
+    <section class="flex flex-col flex-wrap items-center justify-center gap-6 sm:gap-10 md:flex-row md:gap-x-10 md:gap-y-6">
+      <div class="flex flex-col items-center gap-1 text-center md:shrink-0">
+        <h2 class="font-pixel select-none text-3xl opacity-45 sm:text-4xl lg:text-5xl">
+          {gettext("The comeback clock")}
+        </h2>
+        <h2 class="font-pixel select-none text-3xl sm:text-4xl lg:text-5xl">
+          {gettext("is ticking")}
+        </h2>
+      </div>
+      <.countdown target_datetime={@event_start_date} />
+    </section>
     <section>
       <div class="mb-8 sm:mb-10">
         <h2 class="font-pixel mb-4 select-none text-3xl sm:text-4xl lg:text-5xl">
-        {gettext("Info & Help")}
+          {gettext("Info & Help")}
         </h2>
         <p class="font-geist text-sm leading-relaxed sm:text-base">
-        {gettext(
-          "Find all the useful info in one place. If you can't find it, we're here to answer your every question."
-        )}
+          {gettext(
+            "Find all the useful info in one place. If you can't find it, we're here to answer your every question."
+          )}
         </p>
       </div>
       <.find_us class="mt-8 sm:mt-10" />

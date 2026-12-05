@@ -13,7 +13,10 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
 
   def find_us(assigns) do
     ~H"""
-    <section class={[@class, "grid grid-cols-1 text-white gap-5 lg:grid-cols-[4fr_6fr] lg:items-center"]}>
+    <section class={[
+      @class,
+      "grid grid-cols-1 text-white gap-5 lg:grid-cols-[4fr_6fr] lg:items-center"
+    ]}>
       <div class="relative select-none lg:w-4/5">
         <img
           class="block h-auto w-full"
@@ -46,26 +49,38 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
       <div class="self-start lg:self-center">
         <ul class="flex flex-col gap-3 font-mono sm:gap-4">
           <li>
-            <.link
-              href={"tel:#{tel()}"}
-              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-            >
-              <.icon name="hero-phone" class="size-6 sm:size-7" />
-              <span class="font-pixel">Phone: <span class="underline text-accent">{tel()}</span></span>
-            </.link>
-            <p class="font-pixel-grid pl-10">{gettext("You will be helped from CeSIUM's headquarters. We recommend calling between 11 AM and 7 PM.")}</p>
+            <div class="grid grid-cols-12 gap-x-3">
+              <.link
+                href={"tel:#{tel()}"}
+                class="col-span-12 grid grid-cols-subgrid items-center py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+              >
+                <.icon name="hero-phone" class="col-span-1 size-6 sm:size-7" />
+                <span class="col-span-11 font-pixel">
+                  Phone: <span class="underline text-accent">{tel()}</span>
+                </span>
+              </.link>
+              <p class="col-start-2 col-span-11 font-pixel-grid">
+                {gettext(
+                  "You will be helped from CeSIUM's headquarters. We recommend calling between 11 AM and 7 PM."
+                )}
+              </p>
+            </div>
           </li>
           <li>
-            <.link
-              href={"mailto:#{email()}"}
-              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-            >
-              <.icon name="hero-envelope" class="size-6 sm:size-7" />
-              <span class="font-pixel">E-mail: <span class="underline text-accent">{email()}</span></span>
-            </.link>
-            <p class="font-pixel-grid pl-10">
-              {gettext("You will be helped by our team. Expect a response within 24 hours.")}
-            </p>
+            <div class="grid grid-cols-12 gap-x-3">
+              <.link
+                href={"mailto:#{email()}"}
+                class="col-span-12 grid grid-cols-subgrid items-center py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+              >
+                <.icon name="hero-envelope" class="col-span-1 size-6 sm:size-7" />
+                <span class="col-span-11 font-pixel">
+                  E-mail: <span class="underline text-accent">{email()}</span>
+                </span>
+              </.link>
+              <p class="col-start-2 col-span-11 font-pixel-grid">
+                {gettext("You will be helped by our team. Expect a response within 24 hours.")}
+              </p>
+            </div>
           </li>
           <li>
             <.link
@@ -75,7 +90,9 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
               class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
             >
               <.icon name="fa-brand-instagram" class="size-6 sm:size-7" />
-              <span class="font-pixel">Instagram: <span class="underline text-accent">{instagram()}</span></span>
+              <span class="font-pixel">
+                Instagram: <span class="underline text-accent">{instagram()}</span>
+              </span>
             </.link>
           </li>
           <li>
@@ -86,7 +103,9 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
               class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
             >
               <.icon name="fa-brand-linkedin-in" class="size-6 sm:size-7" />
-              <span class="font-pixel">LinkedIn: <span class="underline text-accent">Open page</span></span>
+              <span class="font-pixel">
+                LinkedIn: <span class="underline text-accent">Open page</span>
+              </span>
             </.link>
           </li>
           <li>
@@ -97,7 +116,9 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
               class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
             >
               <.icon name="fa-brand-discord" class="size-6 sm:size-7" />
-              <span class="font-pixel">Discord: <span class="underline text-accent">Join server</span></span>
+              <span class="font-pixel">
+                Discord: <span class="underline text-accent">Join server</span>
+              </span>
             </.link>
           </li>
         </ul>
