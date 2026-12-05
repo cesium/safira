@@ -3,15 +3,51 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
   use SafiraWeb, :component
   import SafiraWeb.Components.Button
 
-  @email "geral@seium.org"
-  @tel "+351 253 604 448"
-  @instagram "@sei.uminho"
-  @linkedin "https://linkedin.com/company/sei-cesium"
-  @discord "https://discord.gg/stUtCjsnHx"
-
   attr :class, :any, default: nil
 
   def find_us(assigns) do
+    assigns =
+      assign(assigns, :contacts, [
+        %{
+          href: "tel:+351 253 604 448",
+          icon: "hero-phone",
+          label: "Phone:",
+          value: "+351 253 604 448",
+          description:
+            gettext(
+              "You will be helped from CeSIUM's headquarters. We recommend calling between 11 AM and 7 PM."
+            )
+        },
+        %{
+          href: "mailto:geral@seium.org",
+          icon: "hero-envelope",
+          label: "E-mail:",
+          value: "geral@seium.org",
+          description: gettext("You will be helped by our team. Expect a response within 24 hours.")
+        },
+        %{
+          href: "https://instagram.com/sei.uminho",
+          icon: "fa-brand-instagram",
+          label: "Instagram:",
+          value: "@sei.uminho",
+          target: "_blank"
+        },
+        %{
+          href: "https://linkedin.com/company/sei-cesium",
+          icon: "fa-brand-linkedin-in",
+          label: "LinkedIn:",
+          value: "Open page",
+          target: "_blank"
+        },
+        %{
+          href: "https://discord.gg/stUtCjsnHx",
+          icon: "fa-brand-discord",
+          label: "Discord:",
+          value: "Join server",
+          target: "_blank"
+        }
+      ])
+
     ~H"""
     <section class={[
       @class,
@@ -47,103 +83,27 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
         </div>
       </div>
       <div class="self-start lg:self-center">
-        <ul class="flex flex-col gap-3 font-mono sm:gap-4">
-          <li>
-            <div class="grid grid-cols-12 gap-x-3">
-              <.link
-                href={"tel:#{tel()}"}
-                class="col-span-12 grid grid-cols-subgrid items-center py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-              >
-                <.icon name="hero-phone" class="col-span-1 size-6 sm:size-7" />
-                <span class="col-span-11 font-pixel">
-                  Phone: <span class="underline text-accent">{tel()}</span>
-                </span>
-              </.link>
-              <p class="col-start-2 col-span-11 font-pixel-grid">
-                {gettext(
-                  "You will be helped from CeSIUM's headquarters. We recommend calling between 11 AM and 7 PM."
-                )}
-              </p>
-            </div>
-          </li>
-          <li>
-            <div class="grid grid-cols-12 gap-x-3">
-              <.link
-                href={"mailto:#{email()}"}
-                class="col-span-12 grid grid-cols-subgrid items-center py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-              >
-                <.icon name="hero-envelope" class="col-span-1 size-6 sm:size-7" />
-                <span class="col-span-11 font-pixel">
-                  E-mail: <span class="underline text-accent">{email()}</span>
-                </span>
-              </.link>
-              <p class="col-start-2 col-span-11 font-pixel-grid">
-                {gettext("You will be helped by our team. Expect a response within 24 hours.")}
-              </p>
-            </div>
-          </li>
-          <li>
+        <ul class="grid grid-cols-[auto_auto_1fr] gap-y-3 font-mono sm:gap-y-4">
+          <li :for={contact <- @contacts} class="col-span-3 grid grid-cols-subgrid">
             <.link
-              href="https://instagram.com/sei.uminho"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+              href={contact.href}
+              target={Map.get(contact, :target)}
+              rel={if Map.get(contact, :target), do: "noopener noreferrer", else: nil}
+              class="col-span-3 grid grid-cols-subgrid items-center py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
             >
-              <.icon name="fa-brand-instagram" class="size-6 sm:size-7" />
+              <.icon name={contact.icon} class="size-6 sm:size-7" />
+              <span class="w-5" aria-hidden="true"></span>
               <span class="font-pixel">
-                Instagram: <span class="underline text-accent">{instagram()}</span>
+                {contact.label} <span class="underline text-accent">{contact.value}</span>
               </span>
             </.link>
-          </li>
-          <li>
-            <.link
-              href={linkedin()}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-            >
-              <.icon name="fa-brand-linkedin-in" class="size-6 sm:size-7" />
-              <span class="font-pixel">
-                LinkedIn: <span class="underline text-accent">Open page</span>
-              </span>
-            </.link>
-          </li>
-          <li>
-            <.link
-              href={discord()}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
-            >
-              <.icon name="fa-brand-discord" class="size-6 sm:size-7" />
-              <span class="font-pixel">
-                Discord: <span class="underline text-accent">Join server</span>
-              </span>
-            </.link>
+            <p :if={contact[:description]} class="col-start-3 font-pixel-grid">
+              {contact.description}
+            </p>
           </li>
         </ul>
       </div>
     </section>
     """
-  end
-
-  defp email do
-    @email
-  end
-
-  defp tel do
-    @tel
-  end
-
-  defp instagram do
-    @instagram
-  end
-
-  defp linkedin do
-    @linkedin
-  end
-
-  defp discord do
-    @discord
   end
 end
