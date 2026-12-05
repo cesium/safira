@@ -1,20 +1,23 @@
-<div class="py-12.5 px-10 md:px-15">
-  <div class="relative z-20 font-bold animate-slide-in">
-    <h5 class="font-pixel uppercase m-1 text-2xl text-accent">
+<div class="overflow-x-clip px-10 pt-6 pb-20 md:px-15">
+  <div class="relative z-20 animate-slide-in text-white">
+    <h1 class="font-pixel text-4xl leading-tight md:text-5xl">
       {gettext("Speakers")}
-    </h5>
-    <h1 class="font-pixel uppercase relative z-20 text-white text-5xl xs:text-5xl sm:text-6xl w-full md:text-7xl lg:text-8xl 2xl:w-5/6 2xl:text-8xl 2xl:leading-[5rem]">
-      <span class="relative z-20">
-        {gettext("A crazy cool selection of speakers.")}
-      </span>
     </h1>
+    <p class="mt-5 font-geist text-base font-light leading-normal">
+      {gettext(
+        "Meet our star-studded cast of speakers for all our talks, workshops and panel discussions."
+      )}
+    </p>
   </div>
-  <div class="mt-40">
-    <.speakers
-      event_start_date={@event_start_date}
-      event_end_date={@event_end_date}
-      url={~p"/speakers"}
-      params={@params}
-    />
-  </div>
+
+  <.speakers
+    class="mt-10 md:mt-12"
+    days={@days}
+    date={@date}
+    entries={@entries}
+    selected_index={@selected_index}
+    day_url={&day_path/1}
+    entry_url={&entry_path(@date, &1, &2)}
+    schedule_url={@schedule_enabled? && (&schedule_path/1)}
+  />
 </div>
