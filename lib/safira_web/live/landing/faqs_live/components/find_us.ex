@@ -13,15 +13,15 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
 
   def find_us(assigns) do
     ~H"""
-    <section class={[@class, "grid grid-cols-1 text-white gap-5 lg:grid-cols-2 lg:items-center"]}>
-      <div class="relative w-4/5 select-none">
+    <section class={[@class, "grid grid-cols-1 text-white gap-5 lg:grid-cols-[4fr_6fr] lg:items-center"]}>
+      <div class="relative select-none lg:w-4/5">
         <img
           class="block h-auto w-full"
           src={~p"/images/map/find-us-map.webp"}
           alt="SEI location"
         />
         <img
-          class="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 animate-bounce"
+          class="absolute left-1/2 top-1/2 size-10 -translate-x-1/2 -translate-y-1/2 animate-bounce sm:size-12 md:size-14 lg:size-16"
           src={~p"/images/map/map-pin.svg"}
           alt=""
           aria-hidden="true"
