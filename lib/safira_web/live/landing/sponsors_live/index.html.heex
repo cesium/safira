@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-7.5 px-10 pb-20 md:px-12.5">
+  <header class="flex flex-col gap-4 pb-4 md:px-2">
+    <h1 class="font-pixel text-[42px]/tight text-white">{gettext("Sponsors")}</h1>
+    <p class="font-geist text-base/normal font-light text-white">
+      {gettext(
+        "Get to know more about the companies we partnered up with to bring you this week. You will have the opportunity to meet representatives, in person, during the event."
+      )}
+    </p>
+  </header>
+
+  <.tier_section :for={tier <- @tiers} tier={tier} />
+  <.partners />
+
+  <div class="pt-12.5">
+    <.sponsor_us />
+  </div>
+</div>
+
+<.tier_menu tiers={@tiers} />

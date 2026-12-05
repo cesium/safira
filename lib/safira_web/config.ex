@@ -34,6 +34,12 @@ defmodule SafiraWeb.Config do
         feature_flag: "speakers_enabled"
       },
       %{
+        key: :sponsors,
+        title: "Sponsors",
+        url: "/sponsors",
+        feature_flag: "sponsors_enabled"
+      },
+      %{
         key: :faqs,
         title: "FAQs",
         url: "/faqs",

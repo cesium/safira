@@ -40,6 +40,7 @@ defmodule Safira.Repo.Seeds.Companies do
         },
         "name" => name,
         "url" => url,
+        "description" => "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         "tier_id" => actual_tier.id
       }
 

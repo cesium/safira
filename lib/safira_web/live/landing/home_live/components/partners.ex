@@ -22,7 +22,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Partners do
     """
   end
 
-  defp event_partners do
+  def event_partners do
     [
       %{
         name: "UMinho School of Engineering",
