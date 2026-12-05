@@ -28,6 +28,7 @@ defmodule SafiraWeb.Components.Badge do
         :if={@badge.image}
         src={Uploaders.Badge.url({@badge.image, @badge}, :original, signed: true)}
         alt={@badge.name}
+        loading="lazy"
         class={[
           "p-2 #{@width} aspect-square drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]",
           @hover_zoom &&
@@ -36,6 +37,7 @@ defmodule SafiraWeb.Components.Badge do
       />
       <img
         :if={!@badge.image}
+        loading="lazy"
         class={[
           "p-2 #{@width} aspect-square drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]",
           @hover_zoom &&

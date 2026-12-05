@@ -15,14 +15,5 @@
       {@inner_content}
     </main>
   </div>
-  <.footer>
-    <:tip :if={
-      Map.get(assigns, :current_page, nil) in [:home, :schedule, :speakers, :faqs] and
-        Safira.Event.get_feature_flag("challenges_enabled")
-    }>
-      Have you checked out the
-      <.link class="underline" navigate={~p"/challenges"}>challenges</.link>
-      yet? <.link href="https://www.youtube.com/watch?v=xvFZjo5PgG0">🏆</.link>
-    </:tip>
-  </.footer>
+  <.footer />
 </div>

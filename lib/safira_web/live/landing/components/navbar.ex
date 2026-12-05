@@ -14,7 +14,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   def navbar(assigns) do
     ~H"""
     <div class={@class}>
-      <nav class="flex h-16 items-center justify-between pt-8 pb-4 px-10 md:px-15 box-content">
+      <nav class="flex items-center justify-between py-10 px-10 md:px-15 box-content">
         <.link href="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
