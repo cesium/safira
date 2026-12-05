@@ -1,0 +1,53 @@
+<.page title="Drops">
+  <:actions>
+    <div class="flex flex-row gap-4 justify-center items-center">
+      <.table_search
+        id="drops-table-search"
+        params={@params}
+        field={:prize_or_attendee_name}
+        path={~p"/dashboard/minigames/drops"}
+        placeholder={gettext("Search by prize or attendee")}
+      />
+    </div>
+  </:actions>
+  <div class="py-4">
+    <.table id="items-table" items={@streams.items} meta={@meta} params={@params}>
+      <:col :let={{_id, item}} sortable label="Attendee" field={:attendee_name}>
+        <div class="flex gap-4 flex-center items-center">
+          <.avatar
+            handle={item.attendee.user.handle}
+            src={
+              Uploaders.UserPicture.url(
+                {item.attendee.user.picture, item.attendee.user},
+                :original,
+                signed: true
+              )
+            }
+          />
+          <div class="self-center">
+            <p class="text-base font-semibold">{item.attendee.user.name}</p>
+            <p class="font-sm">@{item.attendee.user.handle}</p>
+          </div>
+        </div>
+      </:col>
+      <:col :let={{_id, item}} label="Prize">
+        {item.prize.name}
+      </:col>
+      <:col :let={{_id, item}} sortable label="Gotten at" field={:inserted_at}>
+        {relative_datetime(item.inserted_at)}
+      </:col>
+      <:col :let={{_id, item}} sortable label="Redeemed at" field={:redeemed_at}>
+        {relative_datetime(item.redeemed_at)}
+      </:col>
+      <:col :let={{_id, item}} label="Status">
+        <span class="inline-flex items-center gap-2 whitespace-nowrap">
+          <span class={[
+            "size-2 rounded-full",
+            if(item.redeemed_at, do: "bg-success-500", else: "bg-darkMuted dark:bg-lightMuted")
+          ]} />
+          {if item.redeemed_at, do: gettext("Delivered"), else: gettext("Waiting")}
+        </span>
+      </:col>
+    </.table>
+  </div>
+</.page>

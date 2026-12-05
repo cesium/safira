@@ -305,6 +305,8 @@ defmodule SafiraWeb.Router do
         end
 
         scope "/minigames" do
+          live "/drops", MinigamesLive.Show, :show
+
           scope "/prizes", PrizeLive do
             live "/", Index, :index
             live "/new", Index, :new
