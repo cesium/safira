@@ -1,40 +1,106 @@
 defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
   @moduledoc false
   use SafiraWeb, :component
+  import SafiraWeb.Components.Button
 
-  @email "cesium@di.uminho.pt"
+  @email "geral@seium.org"
   @tel "+351 253 604 448"
+  @instagram "@sei.uminho"
+  @linkedin "https://linkedin.com/company/sei-cesium"
+  @discord "https://discord.gg/stUtCjsnHx"
+
+  attr :class, :any, default: nil
 
   def find_us(assigns) do
     ~H"""
-    <section class="spacing flex flex-col py-20 lg:flex-row lg:justify-between">
-      <div class="z-40 mb-10 mr-10 flex flex-col text-white">
-        <h2 class="font-pixel uppercase mb-2 select-none text-6xl font-bold">
-          {gettext("How to find us")}
-        </h2>
-
-        <p class="mb-8 font-mono">
-          {gettext(
-            "SEI is free for participants and is organized by volunteers from CeSIUM and from the university community."
-          )}
-        </p>
-        <.link href="https://whereis.uminho.pt/CG-02.html" target="_blank" class="mb-8 font-mono">
-          {gettext("This year's event will take place at Pedagogic Complex 2, Gualtar Campus.")}
-        </.link>
-        <p class="mb-2 font-ibold">
-          Centro de Estudantes de Engenharia Informática
-        </p>
-        <ul class="list-inside list-disc font-mono">
-          <.link href={"mailto:#{email()}"}>
-            <li>E-mail: {email()}</li>
-          </.link>
-          <.link href={"tel:#{tel()}"}>
-            <li>Phone: {tel()}</li>
-          </.link>
-        </ul>
+    <section class={[@class, "grid grid-cols-1 text-white gap-5 lg:grid-cols-2 lg:items-center"]}>
+      <div class="relative w-4/5 select-none">
+        <img
+          class="block h-auto w-full"
+          src={~p"/images/map/find-us-map.webp"}
+          alt="SEI location"
+        />
+        <img
+          class="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 animate-bounce"
+          src={~p"/images/map/map-pin.svg"}
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="absolute bottom-3 left-3 flex flex-col gap-2 sm:bottom-4 sm:left-4">
+          <p class="font-pixel-grid text-xs leading-relaxed text-white sm:text-sm">
+            {gettext("Pedagogic Complex 2, Gualtar Campus, University of Minho")}
+          </p>
+          <.action_button
+            href="https://maps.app.goo.gl/Wfk57Nmdbcvr2kZ77"
+            target="_blank"
+            rel="noopener noreferrer"
+            title={gettext("Get Directions")}
+            icon="hero-arrow-up-right"
+            icon_pos="right"
+            variant="softer"
+            class="m-0! self-start! px-3! py-1.5! text-xs! sm:text-sm!"
+            title_class="text-xs sm:text-sm"
+          />
+        </div>
       </div>
-      <div class="w-full select-none lg:w-3/5">
-        <img src={~p"/images/map/location.svg"} alt="" />
+      <div class="self-start lg:self-center">
+        <ul class="flex flex-col gap-3 font-mono sm:gap-4">
+          <li>
+            <.link
+              href={"tel:#{tel()}"}
+              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+            >
+              <.icon name="hero-phone" class="size-6 sm:size-7" />
+              <span class="font-pixel">Phone: <span class="underline text-accent">{tel()}</span></span>
+            </.link>
+            <p class="font-pixel-grid pl-10">{gettext("You will be helped from CeSIUM's headquarters. We recommend calling between 11 AM and 7 PM.")}</p>
+          </li>
+          <li>
+            <.link
+              href={"mailto:#{email()}"}
+              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+            >
+              <.icon name="hero-envelope" class="size-6 sm:size-7" />
+              <span class="font-pixel">E-mail: <span class="underline text-accent">{email()}</span></span>
+            </.link>
+            <p class="font-pixel-grid pl-10">
+              {gettext("You will be helped by our team. Expect a response within 24 hours.")}
+            </p>
+          </li>
+          <li>
+            <.link
+              href="https://instagram.com/sei.uminho"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+            >
+              <.icon name="fa-brand-instagram" class="size-6 sm:size-7" />
+              <span class="font-pixel">Instagram: <span class="underline text-accent">{instagram()}</span></span>
+            </.link>
+          </li>
+          <li>
+            <.link
+              href={linkedin()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+            >
+              <.icon name="fa-brand-linkedin-in" class="size-6 sm:size-7" />
+              <span class="font-pixel">LinkedIn: <span class="underline text-accent">Open page</span></span>
+            </.link>
+          </li>
+          <li>
+            <.link
+              href={discord()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 py-2 text-sm leading-relaxed sm:text-base lg:text-lg"
+            >
+              <.icon name="fa-brand-discord" class="size-6 sm:size-7" />
+              <span class="font-pixel">Discord: <span class="underline text-accent">Join server</span></span>
+            </.link>
+          </li>
+        </ul>
       </div>
     </section>
     """
@@ -46,5 +112,17 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
 
   defp tel do
     @tel
+  end
+
+  defp instagram do
+    @instagram
+  end
+
+  defp linkedin do
+    @linkedin
+  end
+
+  defp discord do
+    @discord
   end
 end
