@@ -28,7 +28,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
                   for={form}
                   phx-change="validate"
                   phx-target={@myself}
-                  class="!mt-0"
+                  class="mt-0"
                 >
                   <.field type="hidden" name="identifier" value={id} />
                   <div class="grid space-x-2 grid-cols-9 pl-1">

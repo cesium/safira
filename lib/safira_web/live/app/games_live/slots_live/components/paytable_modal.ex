@@ -14,7 +14,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
   attr :on_cancel, JS, default: %JS{}
 
   attr :body_class, :string,
-    default: "bg-primary w-full rounded-2xl border border-light/10 ring-white p-8 pt-9"
+    default: "bg-primary w-full border border-light/10 ring-white p-8 pt-9"
 
   def paytable_modal(assigns) do
     paylines = Minigames.list_slots_paylines()
@@ -64,7 +64,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
               <%= for {payline, idx} <- Enum.with_index(paylines_filtered) do %>
                 <div class={"flex items-center justify-center gap-2 payline-item #{if idx != 0, do: "hidden", else: ""}"}>
                   <%= for {position, reel_idx} <- Enum.with_index([payline.position_0, payline.position_1, payline.position_2]) do %>
-                    <div class="size-14 sm:size-16 rounded-lg overflow-hidden flex items-center justify-center">
+                    <div class="size-14 sm:size-16 overflow-hidden flex items-center justify-center">
                       <%= if is_nil(position) do %>
                         <span class="text-3xl font-semibold">ANY</span>
                       <% else %>

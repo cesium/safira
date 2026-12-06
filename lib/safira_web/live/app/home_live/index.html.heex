@@ -2,15 +2,16 @@
   title={gettext("Hello, %{current_user_name} 👋", current_user_name: @current_user.name)}
   subtitle="Welcome back"
   size={:xl}
-  title_class="uppercase"
+  title_class="font-pixel uppercase"
   subtitle_class="text-light/60"
+  banner={~p"/images/metaballs.webp"}
   child_class="px-0!"
 >
   <div class="w-full  bg-primary divide-x border-b border-light/5 divide-light/5 grid grid-cols-3 justify-items-center items-center">
     <div class="flex w-full items-center justify-center gap-4 py-3.5">
       <.icon name="fa-sack-dollar-solid" class="size-8 mt-1" />
       <div class="flex flex-col items-start justify-center gap-0.5">
-        <p class="font-bold text-xl">{@attendee_tokens}</p>
+        <p class="font-pixel text-xl">{@attendee_tokens}</p>
         <p class="uppercase text-xs text-light/50">tokens</p>
       </div>
     </div>
@@ -18,7 +19,7 @@
     <div class="flex w-full items-center justify-center gap-4 py-3.5">
       <.icon name="fa-medal-solid" class="size-8 mt-1" />
       <div class="flex flex-col items-start justify-center gap-0.5">
-        <p class="font-bold text-xl">{@attendee_badge_count}</p>
+        <p class="font-pixel text-xl">{@attendee_badge_count}</p>
         <p class="uppercase text-xs text-light/50">badges</p>
       </div>
     </div>
@@ -26,7 +27,7 @@
     <div class="flex w-full items-center justify-center gap-4 py-3.5">
       <.icon name="fa-ticket-solid" class="size-8 mt-1 -rotate-80" />
       <div class="flex flex-col items-start justify-center gap-0.5">
-        <p class="font-bold text-xl">{@attendee_entries}</p>
+        <p class="font-pixel text-xl">{@attendee_entries}</p>
         <p class="uppercase text-xs text-light/50">entries</p>
       </div>
     </div>
@@ -36,7 +37,7 @@
     <div class="flex min-w-0 flex-col gap-y-8 p-6">
       <div class="flex flex-row items-center pb-2 h-12 border-b-2 border-light/10">
         <.icon name="fa-location-dot-solid" class="size-4 text-accent" />
-        <h1 class="font-semibold uppercase px-2 text-light/40">Checkpoint</h1>
+        <h1 class="font-pixel-grid font-semibold uppercase px-2 text-light/40">Checkpoint</h1>
       </div>
 
       <ol class="flex min-w-0 flex-col gap-y-9 sm:gap-y-10 pl-2">
@@ -88,7 +89,7 @@
     <div class="flex min-w-0 flex-col items-center gap-y-8 p-6">
       <div class="flex flex-row items-center pb-2 h-12 w-full border-b-2 border-light/10">
         <.icon name="fa-medal-solid" class="size-4 text-accent" />
-        <h1 class="font-semibold uppercase px-2 text-light/40">Latest badges</h1>
+        <h1 class="font-pixel-grid font-semibold uppercase px-2 text-light/40">Latest badges</h1>
 
         <div class="flex items-center pl-2 group flex-1 justify-end">
           <.link
@@ -126,15 +127,20 @@
     <div class="flex min-w-0 flex-col gap-y-8 p-6">
       <div class="flex h-12 min-w-0 flex-row items-center border-b-2 border-light/10 pb-2">
         <.icon name="fa-file-solid" class="size-4 text-accent" />
-        <h1 class="font-semibold uppercase px-2 text-light/40">CV Upload</h1>
+        <h1 class="font-pixel-grid font-semibold uppercase px-2 text-light/40">CV Upload</h1>
       </div>
       <.live_component
         module={SafiraWeb.Components.CVUpload}
         id={@current_user.attendee.id || :new}
         current_user={@current_user}
-        in_app={true}
         patch={~p"/app"}
-      />
+        class="mt-0"
+        uploader_radius="rounded-none"
+      >
+        <:submit>
+          <.action_button title="Upload" class="w-full" phx-disable-with="Uploading..." />
+        </:submit>
+      </.live_component>
     </div>
   </div>
 </.page>

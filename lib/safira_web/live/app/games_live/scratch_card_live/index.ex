@@ -21,7 +21,7 @@ defmodule SafiraWeb.App.GamesLive.ScratchCardLive.Index do
 
     {:ok,
      socket
-     |> assign(current_page: :scratch_card)
+     |> assign(current_page: :games)
      |> assign(is_scratching?: false)
      |> assign(is_revealed: false)
      |> assign(attendee_tokens: socket.assigns.current_user.attendee.tokens)

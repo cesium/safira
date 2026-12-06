@@ -13,7 +13,12 @@
           {gettext("Download CVs")}
         </.button>
       </.link>
-      <.simple_form :if={@all_enabled} for={@form} phx-change="validate" class="sm:flex hidden">
+      <.simple_form
+        :if={@all_enabled}
+        for={@form}
+        phx-change="validate"
+        class="mt-10 sm:flex hidden"
+      >
         <.field field={@form[:all]} type="switch" label="All" wrapper_class="pb-2" />
       </.simple_form>
     </div>

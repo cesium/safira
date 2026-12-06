@@ -15,7 +15,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Leaderboard do
     ~H"""
     <div class="w-full">
       <.leaderboard_top_3 entries={Enum.take(@entries, 3)} />
-      <ul class="flex flex-col mt-6 w-full divide-y divide-light/5 bg-light/2 border border-light/5 rounded-xl">
+      <ul class="flex flex-col mt-6 w-full divide-y divide-light/5 bg-light/2 border border-light/5">
         <.leaderboard_entry
           :for={entry <- Enum.drop(@entries, 3)}
           entry={entry}
@@ -54,17 +54,17 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Leaderboard do
       <div class={["flex flex-col w-full items-center mt-8 mb-4", @winner && "-translate-y-20"]}>
         <.icon
           :if={@winner}
-          name="fa-crown fa-crown-solid"
+          name="fa-crown-solid"
           class="w-10 h-10 translate-y-4 text-accent"
         />
         <.avatar
-          handle={@entry.handle}
+          name={@entry.name}
           size={:xl}
           src={get_picture_url(@entry)}
           class="border-3 border-light shadow-[0_0_20px_2px] shadow-white/25 rounded-full"
           link={~p"/app/user/#{@entry.handle}"}
         />
-        <span class="bg-light text-dark rounded-full px-2 -translate-y-4 select-none font-semibold border-light border-2">
+        <span class="bg-light text-dark px-2 -translate-y-4 select-none font-semibold border-light border-2">
           {@pos}
         </span>
         <p class="font-semibold truncate max-w-28 sm:max-w-full">{@entry.name}</p>
@@ -85,7 +85,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Leaderboard do
     ~H"""
     <li class={[
       "flex flex-row py-4 pl-3 pr-4 md:pl-7 md:pr-8 justify-between items-center text-white gap-3",
-      @self && "bg-accent/20 rounded-b-xl"
+      @self && "bg-accent/20"
     ]}>
       <div class="flex flex-row gap-4 items-center min-w-0 flex-1">
         <p class="font-bold text-center tabular-nums min-w-[3ch] shrink-0 leading-none">
@@ -94,7 +94,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Leaderboard do
 
         <.link class="flex items-center gap-4 min-w-0 flex-1" navigate={"/app/user/#{@entry.handle}"}>
           <.avatar
-            handle={@entry.handle}
+            name={@entry.name}
             size={:sm}
             class={"#{if @self do "bg-accent/10 border-2 border-accent/10" else "bg-light/5 border-2 border-light/5" end} rounded-full shrink-0"}
             src={get_picture_url(@entry)}

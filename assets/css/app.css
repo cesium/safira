@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './components.css';
+@import './components.css' layer(components);
 
 @plugin "@tailwindcss/forms";
 @plugin "../vendor/heroicons.js";

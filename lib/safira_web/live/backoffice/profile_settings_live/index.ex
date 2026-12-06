@@ -10,14 +10,22 @@ defmodule SafiraWeb.Backoffice.ProfileSettingsLive do
           module={SafiraWeb.UserAuth.Components.UserProfileSettings}
           id="attendee-user-profile-settings"
           user={@current_user}
-        />
+        >
+          <:submit>
+            <.button class="w-full">Save Profile</.button>
+          </:submit>
+        </.live_component>
         <.live_component
           module={SafiraWeb.Components.CVUpload}
           id={@current_user.id || :new}
           current_user={@current_user}
           action={@live_action}
           patch={~p"/dashboard/profile_settings"}
-        />
+        >
+          <:submit>
+            <.button phx-disable-with="Uploading...">Upload</.button>
+          </:submit>
+        </.live_component>
       </div>
     </.page>
     """

@@ -14,7 +14,7 @@ defmodule SafiraWeb.App.GamesLive.ScratchCardLive.Components.PaytableModal do
   attr :on_cancel, JS, default: %JS{}
 
   attr :body_class, :string,
-    default: "bg-primary w-full rounded-2xl border border-light/10 ring-white p-8 pt-9"
+    default: "bg-primary w-full border border-light/10 ring-white p-8 pt-9"
 
   def paytable_modal(assigns) do
     drops = Minigames.list_scratch_card_drops()

@@ -26,7 +26,7 @@ defmodule SafiraWeb.App.GamesLive.CoinFlipLive.Components.Room do
       data-player2-id={@room.player2_id}
       data-fee={@coin_flip_fee}
       class={[
-        "relative grid grid-cols-3 items-center gap-2 sm:gap-4 bg-light/5 w-full rounded-md p-3 sm:p-4",
+        "relative grid grid-cols-3 items-center gap-2 sm:gap-4 bg-light/5 w-full p-3 sm:p-4",
         @current_user.attendee.id in [@room.player1_id, @room.player2_id] && not @room.finished &&
           "border-2 border-accent/50 shadow-[0px_0px_20px_2px] shadow-accent/40",
         (@current_user.attendee.id not in [@room.player1_id, @room.player2_id] || @room.finished) &&
@@ -90,7 +90,7 @@ defmodule SafiraWeb.App.GamesLive.CoinFlipLive.Components.Room do
       <%= if @player_id do %>
         <div class="relative inline-flex">
           <.avatar
-            handle={@player.user.handle}
+            name={@player.user.name}
             src={
               Uploaders.UserPicture.url({@player.user.picture, @player.user}, :original, signed: true)
             }

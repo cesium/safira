@@ -12,7 +12,7 @@ defmodule SafiraWeb.App.StoreLive.Components.ProductCard do
     <.link
       id={@id}
       patch={~p"/app/store/product/#{@data.id}"}
-      class={"w-full flex flex-col items-center group overflow-hidden border-white/10 border-2 rounded-xl hover:-translate-y-1 transition-all duration-300 #{if @data.stock == 0 do "opacity-50" end}"}
+      class={"w-full flex flex-col items-center group overflow-hidden border-white/10 border-2 hover:-translate-y-1 transition-all duration-300 #{if @data.stock == 0 do "opacity-50" end}"}
     >
       <figure class={["w-full aspect-square filter-none", product_gradient_class(@data.id)]}>
         <%= if @data.image do %>
@@ -27,7 +27,7 @@ defmodule SafiraWeb.App.StoreLive.Components.ProductCard do
           {@data.name}
         </p>
         <p class="text-center py-1">
-          <span class={"border-2 rounded-lg border-light shadow-accent/50 px-8 transition-all duration-300 ease-in-out py-2 font-semibold flex justify-center gap-2 items-center#{if @data.stock > 0 do " group-hover:shadow-[0_0_20px_1px] group-hover:border-accent group-hover:bg-accent group-hover:text-primary" end}"}>
+          <span class={"border-2 border-white/20 px-8 transition-colors duration-300 ease-in-out py-2 font-semibold flex justify-center gap-2 items-center#{if @data.stock > 0 do " group-hover:bg-linear-to-t group-hover:from-accent/30 group-hover:to-accent/10 group-hover:to-50%" end}"}>
             <%= if @data.stock != 0 do %>
               <.icon name="fa-sack-dollar-solid" class="w-3.5" />
               {@data.price}

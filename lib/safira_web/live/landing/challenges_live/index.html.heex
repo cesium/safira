@@ -27,7 +27,7 @@
         <% end %>
       </ul>
     </div>
-    <div class="hidden xl:flex">
+    <div :if={@selected_challenge} class="hidden xl:flex">
       <div>
         <h2 class="font-pixel uppercase select-none text-3xl text-white md:text-4xl xl:text-5xl">
           {@selected_challenge.name}

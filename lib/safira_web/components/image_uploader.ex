@@ -11,6 +11,7 @@ defmodule SafiraWeb.Components.ImageUploader do
   attr :icon, :string, default: "hero-photo"
   attr :preview_disabled, :boolean, default: false
   attr :rounded, :boolean, default: false
+  attr :radius, :string, default: "rounded-xl", doc: "Corner radius when not rounded."
 
   slot :placeholder, required: false, doc: "Slot for the placeholder content."
 
@@ -22,7 +23,7 @@ defmodule SafiraWeb.Components.ImageUploader do
       class={[
         "transition-colors hover:cursor-pointer hover:bg-lightShade/30 dark:hover:bg-darkShade/20 border-2 border-dashed border-lightShade dark:border-darkShade",
         @rounded && "rounded-full overflow-hidden",
-        not @rounded && "rounded-xl",
+        not @rounded && @radius,
         @class
       ]}
       onclick={"document.getElementById('#{@upload.ref}').click()"}
