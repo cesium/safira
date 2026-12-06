@@ -6,14 +6,15 @@ defmodule SafiraWeb.Landing.Components.Socials do
 
   def socials(assigns) do
     ~H"""
-    <ul class="flex items-center gap-4 md:gap-5">
-      <li :for={link <- links()} class="flex items-center justify-center">
+    <ul class="flex flex-col justify-items-start">
+      <li :for={link <- links()} class="flex items-center">
         <.link
           href={link.url}
           target="_blank"
-          class="transition-colors duration-75 ease-in hover:text-accent"
+          class="transition-colors duration-75 ease-in hover:text-accent flex flex-row gap-2 items-center text-left mb-2 text-sm"
         >
           <.icon name={link.icon} class="w-4 h-4" />
+          <p>{link.name}</p>
         </.link>
       </li>
     </ul>
@@ -24,31 +25,23 @@ defmodule SafiraWeb.Landing.Components.Socials do
     [
       %{
         icon: "fa-brand-instagram",
-        url: "https://instagram.com/sei.uminho"
+        url: "https://instagram.com/sei.uminho",
+        name: "Instagram"
       },
       %{
         icon: "fa-brand-linkedin-in",
-        url: "https://linkedin.com/company/sei-cesium"
-      },
-      %{
-        icon: "fa-brand-github",
-        url: "https://github.com/cesium/safira"
-      },
-      %{
-        icon: "fa-brand-x-twitter",
-        url: "https://x.com/cesiuminho"
-      },
-      %{
-        icon: "fa-brand-facebook",
-        url: "https://facebook.com/SEI.UMinho"
+        url: "https://linkedin.com/company/sei-cesium",
+        name: "LinkedIn"
       },
       %{
         icon: "fa-brand-discord",
-        url: "https://discord.gg/stUtCjsnHx"
+        url: "https://discord.gg/stUtCjsnHx",
+        name: "Discord"
       },
       %{
         icon: "hero-envelope-solid",
-        url: "mailto:geral@seium.org"
+        url: "mailto:geral@seium.org",
+        name: "Email"
       }
     ]
   end

@@ -62,13 +62,19 @@ defmodule Safira.Contest do
 
   def list_badges(params) do
     Badge
-    |> Flop.validate_and_run(params, for: Badge)
+    |> Flop.validate_and_run(params,
+      for: Badge,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   def list_badges(%{} = params, opts) when is_list(opts) do
     Badge
     |> apply_filters(opts)
-    |> Flop.validate_and_run(params, for: Badge)
+    |> Flop.validate_and_run(params,
+      for: Badge,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   @doc """
@@ -109,8 +115,10 @@ defmodule Safira.Contest do
     |> join(:inner, [br], b in Badge, on: b.id == br.badge_id, as: :badge)
     |> where([br, b], br.attendee_id == ^attendee_id)
     |> preload([:badge, attendee: [:user], redeemed_by: [:user]])
-    |> order_by([br], desc: br.inserted_at)
-    |> Flop.validate_and_run(params, for: BadgeRedeem)
+    |> Flop.validate_and_run(params,
+      for: BadgeRedeem,
+      default_order: %{order_by: [:inserted_at, :id], order_directions: [:desc, :desc]}
+    )
   end
 
   @doc """
@@ -179,7 +187,10 @@ defmodule Safira.Contest do
     |> join(:inner, [br, a], u in assoc(a, :user), as: :user)
     |> preload(attendee: [:user], redeemed_by: [:user])
     |> apply_filters(opts)
-    |> Flop.validate_and_run(params, for: BadgeRedeem)
+    |> Flop.validate_and_run(params,
+      for: BadgeRedeem,
+      default_order: %{order_by: [:inserted_at, :id], order_directions: [:desc, :desc]}
+    )
   end
 
   @doc """
@@ -224,6 +235,37 @@ defmodule Safira.Contest do
   end
 
   @doc """
+  Lists all badges with their respective redeem status associated with an attendee, paginated and ordered by redeemed date.
+
+  ## Examples
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36})
+
+      iex> list_attendee_badgedex_badges(attendee_id, %{page: 1, page_size: 36}, true)
+  """
+  def list_attendee_badgedex_badges(attendee_id, params, only_owned \\ false) do
+    query =
+      Badge
+      |> join(:inner, [b], c in assoc(b, :category), as: :category)
+      |> join(:left, [b], br in BadgeRedeem,
+        as: :badge_redeem,
+        on: br.badge_id == b.id and br.attendee_id == ^attendee_id
+      )
+      |> where([category: c, badge_redeem: br], not c.hidden or not is_nil(br.id))
+      |> preload([category: c], category: c)
+      |> select_merge([badge_redeem: br], %{redeemed_at: br.inserted_at})
+
+    query =
+      if only_owned do
+        where(query, [badge_redeem: br], not is_nil(br.id))
+      else
+        query
+      end
+
+    Flop.validate_and_run(query, params, for: Badge)
+  end
+
+  @doc """
   Lists all badges that can currently be redeemed.
 
   ## Examples
@@ -247,14 +289,20 @@ defmodule Safira.Contest do
   def list_available_badges(params) do
     Badge
     |> where([b], b.begin <= ^DateTime.utc_now() and b.end >= ^DateTime.utc_now() and b.givable)
-    |> Flop.validate_and_run(params, for: Badge)
+    |> Flop.validate_and_run(params,
+      for: Badge,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   def list_available_badges(%{} = params, opts) when is_list(opts) do
     Badge
     |> apply_filters(opts)
     |> where([b], b.begin <= ^DateTime.utc_now() and b.end >= ^DateTime.utc_now() and b.givable)
-    |> Flop.validate_and_run(params, for: Badge)
+    |> Flop.validate_and_run(params,
+      for: Badge,
+      default_order: %{order_by: [:name, :id], order_directions: [:asc, :asc]}
+    )
   end
 
   @doc """
@@ -850,7 +898,7 @@ defmodule Safira.Contest do
     Multi.new()
     |> Multi.update(
       attendee_update_tokens_operation_name,
-      Attendee.changeset(attendee, %{tokens: tokens})
+      Attendee.update_tokens_changeset(attendee, %{tokens: tokens})
     )
     |> Multi.run(daily_tokens_fetch_operation_name, fn repo, _changes ->
       {:ok,
@@ -883,7 +931,7 @@ defmodule Safira.Contest do
     Multi.new()
     |> Multi.update(
       attendee_update_tokens_operation_name,
-      Attendee.changeset(attendee, %{tokens: max(attendee.tokens - tokens, 0)})
+      Attendee.update_tokens_changeset(attendee, %{tokens: max(attendee.tokens - tokens, 0)})
     )
     |> Multi.run(daily_tokens_fetch_operation_name, fn repo, _changes ->
       {:ok,

@@ -2,7 +2,9 @@
   <.metaballs />
   <div class={[Map.get(assigns, :current_page) != :home && "bg-black"]}>
     <.navbar
-      class={Map.get(assigns, :current_page) == :home && "absolute inset-x-0 top-0 z-10"}
+      class={[
+        Map.get(assigns, :current_page) in [:home, :team] && "absolute inset-x-0 top-0 z-50"
+      ]}
       pages={SafiraWeb.Config.landing_pages()}
       registrations_open?={Safira.Event.registrations_open?()}
       current_user={Map.get(assigns, :current_user)}
@@ -13,14 +15,5 @@
       {@inner_content}
     </main>
   </div>
-  <.footer>
-    <:tip :if={
-      Map.get(assigns, :current_page, nil) in [:home, :schedule, :speakers, :faqs] and
-        Safira.Event.get_feature_flag("challenges_enabled")
-    }>
-      Have you checked out the
-      <.link class="underline" navigate={~p"/challenges"}>challenges</.link>
-      yet? <.link href="https://www.youtube.com/watch?v=xvFZjo5PgG0">🏆</.link>
-    </:tip>
-  </.footer>
+  <.footer />
 </div>

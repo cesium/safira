@@ -19,7 +19,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
             <.table_search
               id="attendees-table-name-search"
               params={@params}
-              field={:name}
+              field={:attendee_name}
               path={~p"/dashboard/badges/#{@badge.id}/redeems"}
               placeholder={gettext("Search for attendees")}
             />
@@ -103,8 +103,11 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
       {:ok, _} ->
         {:noreply, stream_delete(socket, :redeems, badge_redeem)}
 
-      {:error, _reason} ->
-        {:noreply, socket}
+      {:error, _, _, _} ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Failed to revoke the badge redeem."))
+         |> push_patch(to: ~p"/dashboard/badges/#{socket.assigns.badge.id}/redeems")}
     end
   end
 
