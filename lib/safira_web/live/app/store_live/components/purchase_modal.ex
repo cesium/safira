@@ -14,8 +14,7 @@ defmodule SafiraWeb.App.StoreLive.Components.PurchaseModal do
   attr :tokens, :integer, required: true
 
   attr :body_class, :string,
-    default:
-      "bg-primary w-full max-w-lg mx-auto rounded-2xl border border-light/10 ring-white p-8 pt-9"
+    default: "bg-primary w-full max-w-lg mx-auto border border-light/10 ring-white p-8 pt-9"
 
   def purchase_modal(assigns) do
     ~H"""
@@ -30,16 +29,16 @@ defmodule SafiraWeb.App.StoreLive.Components.PurchaseModal do
       <div class="flex flex-col items-center gap-6">
         <.icon name="fa-bag-shopping-solid" class="size-12" />
         <span class="text-center space-y-2">
-          <h2 class="uppercase text-xl font-bold">{gettext("Purchase confirmed")}</h2>
+          <h2 class="font-pixel uppercase text-xl font-bold">{gettext("Purchase confirmed")}</h2>
           <p class="text-sm text-light/50">{gettext("Product added to your vault")}</p>
         </span>
 
-        <div class="flex flex-col items-center gap-4 mt-2 w-full bg-dark-muted/10 p-4 rounded-xl border border-light/5">
+        <div class="flex flex-col items-center gap-4 mt-2 w-full bg-dark-muted/10 p-4 border border-light/5">
           <p class="font-bold text-lg">{@purchase.name}</p>
 
-          <div class="flex items-center justify-center gap-2 w-full rounded-xl border border-accent/40 bg-accent/5 p-4">
+          <div class="flex items-center justify-center gap-2 w-full border border-accent/40 bg-accent/5 p-4">
             <.icon name="fa-sack-dollar-solid" class="size-4" />
-            <p class="text-xl md:text-2xl font-black">{@purchase.price}</p>
+            <p class="font-pixel text-xl md:text-2xl">{@purchase.price}</p>
             <p class="text-sm text-light/50 -mb-1 md:-mb-2">tokens</p>
           </div>
 

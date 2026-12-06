@@ -3,7 +3,6 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   use SafiraWeb, :component
 
   import SafiraWeb.Components.{Avatar, Dropdown}
-  import SafiraWeb.Landing.Components.JoinUs
 
   attr :pages, :list, default: []
   attr :registrations_open?, :boolean, default: false
@@ -19,19 +18,28 @@ defmodule SafiraWeb.Landing.Components.Navbar do
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
 
-        <div class="hidden lg:flex items-center gap-12 select-none">
+        <div class="hidden lg:flex items-center gap-8.75 select-none">
           <.link
             :if={!@current_user}
             navigate={~p"/users/log_in"}
-            class="text-sm text-white transition-colors duration-75 ease-in hover:text-accent text-nowrap"
+            class="text-base text-white transition-colors duration-75 ease-in hover:text-accent"
           >
             Log in
           </.link>
-          <.join_us :if={@registrations_open? && !@current_user} />
-          <.dropdown :if={@current_user}>
+          <.link
+            :if={@registrations_open? && !@current_user}
+            navigate={~p"/users/register"}
+            class="font-pixel text-base text-accent transition-colors duration-75 ease-in hover:text-white"
+          >
+            Join Us
+          </.link>
+          <.dropdown
+            :if={@current_user}
+            menu_items_wrapper_class="rounded-none bg-primary border-2 border-white/20 shadow-none ring-0"
+          >
             <:trigger_element>
               <.avatar
-                handle={@current_user.handle}
+                name={@current_user.name}
                 src={
                   Uploaders.UserPicture.url(
                     {@current_user.picture, @current_user},
@@ -40,17 +48,19 @@ defmodule SafiraWeb.Landing.Components.Navbar do
                   )
                 }
                 size={:sm}
-                class="ring-2 rounded-full ring-white"
+                class="rounded-full border-2 border-white/20 transition-colors duration-300 hover:border-accent"
               />
             </:trigger_element>
             <.dropdown_menu_item
               :if={user_type?(@current_user, :staff)}
+              class="font-pixel uppercase text-white bg-transparent hover:bg-accent/10 hover:text-accent"
               link_type="a"
               to="/dashboard/scanner"
               label="Dashboard"
             />
             <.dropdown_menu_item
               :if={user_type?(@current_user, :attendee)}
+              class="font-pixel uppercase text-white bg-transparent hover:bg-accent/10 hover:text-accent"
               link_type="a"
               to={
                 if @current_user.confirmed_at,
@@ -61,11 +71,13 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             />
             <.dropdown_menu_item
               :if={user_type?(@current_user, :company)}
+              class="font-pixel uppercase text-white bg-transparent hover:bg-accent/10 hover:text-accent"
               link_type="a"
               to="/sponsor/scanner"
               label="Scanner"
             />
             <.dropdown_menu_item
+              class="font-pixel uppercase text-white bg-transparent hover:bg-accent/10 hover:text-accent"
               link_type="a"
               method="delete"
               to="/users/log_out"
@@ -160,9 +172,14 @@ defmodule SafiraWeb.Landing.Components.Navbar do
           >
             Log in
           </.link>
-          <div :if={@registrations_open? && !@current_user} class="flex">
-            <.join_us />
-          </div>
+          <.link
+            :if={@registrations_open? && !@current_user}
+            navigate={~p"/users/register"}
+            phx-click={hide_mobile_navbar()}
+            class="font-pixel uppercase text-3xl text-accent transition-colors duration-75 ease-in hover:text-white"
+          >
+            Join Us
+          </.link>
           <.link
             :if={user_type?(@current_user, :staff)}
             patch={~p"/dashboard/scanner"}

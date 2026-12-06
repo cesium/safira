@@ -17,7 +17,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.LatestWins do
             class="flex gap-4 flex-center items-center min-w-0"
           >
             <.avatar
-              handle={entry.attendee.user.handle}
+              name={entry.attendee.user.name}
               size={:sm}
               src={
                 Uploaders.UserPicture.url(

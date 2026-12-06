@@ -2,13 +2,13 @@
   title="Scratch Card"
   size={:xl}
   child_class="xl:h-full xl:min-h-0 xl:overflow-hidden"
-  title_class="uppercase"
+  title_class="font-pixel uppercase"
   back_to_link="/app/games"
   back_to_link_text="Back to Minigames"
   back_to_link_class="text-light/50 hover:text-white mt-2 transition-colors duration-300"
 >
   <:actions>
-    <span class="text-semibold text-xl flex place-items-center gap-2">
+    <span class="font-pixel text-xl flex place-items-center gap-2">
       <.icon name="fa-sack-dollar-solid" />
       {@attendee_tokens}
     </span>
@@ -20,15 +20,15 @@
       phx-hook="ScratchCard"
       class="flex flex-col items-center gap-8 w-full px-0 sm:px-6"
     >
-      <div class="relative flex items-center justify-center rounded-3xl border border-light/10 bg-light/5 p-2 h-84 w-84">
+      <div class="relative flex items-center justify-center border border-light/10 bg-light/5 p-2 h-84 w-84">
         <%= if is_nil(assigns[:current_scratch_card]) do %>
-          <div class="absolute inset-2 z-10 flex flex-col items-center justify-center rounded-2xl border border-light/10 bg-primary/80 px-6 text-center backdrop-blur-sm">
+          <div class="absolute inset-2 z-10 flex flex-col items-center justify-center border border-light/10 bg-primary/80 px-6 text-center backdrop-blur-sm">
             <.icon name="fa-lock-solid" class="size-8" />
           </div>
         <% end %>
 
         <div
-          class="bg-primary h-full w-full rounded-2xl border border-light/10 gap-8 grid grid-cols-3 p-6"
+          class="bg-primary h-full w-full border border-light/10 gap-8 grid grid-cols-3 p-6"
           style="background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06) 4px, transparent 4px, transparent 10px)"
         >
           <%= if (assigns[:current_scratch_card] && assigns[:current_symbols]) do %>
@@ -53,7 +53,7 @@
           phx-update="ignore"
           width="318"
           height="318"
-          class="absolute rounded-2xl transition-opacity duration-300"
+          class="absolute transition-opacity duration-300"
         />
       </div>
 
@@ -90,7 +90,7 @@
       <div class="flex flex-col w-full xl:flex-1 xl:min-h-0">
         <div class="inline-flex items-center gap-2 pb-2 w-full">
           <.icon name="fa-award-solid" class="size-5 text-accent" />
-          <h2 class="text-lg self-start text-light/50 uppercase font-bold">
+          <h2 class="font-pixel-grid text-lg self-start text-light/50 uppercase font-bold">
             {gettext("Latest Wins")}
           </h2>
         </div>

@@ -12,8 +12,8 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Prizes do
     assigns = assign(assigns, :sorted_prizes, sorted_prizes)
 
     ~H"""
-    <div class="mt-8 flex flex-col gap-8 bg-light/2 border border-light/5 p-5 md:p-8 rounded-xl w-full h-full">
-      <h2 class="uppercase flex items-center gap-2 text-light/50 text-sm">
+    <div class="mt-8 flex flex-col gap-8 bg-light/2 border border-light/5 p-5 md:p-8 w-full h-full">
+      <h2 class="font-pixel-grid uppercase flex items-center gap-2 text-light/50 text-sm">
         <.icon name="hero-trophy-solid" class="size-3.5 sm:size-4 text-accent" />
         {gettext("Prizes")}
       </h2>
@@ -35,7 +35,10 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Prizes do
     ~H"""
     <div class="flex flex-col items-center gap-2 sm:gap-6">
       <div class="flex flex-col items-center gap-2">
-        <.icon name="hero-trophy" class={"size-4 sm:size-5.5 #{get_place_classes(@prize.place)}"} />
+        <.icon
+          name="hero-trophy-solid"
+          class={"size-4 sm:size-5.5 #{get_place_classes(@prize.place)}"}
+        />
         <h3 class="font-bold leading-tight text-sm sm:text-base text-center wrap-break-word">
           {@prize.prize.name}
         </h3>
@@ -44,7 +47,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Prizes do
         </p>
       </div>
       <div class={[
-        "w-full max-w-full mx-auto border-x border-t rounded-t-lg bg-linear-to-b",
+        "w-full max-w-full mx-auto border-x border-t bg-linear-to-b",
         get_podium_classes(@prize.place)
       ]}>
       </div>

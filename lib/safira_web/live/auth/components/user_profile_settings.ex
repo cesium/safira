@@ -2,6 +2,8 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
   @moduledoc """
   Component responsible for the user profile settings (change name, handle, password, email, etc.)
   Can be used in the backoffice or in the app.
+
+  Callers pass the submit button in a `:submit` slot.
   """
 
   use SafiraWeb, :live_component
@@ -11,7 +13,6 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
 
   import SafiraWeb.Components.Avatar
   import SafiraWeb.Components.Forms
-  import SafiraWeb.Components.Button
   import SafiraWeb.Components.ImageUploader
 
   alias Safira.Accounts
@@ -40,17 +41,14 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
 
     base_path = get_base_path_by_user_type(user)
 
-    in_app? = user.type == :attendee
-
     socket =
       socket
-      |> assign(user: user)
+      |> assign(assigns)
       |> assign(:profile_form, to_form(profile_changeset))
       |> assign(new_user_session_form: to_form(new_user_session_changeset))
       |> assign(current_password: nil)
       |> assign(trigger_form_action: false)
       |> assign(base_path: base_path)
-      |> assign(in_app?: in_app?)
       |> assign(notification_text: nil)
 
     {:ok, socket}
@@ -153,5 +151,37 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
       _errors ->
         {:ok, user}
     end
+  end
+
+  attr :icon, :string, required: true
+  attr :title, :string, required: true
+
+  defp settings_section(assigns) do
+    ~H"""
+    <div class="flex flex-row items-center pb-2 mb-4 h-12 border-b-2 border-current/10">
+      <.icon name={@icon} class="size-4 text-accent" />
+      <h2 class="font-pixel-grid font-semibold uppercase tracking-wider text-xs px-2 text-current/50">
+        {@title}
+      </h2>
+    </div>
+    """
+  end
+
+  attr :field, Phoenix.HTML.FormField, required: true
+  attr :label, :string, required: true
+  attr :type, :string, default: "text"
+  attr :rest, :global, include: ~w(required value)
+
+  defp settings_field(assigns) do
+    ~H"""
+    <.field
+      field={@field}
+      type={@type}
+      label={@label}
+      class="rounded-none border-2 border-current/20 bg-current/5 text-current focus:border-accent/60 focus:outline-none focus:ring-0"
+      label_class="font-pixel-grid uppercase tracking-wider text-xs text-current/50"
+      {@rest}
+    />
+    """
   end
 end
