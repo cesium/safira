@@ -45,7 +45,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
         <div id="activity-carousel" class="w-full" phx-hook="ActivityCarousel">
           <div
             data-carousel-track
-            class="relative left-1/2 -translate-x-1/2 grid grid-flow-col auto-cols-[82vw] gap-3 items-start w-screen max-w-7xl mx-auto px-[9vw] overflow-x-auto overscroll-x-contain snap-x snap-mandatory scrollbar-hide md:auto-cols-[45vw] md:px-[27.5vw] lg:static lg:translate-x-0 lg:w-full lg:px-0 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-4 lg:overflow-visible lg:snap-none"
+            class="relative left-1/2 -translate-x-1/2 grid grid-flow-col auto-cols-[82vw] gap-3 items-start w-screen max-w-7xl mx-auto px-[9vw] overflow-x-auto overscroll-x-contain snap-x snap-mandatory scrollbar-hide md:auto-cols-[45vw] md:px-[27.5vw] lg:static lg:translate-x-0 lg:w-full lg:max-w-[76.25rem] lg:px-0 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-4 lg:overflow-visible lg:snap-none"
           >
             <div :for={group <- @activity_card_groups} class={group.class}>
               <.activity_card
@@ -99,7 +99,8 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "As empresas terão balcões pelo recinto para poderes conhecer as oportunidades que têm para ti.",
             img_src: ~p"/images/landing/stands.webp",
-            link: "/activities/stands"
+            # TODO
+            link: ~p"/"
           },
           %{
             index: 1,
@@ -107,7 +108,8 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "Concursos ao vivo nos quais podes ser tanto espectador como participante - e, possivelmente, premiado!",
             img_src: ~p"/images/landing/gameshows.webp",
-            link: "/activities/gameshows"
+            # TODO
+            link: ~p"/"
           }
         ]
       },
@@ -119,8 +121,10 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             title: "Workshops",
             description:
               "Atividades interativas organizadas por oradores e empresas que te convidam a meter as mãos na massa.",
+            # TODO: Replace this image because it duplicates the Stands image.
             img_src: ~p"/images/landing/workshops.webp",
-            link: "/activities/workshops"
+            # TODO
+            link: ~p"/"
           }
         ]
       },
@@ -133,7 +137,8 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "Palestras temáticas dadas por oradores convidados especiais de empresas de renome.",
             img_src: ~p"/images/landing/talks.webp",
-            link: "/activities/talks"
+            # TODO
+            link: ~p"/"
           },
           %{
             index: 4,
@@ -141,7 +146,8 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "Mesa redonda com múltiplos convidados que discutem um assunto entre si, criando um momento de aprendizagem.",
             img_src: ~p"/images/landing/panel_discussions.webp",
-            link: "/activities/panel-discussions"
+            # TODO
+            link: ~p"/"
           }
         ]
       },
@@ -154,14 +160,16 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "Focados em ligar-te a toda a gente do evento: tanto colegas como profissionais.",
             img_src: ~p"/images/landing/leisure.webp",
-            link: "/activities/leisure"
+            # TODO
+            link: ~p"/"
           },
           %{
             index: 6,
             title: "Nightlife",
             description: "Momentos de descontração e diversão em locais icónicos da cidade.",
             img_src: ~p"/images/landing/nightlife.webp",
-            link: "/activities/nightlife"
+            # TODO
+            link: ~p"/"
           }
         ]
       }

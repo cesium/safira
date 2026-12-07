@@ -20,7 +20,7 @@ export const ActivityCarousel = {
     this.pointerInside = false
     this.focusWithin = false
     this.visible = true
-    this.mobileQuery = window.matchMedia("(max-width: 1023px)")
+    this.mobileQuery = window.matchMedia("(width < 64rem)")
     this.reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     this.updateDots = () => {
@@ -66,7 +66,11 @@ export const ActivityCarousel = {
 
       this.activeCardIndex = cardIndex
       if (behavior === "auto") this.setActiveCard(cardIndex)
-      targetCard.scrollIntoView({ behavior, block: "nearest", inline: "center" })
+
+      const cardRect = targetCard.getBoundingClientRect()
+      const cardCenter = cardRect.left + cardRect.width / 2
+      const trackCenter = this.track.getBoundingClientRect().left + this.track.clientWidth / 2
+      this.track.scrollBy({ left: cardCenter - trackCenter, behavior })
     }
 
     this.updatePlayback = () => {
@@ -97,16 +101,19 @@ export const ActivityCarousel = {
     })
 
     this.onTrackScroll = () => {
+      if (!this.mobileQuery.matches) return
+
       if (!this.scrollFrame) {
         this.scrollFrame = requestAnimationFrame(() => {
           this.scrollFrame = null
-          this.setActiveCard(this.closestCardIndex())
+          if (this.mobileQuery.matches) this.setActiveCard(this.closestCardIndex())
         })
       }
 
       window.clearTimeout(this.scrollEndTimer)
       this.scrollEndTimer = window.setTimeout(() => {
-        if (this.pointerDown) return
+        this.scrollEndTimer = null
+        if (!this.mobileQuery.matches || this.pointerDown) return
 
         const closestCardIndex = this.closestCardIndex()
         const closestCard = this.cards[closestCardIndex]
@@ -148,16 +155,16 @@ export const ActivityCarousel = {
       this.pointerDown = true
       this.updatePlayback()
     })
-    this.el.addEventListener("pointerup", () => {
+    this.onPointerEnd = () => {
+      if (!this.pointerDown) return
+
       this.pointerDown = false
       this.updatePlayback()
       this.onTrackScroll()
-    })
-    this.el.addEventListener("pointercancel", () => {
-      this.pointerDown = false
-      this.updatePlayback()
-      this.onTrackScroll()
-    })
+    }
+    window.addEventListener("pointerup", this.onPointerEnd, true)
+    window.addEventListener("pointercancel", this.onPointerEnd, true)
+    window.addEventListener("blur", this.onPointerEnd)
 
     this.visibilityObserver = new IntersectionObserver(([entry]) => {
       this.visible = entry.isIntersecting
@@ -165,15 +172,26 @@ export const ActivityCarousel = {
     })
     this.visibilityObserver.observe(this.el)
 
-    this.goToCard(this.activeCardIndex, "auto")
+    this.onBreakpointChange = () => {
+      if (this.mobileQuery.matches) {
+        this.goTo(this.index, "auto")
+      } else {
+        window.clearTimeout(this.scrollEndTimer)
+        if (this.scrollFrame !== null) cancelAnimationFrame(this.scrollFrame)
+        this.scrollEndTimer = null
+        this.scrollFrame = null
+      }
+
+      this.updatePlayback()
+    }
 
     this.onPreferenceChange = () => this.updatePlayback()
-    this.mobileQuery.addEventListener("change", this.onPreferenceChange)
+    this.mobileQuery.addEventListener("change", this.onBreakpointChange)
     this.reducedMotionQuery.addEventListener("change", this.onPreferenceChange)
     document.addEventListener("visibilitychange", this.onPreferenceChange)
 
     this.updateDots()
-    this.updatePlayback()
+    this.onBreakpointChange()
   },
 
   destroyed() {
@@ -182,7 +200,12 @@ export const ActivityCarousel = {
     if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame)
     this.track?.removeEventListener("scroll", this.onTrackScroll)
     this.visibilityObserver?.disconnect()
-    this.mobileQuery?.removeEventListener("change", this.onPreferenceChange)
+    if (this.onPointerEnd) {
+      window.removeEventListener("pointerup", this.onPointerEnd, true)
+      window.removeEventListener("pointercancel", this.onPointerEnd, true)
+      window.removeEventListener("blur", this.onPointerEnd)
+    }
+    this.mobileQuery?.removeEventListener("change", this.onBreakpointChange)
     this.reducedMotionQuery?.removeEventListener("change", this.onPreferenceChange)
     document.removeEventListener("visibilitychange", this.onPreferenceChange)
   }

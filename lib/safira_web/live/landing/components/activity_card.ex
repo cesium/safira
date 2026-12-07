@@ -29,9 +29,12 @@ defmodule SafiraWeb.Landing.Components.ActivityCard do
         <div class="grid grid-rows-[1fr] transition-[grid-template-rows] duration-600 ease-[cubic-bezier(1,0,0,1)] lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] lg:group-focus-within:grid-rows-[1fr]">
           <div class="overflow-hidden">
             <div class="pt-2 opacity-100 transition-opacity duration-600 ease-[cubic-bezier(1,0,0,1)] lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100">
-              <.link navigate={@link}>
-                <.action_button title="Saber mais" icon="hero-arrow-right" />
-              </.link>
+              <.action_button
+                title="Saber mais"
+                icon="hero-arrow-right"
+                class="m-0! w-fit"
+                navigate={@link}
+              />
             </div>
           </div>
         </div>
