@@ -3,6 +3,9 @@
 </.overlay>
 <.overlay>
   <div id="about" class="snap-start"></div>
+  <div id="info" class="px-10 md:px-12">
+    <.info_section />
+  </div>
   <div class="px-10 md:px-15">
     <.pitch :if={@has_schedule? || @has_highlighted_speakers? || @has_sponsors?} />
   </div>
