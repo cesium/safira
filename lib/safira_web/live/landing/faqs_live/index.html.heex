@@ -43,6 +43,20 @@
       <h1 class="font-pixel mb-4 select-none text-xl sm:text-2xl lg:text-3xl">
         {gettext("Useful Info")}
       </h1>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <.useful_info
+          title="SURVIVAL"
+          title_icon={~p"/images/icons/survival-guide.svg"}
+          title_suffix="GUIDE"
+          subtitle="All the essentials about SEI: Badges, Tokens, Activities, Networking, Contests and Challenges. Read up on how everything works."
+          basic={false}
+        />
+
+        <div class="flex flex-col gap-5">
+          <.useful_info title="General Regulation" />
+          <.useful_info title="Privacy Policy" />
+        </div>
+      </div>
     </section>
   </div>
 </div>

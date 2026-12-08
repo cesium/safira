@@ -8,12 +8,19 @@ defmodule SafiraWeb.Landing.FAQLive.Components.Faq do
 
   def faq(assigns) do
     ~H"""
-    <div id={@id} class="min-h-52 w-48 shrink-0 overflow-hidden bg-dark-shade p-5 text-white transition-[width] duration-300 sm:p-6">
+    <div
+      id={@id}
+      class="min-h-52 w-48 shrink-0 overflow-hidden bg-dark-card p-5 text-white transition-[width] duration-300 sm:p-6"
+    >
       <div id={"faq-content-#{@id}"} class="grid min-h-40 grid-cols-1 items-stretch gap-4">
         <h2 class="font-pixel select-none text-base md:text-xl">
           {@question}
         </h2>
-        <div id={"faq-answer-#{@id}"} class="max-h-40 overflow-y-auto font-geist text-sm" style="display: none;">
+        <div
+          id={"faq-answer-#{@id}"}
+          class="max-h-40 overflow-y-auto font-geist text-sm"
+          style="display: none;"
+        >
           <p>{@answer}</p>
         </div>
         <button

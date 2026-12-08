@@ -2,7 +2,7 @@ defmodule SafiraWeb.Landing.FAQLive.Index do
   use SafiraWeb, :landing_view
 
   alias Safira.Event
-  import SafiraWeb.Landing.FAQLive.Components.{Faq, FindUs, Countdown}
+  import SafiraWeb.Landing.FAQLive.Components.{Faq, FindUs, Countdown, UsefulInfo}
 
   on_mount {SafiraWeb.VerifyFeatureFlag, "faqs_enabled"}
 
