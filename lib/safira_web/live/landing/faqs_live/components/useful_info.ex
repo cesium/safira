@@ -32,7 +32,7 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
             :if={@title_icon}
             src={@title_icon}
             alt=""
-            class="h-5 shrink-0 sm:h-6 lg:h-8"
+            class="h-6 shrink-0 sm:h-7 lg:h-12"
           />
           <span :if={@title_suffix}>{@title_suffix}</span>
         </div>

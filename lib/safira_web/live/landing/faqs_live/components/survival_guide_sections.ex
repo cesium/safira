@@ -78,27 +78,27 @@ defmodule SafiraWeb.Landing.FAQLive.Components.SurvivalGuideSections do
         <button
           :for={section <- @sections}
           type="button"
-          class="group flex items-start gap-4 text-left text-white"
+          class="group flex items-stretch gap-4 text-left text-white"
           phx-click={
             JS.add_class("hidden", to: "##{@modal_id}-overview")
             |> JS.remove_class("hidden", to: "##{@modal_id}-section-#{section.id}")
           }
         >
-          <span class="flex size-20 shrink-0 items-center justify-end overflow-hidden bg-linear-to-br from-blue-landing to-blue-landing-dark text-accent sm:size-20 md:size-24">
+          <span class="flex size-20 shrink-0 items-center justify-end overflow-hidden bg-linear-to-br from-blue-landing to-blue-landing-dark text-accent md:size-24">
             <.icon
               name={section.icon}
-              class="size-25 shrink-0 translate-x-10 sm:size-30 sm:translate-x-12 md:translate-x-14"
+              class="size-full shrink-0 translate-x-7 sm:translate-x-8 md:translate-x-9"
             />
           </span>
-          <span class="flex flex-col gap-2">
-            <span class="font-pixel flex items-center gap-2 text-xl sm:text-2xl hover:text-accent">
-              {section.title}
+          <span class="flex h-20 min-w-0 flex-1 flex-col gap-2 md:h-24">
+            <span class="flex h-7 min-w-0 items-center gap-2 font-pixel text-xl md:h-8 md:text-2xl">
+              <span class="truncate group-hover:text-accent">{section.title}</span>
               <.icon
                 name="hero-arrow-right"
                 class="size-5 shrink-0 transition-transform group-hover:translate-x-1"
               />
             </span>
-            <span class="font-geist text-sm leading-relaxed text-white/80">
+            <span class="line-clamp-2 overflow-hidden font-geist text-sm leading-5 text-white/80 md:text-base md:leading-6">
               {section.description}
             </span>
           </span>

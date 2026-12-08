@@ -23,13 +23,6 @@ defmodule SafiraWeb.Landing.FAQLive.Components.DocumentModal do
       body_class="relative h-dvh w-full overflow-hidden bg-black/70 px-12 py-12 text-white backdrop-blur-xl md:px-20 md:py-16"
       on_cancel={JS.remove_class("invisible", to: "#landing-bottom-navbar")}
     >
-      <.link
-        href="/"
-        aria-label={gettext("Go to homepage")}
-        class="absolute left-12 top-6 z-50 md:left-20 md:top-8"
-      >
-        <img src={~p"/images/sei-logo.svg"} alt="SEI" class="h-8 w-auto" />
-      </.link>
       <.survival_guide_sections
         :if={@sections != []}
         modal_id={@id}
