@@ -80,6 +80,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
       </nav>
       <nav
         :if={@pages != []}
+        id="landing-bottom-navbar"
         class="fixed inset-x-0 bottom-0 z-30 hidden lg:flex justify-center pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
       >
         <div

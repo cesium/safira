@@ -2,12 +2,15 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
   @moduledoc false
   use SafiraWeb, :component
   import SafiraWeb.Components.Button
+  import SafiraWeb.Landing.FAQLive.Components.DocumentModal
 
   attr :title, :string, required: true
   attr :title_icon, :string, default: nil
   attr :title_suffix, :string, default: nil
   attr :subtitle, :string, default: nil
   attr :basic, :boolean, default: true
+  attr :modal_id, :string, required: true
+  attr :modal_content, :string, required: true
 
   def useful_info(assigns) do
     ~H"""
@@ -41,9 +44,11 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
       </div>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5">
         <.action_button
-          href="https://maps.app.goo.gl/Wfk57Nmdbcvr2kZ77"
-          target="_blank"
-          rel="noopener noreferrer"
+          type="button"
+          phx-click={
+            show_modal(@modal_id)
+            |> JS.add_class("invisible", to: "#landing-bottom-navbar")
+          }
           title={gettext("Open")}
           icon="hero-arrow-right"
           icon_pos="right"
@@ -56,6 +61,7 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
         </span>
       </div>
     </div>
+    <.document_modal id={@modal_id} title={@title} content={@modal_content} />
     """
   end
 end

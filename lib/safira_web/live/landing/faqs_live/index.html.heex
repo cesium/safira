@@ -50,11 +50,21 @@
           title_suffix="GUIDE"
           subtitle="All the essentials about SEI: Badges, Tokens, Activities, Networking, Contests and Challenges. Read up on how everything works."
           basic={false}
+          modal_id="survival-guide-modal"
+          modal_content={@survival_guide}
         />
 
         <div class="flex flex-col gap-5">
-          <.useful_info title="General Regulation" />
-          <.useful_info title="Privacy Policy" />
+          <.useful_info
+            title="General Regulation"
+            modal_id="general-regulation-modal"
+            modal_content={@general_regulation}
+          />
+          <.useful_info
+            title="Privacy Policy"
+            modal_id="privacy-policy-modal"
+            modal_content={@privacy_policy}
+          />
         </div>
       </div>
     </section>
