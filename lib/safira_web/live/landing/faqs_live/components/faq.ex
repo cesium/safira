@@ -18,7 +18,7 @@ defmodule SafiraWeb.Landing.FAQLive.Components.Faq do
         </h2>
         <div
           id={"faq-answer-#{@id}"}
-          class="max-h-40 overflow-y-auto font-geist text-sm"
+          class="scrollbar-hide max-h-40 overflow-y-auto font-geist text-sm"
           style="display: none;"
         >
           <p>{@answer}</p>

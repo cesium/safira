@@ -10,7 +10,8 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
   attr :subtitle, :string, default: nil
   attr :basic, :boolean, default: true
   attr :modal_id, :string, required: true
-  attr :modal_content, :string, required: true
+  attr :modal_content, :string, default: nil
+  attr :modal_sections, :list, default: []
 
   def useful_info(assigns) do
     ~H"""
@@ -61,7 +62,17 @@ defmodule SafiraWeb.Landing.FAQLive.Components.UsefulInfo do
         </span>
       </div>
     </div>
-    <.document_modal id={@modal_id} title={@title} content={@modal_content} />
+    <.document_modal
+      id={@modal_id}
+      title={
+        if @title_suffix,
+          do: "#{String.capitalize(@title)} #{String.capitalize(@title_suffix)}",
+          else: @title
+      }
+      subtitle={@subtitle}
+      content={@modal_content}
+      sections={@modal_sections}
+    />
     """
   end
 end

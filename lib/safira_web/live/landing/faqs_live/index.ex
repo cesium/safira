@@ -10,6 +10,8 @@ defmodule SafiraWeb.Landing.FAQLive.Index do
     UsefulInfo
   }
 
+  alias SafiraWeb.Landing.FAQLive.Components.SurvivalGuideSections
+
   on_mount {SafiraWeb.VerifyFeatureFlag, "faqs_enabled"}
 
   @impl true
@@ -19,8 +21,8 @@ defmodule SafiraWeb.Landing.FAQLive.Index do
      |> assign(:current_page, :faqs)
      |> assign(:event_start_date, Event.get_event_start_date())
      |> assign(
-       :survival_guide,
-       File.read!(Path.join(:code.priv_dir(:safira), "static/docs/survival_guide.md"))
+       :survival_guide_sections,
+       SurvivalGuideSections.load_sections()
      )
      |> assign(
        :general_regulation,
