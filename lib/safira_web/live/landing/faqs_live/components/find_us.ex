@@ -23,7 +23,8 @@ defmodule SafiraWeb.Landing.FAQLive.Components.FindUs do
           icon: "hero-envelope",
           label: "E-mail:",
           value: "geral@seium.org",
-          description: gettext("You will be helped by our team. Expect a response within 24 hours.")
+          description:
+            gettext("You will be helped by our team. Expect a response within 24 hours.")
         },
         %{
           href: "https://instagram.com/sei.uminho",

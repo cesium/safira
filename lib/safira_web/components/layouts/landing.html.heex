@@ -7,7 +7,8 @@
   ]}>
     <.navbar
       class={[
-        Map.get(assigns, :current_page) in [:home, :team, :faqs] && "absolute inset-x-0 top-0 z-50"
+        Map.get(assigns, :current_page) in [:home, :team, :faqs] &&
+          "absolute inset-x-0 top-0 z-50"
       ]}
       pages={SafiraWeb.Config.landing_pages()}
       registrations_open?={Safira.Event.registrations_open?()}

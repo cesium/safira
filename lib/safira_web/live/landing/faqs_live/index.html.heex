@@ -25,11 +25,11 @@
       <.find_us class="mt-8 sm:mt-10" />
     </section>
 
-    <section class="max-w-4xl">
+    <section>
       <h1 class="font-pixel mb-6 select-none text-xl sm:text-2xl lg:text-3xl">
         {gettext("Frequently Asked Questions")}
       </h1>
-      <div class="flex flex-col">
+      <div class="flex gap-2 overflow-x-auto overflow-y-hidden pb-2">
         <.faq
           :for={{id, faq} <- @streams.faqs}
           id={id}
