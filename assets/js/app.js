@@ -22,7 +22,7 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
 import live_select from "live_select"
-import { QrScanner, Wheel, Confetti, Countdown, Sorting, CoinFlip, Redirect, CredentialScene , Banner, ReelAnimation, PaytableModal, ZipUpload, Dock, ScratchCard, Metaballs, HeroScrollLink } from "./hooks";
+import { QrScanner, Wheel, Confetti, Countdown, EventCountdown, Sorting, CoinFlip, Redirect, CredentialScene , Banner, ReelAnimation, PaytableModal, ZipUpload, Dock, ScratchCard, Metaballs, HeroScrollLink } from "./hooks";
 
 let Hooks = {
   QrScanner: QrScanner,
@@ -30,6 +30,7 @@ let Hooks = {
   Confetti: Confetti,
   Sorting: Sorting,
   Countdown: Countdown,
+  EventCountdown: EventCountdown,
   Banner: Banner,
   CoinFlip: CoinFlip,
   Redirect: Redirect,

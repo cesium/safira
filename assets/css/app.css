@@ -18,6 +18,7 @@
   --color-light-muted: #a1a1aa;
   --color-light-shade: #e5e7eb;
   --color-dark: #09090b;
+  --color-dark-card: #1a1a1a;
   --color-dark-muted: #71717a;
   --color-dark-shade: #27272a;
 
@@ -161,8 +162,19 @@ select:-webkit-autofill:focus {
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* Rendered markdown (in a layer so utility classes passed to <.markdown> win) */
+/* Custom components (in a layer so utility classes win) */
 @layer components {
+  .countdown-border {
+    border: 2px solid transparent;
+    border-image: linear-gradient(
+        to right,
+        var(--color-blue-landing),
+        var(--color-accent),
+        var(--color-blue-landing)
+      )
+      1;
+  }
+
   .markdown-body {
     background-color: transparent !important;
     color: inherit;

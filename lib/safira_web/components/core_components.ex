@@ -44,6 +44,9 @@ defmodule SafiraWeb.CoreComponents do
   attr :backdrop_class, :string, default: "bg-dark/90 transition-opacity"
   attr :wrapper_class, :string, default: ""
   attr :container_class, :string, default: "flex min-h-full items-center justify-center"
+  attr :content_wrapper_class, :string, default: "w-full max-w-4xl"
+  attr :content_class, :string, default: ""
+  attr :z_index_class, :string, default: "z-50"
 
   attr :body_class, :string,
     default:
@@ -66,7 +69,7 @@ defmodule SafiraWeb.CoreComponents do
       phx-mounted={@show && show_modal(@id)}
       phx-remove={hide_modal(@id)}
       data-cancel={JS.exec(@on_cancel, "phx-remove")}
-      class="relative z-50 hidden"
+      class={["fixed inset-0 hidden", @z_index_class]}
       {@rest}
     >
       <div id={"#{@id}-bg"} class={[@backdrop_class, "fixed inset-0"]} aria-hidden="true" />
@@ -79,7 +82,7 @@ defmodule SafiraWeb.CoreComponents do
         tabindex="0"
       >
         <div class={@container_class}>
-          <div class="w-full max-w-4xl">
+          <div class={@content_wrapper_class}>
             <.focus_wrap
               id={"#{@id}-container"}
               phx-window-keydown={JS.exec("data-cancel", to: "##{@id}")}
@@ -97,7 +100,7 @@ defmodule SafiraWeb.CoreComponents do
                   <.icon name="hero-x-mark-solid" class={@close_button_icon_class} />
                 </button>
               </div>
-              <div id={"#{@id}-content"}>
+              <div id={"#{@id}-content"} class={@content_class}>
                 {render_slot(@inner_block)}
               </div>
             </.focus_wrap>
