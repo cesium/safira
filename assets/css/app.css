@@ -162,7 +162,7 @@ select:-webkit-autofill:focus {
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* Rendered markdown (in a layer so utility classes passed to <.markdown> win) */
+/* Custom components (in a layer so utility classes win) */
 @layer components {
   .countdown-border {
     border: 2px solid transparent;
