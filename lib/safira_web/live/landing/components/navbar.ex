@@ -2,7 +2,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   @moduledoc false
   use SafiraWeb, :component
 
-  import SafiraWeb.Components.{Avatar, Dropdown}
+  import SafiraWeb.Components.{Avatar, Dropdown, Button}
 
   attr :pages, :list, default: []
   attr :registrations_open?, :boolean, default: false
@@ -17,21 +17,9 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         <.link href="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
-
         <div class="hidden lg:flex items-center gap-8.75 select-none">
-          <.link
-            :if={!@current_user}
-            navigate={~p"/users/log_in"}
-            class="text-base text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Log in
-          </.link>
-          <.link
-            :if={@registrations_open? && !@current_user}
-            navigate={~p"/users/register"}
-            class="font-pixel text-base text-accent transition-colors duration-75 ease-in hover:text-white"
-          >
-            Join Us
+          <.link :if={!@current_user} href="/" class="select-none">
+            <img src="/images/cesium-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
           </.link>
           <.dropdown
             :if={@current_user}
@@ -92,36 +80,37 @@ defmodule SafiraWeb.Landing.Components.Navbar do
       </nav>
       <nav
         :if={@pages != []}
-        class="fixed inset-x-0 bottom-0 z-30 hidden lg:flex justify-center pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
+        class="fixed inset-x-0 bottom-0 z-30 hidden lg:grid grid-cols-[1fr_auto_1fr] items-end px-10 md:px-15 pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
       >
         <div
           aria-hidden="true"
           class="absolute inset-0 -z-10 backdrop-blur-xs mask-t-from-50%"
         >
         </div>
-        <.link
-          :if={@current_page != :home}
-          navigate={~p"/"}
-          class="pointer-events-auto absolute bottom-12.5 left-10 md:left-15 flex items-center gap-2 font-pixel text-base text-white opacity-80 transition-colors duration-75 ease-in hover:text-accent"
-        >
-          <.icon name="hero-arrow-left-mini" class="size-4" /> Back to homepage
-        </.link>
-        <.link
-          id="hero-scroll-link"
-          href="#about"
-          phx-hook="HeroScrollLink"
-          data-hidden
-          inert
-          phx-mounted={JS.ignore_attributes(["data-hidden", "inert"])}
-          class="group pointer-events-auto grid grid-cols-[1fr] opacity-80 transition-[grid-template-columns] duration-500 ease-in-out data-hidden:grid-cols-[0fr]"
-        >
-          <span class="min-w-0">
-            <span class="flex items-center gap-2 whitespace-nowrap pr-8.75 font-pixel text-base text-white transition duration-500 ease-in-out group-hover:text-accent group-data-hidden:translate-x-full group-data-hidden:opacity-0">
-              Scroll to discover more <.icon name="hero-arrow-down-mini" class="size-4" />
-            </span>
-          </span>
-        </.link>
-        <div class="relative z-10 flex gap-8.75">
+
+        <div class="justify-self-start shrink-0">
+          <.link
+            :if={@current_page != :home}
+            navigate={~p"/"}
+            class="pointer-events-auto flex items-center gap-2 font-pixel text-base text-white opacity-80 transition-colors duration-75 ease-in hover:text-accent"
+          >
+            <.icon name="hero-arrow-left-mini" class="size-4" /> Back to homepage
+          </.link>
+          <.link
+            :if={@current_page == :home}
+            id="hero-scroll-link"
+            href="#about"
+            phx-hook="HeroScrollLink"
+            data-hidden
+            inert
+            phx-mounted={JS.ignore_attributes(["data-hidden", "inert"])}
+            class="pointer-events-auto flex items-center gap-2 font-pixel text-base text-white opacity-80 transition-colors duration-75 ease-in hover:text-accent"
+          >
+            Scroll to discover more <.icon name="hero-arrow-down-mini" class="size-4" />
+          </.link>
+        </div>
+
+        <div class="relative z-10 justify-self-center flex items-center gap-8.75">
           <.link
             :for={page <- @pages}
             navigate={page.url}
@@ -143,48 +132,49 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             />
           </.link>
         </div>
+
+        <div class="justify-self-end shrink-0">
+          <div :if={!@current_user} class="pointer-events-auto">
+            <.action_button
+              navigate={~p"/users/log_in"}
+              title={gettext("Log in or sign up")}
+              title_class="!text-sm leading-none"
+              class="w-fit m-0 px-3! py-2! gap-1.5 border"
+            />
+          </div>
+        </div>
       </nav>
       <div
         id="mobile-navbar"
-        class="bg-primary w-full h-dvh overflow-y-auto absolute top-0 left-0 bottom-0 z-40 flex flex-col"
+        class="bg-black/70 backdrop-blur-sm w-full h-dvh overflow-y-auto absolute top-0 left-0 bottom-0 z-40 flex flex-col"
         style="display: none;"
       >
-        <div class="w-full flex flex-col items-end px-10 py-12">
-          <span class="cursor-pointer" phx-click={hide_mobile_navbar()}>
-            <.icon name="hero-x-mark" />
-          </span>
+        <div class="flex gap-10 justify-center pt-15 pb-5">
+          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-10 w-auto" />
+          <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-10 w-auto" />
         </div>
-        <div class="flex flex-col w-full items-center gap-16 mb-16">
+        <div class="w-full flex flex-col px-10 py-12 gap-7">
+          <.link
+            navigate={~p"/"}
+            phx-click={hide_mobile_navbar()}
+            class="font-pixel uppercase text-3xl text-white/60 transition-colors duration-75 ease-in hover:text-accent"
+          >
+            <.icon name="hero-arrow-left" /> Home
+          </.link>
           <%= for page <- @pages do %>
             <.link
               navigate={page.url}
               phx-click={hide_mobile_navbar()}
-              class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
+              class="font-pixel uppercase text-3xl text-white/60 transition-colors duration-75 ease-in hover:text-accent"
             >
               {page.title}
             </.link>
           <% end %>
           <.link
-            :if={!@current_user}
-            navigate={~p"/users/log_in"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Log in
-          </.link>
-          <.link
-            :if={@registrations_open? && !@current_user}
-            navigate={~p"/users/register"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-accent transition-colors duration-75 ease-in hover:text-white"
-          >
-            Join Us
-          </.link>
-          <.link
             :if={user_type?(@current_user, :staff)}
             patch={~p"/dashboard/scanner"}
             phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
+            class="font-pixel uppercase text-3xl text-white/60 transition-colors duration-75 ease-in hover:text-accent"
           >
             Dashboard
           </.link>
@@ -192,7 +182,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             :if={user_type?(@current_user, :attendee)}
             patch={~p"/app"}
             phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
+            class="font-pixel uppercase text-3xl text-white/60 transition-colors duration-75 ease-in hover:text-accent"
           >
             App
           </.link>
@@ -200,19 +190,31 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             :if={user_type?(@current_user, :company)}
             patch={~p"/sponsor/scanner"}
             phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
+            class="font-pixel uppercase text-3xl text-white/60 transition-colors duration-75 ease-in hover:text-accent"
           >
             Scanner
           </.link>
-          <.link
+          <.action_button
             :if={@current_user}
             method="delete"
             href={~p"/users/log_out"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Sign Out
-          </.link>
+            title={gettext("Sign out")}
+            title_class="!text-xl !text-white/80 leading-none"
+            class="w-fit m-0! px-3! py-2! gap-1.5 border"
+          />
+          <.action_button
+            :if={!@current_user}
+            navigate={~p"/users/log_in"}
+            title={gettext("Log in or sign up")}
+            title_class="!text-xl !text-white/80 leading-none"
+            class="w-fit m-0! px-3! py-2! gap-1.5 border"
+          />
+        </div>
+        <div
+          class="w-full p-8 flex items-center justify-center gap-2 font-pixel font-medium text-base cursor-pointer hover:text-accent"
+          phx-click={hide_mobile_navbar()}
+        >
+          <.icon name="hero-x-mark" /> Close
         </div>
       </div>
     </div>
