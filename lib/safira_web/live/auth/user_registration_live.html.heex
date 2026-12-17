@@ -9,7 +9,11 @@
     <h1 class="text-3xl text-center font-pixel uppercase font-semibold">Event Registration</h1>
     <:subtitle>
       {gettext("Already registered?")}
-      <.link navigate={~p"/users/log_in"} class="font-semibold text-accent hover:underline">
+      <.link
+        id="registration-login-link"
+        navigate={~p"/users/log_in"}
+        class="font-semibold text-accent hover:underline"
+      >
         Log in
       </.link>
       {gettext("to your account now")}

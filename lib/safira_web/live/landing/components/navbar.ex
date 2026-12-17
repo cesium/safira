@@ -75,7 +75,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         </div>
       </nav>
       <nav
-        :if={@pages != []}
+        :if={@pages != [] && @current_page not in [:login, :register]}
         class="fixed inset-x-0 bottom-0 z-30 flex flex-col items-center gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end px-10 md:px-15 pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
       >
         <div
