@@ -73,14 +73,10 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             />
           </.dropdown>
         </div>
-
-        <span class="cursor-pointer lg:hidden" phx-click={show_mobile_navbar()}>
-          <.icon name="hero-bars-3" />
-        </span>
       </nav>
       <nav
         :if={@pages != []}
-        class="fixed inset-x-0 bottom-0 z-30 hidden lg:grid grid-cols-[1fr_auto_1fr] items-end px-10 md:px-15 pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
+        class="fixed inset-x-0 bottom-0 z-30 flex flex-col items-center gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end px-10 md:px-15 pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
       >
         <div
           aria-hidden="true"
@@ -88,7 +84,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         >
         </div>
 
-        <div class="justify-self-start shrink-0">
+        <div class="lg:justify-self-start shrink-0">
           <.link
             :if={@current_page != :home}
             navigate={~p"/"}
@@ -110,7 +106,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
           </.link>
         </div>
 
-        <div class="relative z-10 justify-self-center flex items-center gap-8.75">
+        <div class="hidden lg:flex relative z-10 justify-self-center items-center gap-8.75">
           <.link
             :for={page <- @pages}
             navigate={page.url}
@@ -133,7 +129,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
           </.link>
         </div>
 
-        <div class="justify-self-end shrink-0">
+        <div class="hidden lg:block lg:justify-self-end shrink-0">
           <div :if={!@current_user} class="pointer-events-auto">
             <.action_button
               navigate={~p"/users/log_in"}
@@ -143,10 +139,17 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             />
           </div>
         </div>
+
+        <div
+          class="pointer-events-auto flex items-center gap-2 font-pixel font-medium text-base text-white cursor-pointer hover:text-accent lg:hidden"
+          phx-click={show_mobile_navbar()}
+        >
+          <.icon name="hero-bars-3" /> Menu
+        </div>
       </nav>
       <div
         id="mobile-navbar"
-        class="bg-black/70 backdrop-blur-sm w-full h-dvh overflow-y-auto absolute top-0 left-0 bottom-0 z-40 flex flex-col"
+        class="bg-black/70 backdrop-blur-sm w-full h-dvh overflow-y-auto fixed inset-0 z-40 flex flex-col"
         style="display: none;"
       >
         <div class="flex gap-10 justify-center pt-15 pb-5">
