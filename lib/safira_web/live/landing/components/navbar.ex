@@ -19,7 +19,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         </.link>
         <div class="hidden lg:flex items-center gap-8.75 select-none">
           <.link :if={!@current_user} href="/" class="select-none">
-            <img src="/images/cesium-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
+            <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
           </.link>
           <.dropdown
             :if={@current_user}
