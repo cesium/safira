@@ -35,7 +35,7 @@ defmodule SafiraWeb.Components.CVUpload do
               <:placeholder>
                 <div class="select-none flex flex-col gap-2 items-center text-lightMuted dark:text-darkMuted">
                   <.icon name="hero-arrow-up-tray" class="w-12 h-12" />
-                  <p class="px-4 text-center">Upload your Curriculum Vitae</p>
+                  <p class="px-4 text-center font-pixel">Upload your Curriculum Vitae</p>
                 </div>
               </:placeholder>
             </.image_uploader>

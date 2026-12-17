@@ -72,7 +72,10 @@
       </h2>
     </div>
 
-    <p :if={@room_list_count == 0} class="text-lg text-light/50 w-full text-center my-16 sm:my-24">
+    <p
+      :if={@room_list_count == 0}
+      class="font-pixel text-lg text-light/50 w-full text-center my-16 sm:my-24"
+    >
       {gettext("No games in progress.")}
     </p>
 
@@ -101,7 +104,7 @@
     </div>
     <p
       :if={@previous_room_list_count == 0}
-      class="text-lg text-light/50 w-full text-center my-16 sm:my-24"
+      class="font-pixel text-lg text-light/50 w-full text-center my-16 sm:my-24"
     >
       {gettext("No games have finished yet.")}
     </p>

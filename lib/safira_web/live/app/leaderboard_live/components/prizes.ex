@@ -42,7 +42,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Prizes do
         <h3 class="font-bold leading-tight text-sm sm:text-base text-center wrap-break-word">
           {@prize.prize.name}
         </h3>
-        <p class="uppercase font-bold text-[10px] text-light/50 tracking-wide">
+        <p class="uppercase font-bold text-sm text-light/50 tracking-wide">
           {@prize.place}<sup>{get_exponent(@prize.place)}</sup> {gettext("Place")}
         </p>
       </div>
