@@ -14,7 +14,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   def navbar(assigns) do
     ~H"""
     <div class={@class}>
-      <nav class="flex items-center justify-between py-10 px-10 md:px-15 box-content">
+      <nav class="flex items-center justify-between py-10 px-6.5 md:px-15 box-content">
         <.link href="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
@@ -137,7 +137,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         class="bg-primary w-full h-dvh overflow-y-auto absolute top-0 left-0 bottom-0 z-40 flex flex-col"
         style="display: none;"
       >
-        <div class="w-full flex flex-col items-end px-10 py-12">
+        <div class="w-full flex flex-col items-end px-6.5 py-12">
           <span class="cursor-pointer" phx-click={hide_mobile_navbar()}>
             <.icon name="hero-x-mark" />
           </span>

@@ -9,7 +9,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Hero do
     ~H"""
     <section
       id="hero"
-      class="relative flex min-h-dvh snap-start flex-col justify-center overflow-x-clip px-10 md:px-15"
+      class="relative flex min-h-dvh snap-start flex-col justify-center overflow-x-clip px-6.5 md:px-15"
     >
       <div class="flex select-none flex-col gap-8 text-white animate-slide-in">
         <h1 class="font-pixel text-5xl leading-tight md:text-6xl lg:text-7xl">
