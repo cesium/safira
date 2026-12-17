@@ -129,8 +129,7 @@ defmodule SafiraWeb.UserAuth.Components.AuthPanel do
   attr :title, :string, required: true
   attr :variant, :string, default: "standard"
 
-  attr :rest, :global,
-    include: ~w(disabled form href method name navigate patch type value)
+  attr :rest, :global, include: ~w(disabled form href method name navigate patch type value)
 
   def auth_button(assigns) do
     ~H"""
