@@ -1,5 +1,5 @@
 <div class="pb-12.5">
-  <div class="relative w-full min-h-112 aspect-32/11 flex flex-col items-center justify-center px-10 md:px-15 overflow-hidden">
+  <div class="relative w-full min-h-112 aspect-32/11 flex flex-col items-center justify-center px-6.5 md:px-15 overflow-hidden">
     <img
       src={~p"/images/team/team-photo.webp"}
       alt={gettext("SEI Team")}
@@ -17,7 +17,7 @@
       </p>
     </div>
   </div>
-  <div class="px-10 md:px-15 pt-4">
+  <div class="px-6.5 md:px-15 pt-4">
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:grid-cols-4 lg:grid-cols-6 items-end">
       <%= for team <- @teams, {member, index} <- Enum.with_index(team.team_members) do %>
         <.team_member member={member} team_name={team.name} show_heading={index == 0} />
@@ -25,7 +25,7 @@
     </div>
   </div>
 
-  <div class="flex flex-col items-center gap-4 text-center text-white mt-16 px-10 md:px-15">
+  <div class="flex flex-col items-center gap-4 text-center text-white mt-16 px-6.5 md:px-15">
     <img
       src={~p"/images/sei-cesium-collab.svg"}
       loading="lazy"

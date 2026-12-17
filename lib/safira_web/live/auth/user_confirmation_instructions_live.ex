@@ -1,35 +1,48 @@
 defmodule SafiraWeb.UserConfirmationInstructionsLive do
-  use SafiraWeb, :live_view
+  use SafiraWeb, :auth_view
 
   alias Safira.Accounts
 
+  import SafiraWeb.UserAuth.Components.AuthPanel
+
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm">
-      <.header class="text-center">
-        No confirmation instructions received?
-        <:subtitle>We'll send a new confirmation link to your inbox</:subtitle>
-      </.header>
+    <.auth_panel
+      title={gettext("No confirmation instructions received?")}
+      back={~p"/users/log_in"}
+    >
+      <:description>
+        {gettext(
+          "Didn't get the email to confirm your account? Enter the email you signed up with and we'll send you a new confirmation link."
+        )}
+      </:description>
 
-      <.simple_form for={@form} id="resend_confirmation_form" phx-submit="send_instructions">
-        <.input field={@form[:email]} type="email" placeholder="Email" required />
+      <.auth_form for={@form} id="resend_confirmation_form" phx-submit="send_instructions">
+        <.auth_input
+          field={@form[:email]}
+          type="email"
+          label={gettext("Email")}
+          autocomplete="email"
+          required
+        />
+
         <:actions>
-          <.button phx-disable-with="Sending..." class="w-full">
-            Resend confirmation instructions
-          </.button>
+          <.auth_button
+            title={gettext("Resend confirmation instructions")}
+            phx-disable-with={gettext("Sending...")}
+          />
         </:actions>
-      </.simple_form>
-
-      <p class="text-center mt-4">
-        <.link href={~p"/users/register"}>Register</.link>
-        | <.link href={~p"/users/log_in"}>Log in</.link>
-      </p>
-    </div>
+      </.auth_form>
+    </.auth_panel>
     """
   end
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, form: to_form(%{}, as: "user"))}
+    {:ok,
+     assign(socket,
+       form: to_form(%{}, as: "user"),
+       page_title: gettext("Verify your email")
+     )}
   end
 
   def handle_event("send_instructions", %{"user" => %{"email" => email}}, socket) do

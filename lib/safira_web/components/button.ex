@@ -10,6 +10,7 @@ defmodule SafiraWeb.Components.Button do
   attr :subtitle, :string, default: ""
   attr :subtitle_icon, :string, default: ""
   attr :icon, :string, default: ""
+  attr :icon_class, :string, default: nil
   attr :icon_pos, :string, values: ["left", "right", "top", "bottom"], default: "left"
   attr :class, :string, default: ""
   attr :title_class, :string, default: ""
@@ -35,7 +36,7 @@ defmodule SafiraWeb.Components.Button do
       ]}
       rest={@rest}
     >
-      <.icon :if={@icon != ""} name={@icon} />
+      <.icon :if={@icon != ""} name={@icon} class={@icon_class} />
       <div class="flex flex-col items-center">
         <p class={@title_class}>{@title}</p>
         <div
