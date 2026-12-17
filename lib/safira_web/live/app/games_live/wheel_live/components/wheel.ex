@@ -10,19 +10,12 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.Wheel do
     ~H"""
     <div class="m-auto mt-8 h-72 w-72 xs:h-80 xs:w-80 sm:h-96 sm:w-96">
       <div id="wheel-container" phx-hook="Wheel" class="relative h-full w-full">
-        <div class="ring-light/10 ring-8 h-full w-full rounded-full">
+        <div class="ring-white/20 ring-4 h-full w-full rounded-full">
           <div
             id="wheel"
             class="h-full w-full rounded-full drop-shadow-[0_0px_10px_rgba(0,0,0,0.7)]"
-            style="background: conic-gradient(#ffdb0d, #ffe866, #ffdb0d, #ffe866, #ffdb0d);"
+            style={slices_background(@slices)}
           >
-            <%= for i <- 0..@slices do %>
-              <div
-                class="absolute top-[50%] left-[50%] h-0.5 w-[50%] rotate-10 bg-primary/60"
-                style={"transform: rotate(" <> to_string(i * (360/@slices)) <> "deg); transform-origin: 0% 50%;"}
-              >
-              </div>
-            <% end %>
           </div>
         </div>
         <div
@@ -34,5 +27,11 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.Wheel do
       </div>
     </div>
     """
+  end
+
+  defp slices_background(slices) do
+    slice = 360 / slices
+
+    "background: repeating-conic-gradient(color-mix(in srgb, var(--color-blue-landing) 25%, var(--color-blue-landing-dark)) 0deg #{slice}deg, var(--color-blue-landing-dark) #{slice}deg #{2 * slice}deg);"
   end
 end

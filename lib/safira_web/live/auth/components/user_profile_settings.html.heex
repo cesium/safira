@@ -1,7 +1,7 @@
 <div class="flex justify-center">
   <.flash_group flash={@flash} />
 
-  <div class="flex flex-col gap-y-16 my-8 w-full max-w-md">
+  <div class="flex flex-col gap-y-16 my-8 w-full max-w-3xl">
     <.simple_form
       for={@profile_form}
       id="edit-profile-form"
@@ -18,78 +18,62 @@
           image={Uploaders.UserPicture.url({@user.picture, @user}, :original, signed: true)}
         >
           <:placeholder>
-            <.avatar size={:xl} handle={@user.handle} />
+            <.avatar size={:xl} name={@user.name} />
           </:placeholder>
         </.image_uploader>
       </div>
       <div class="flex flex-col w-full">
         <div class="flex flex-col md:flex-row md:gap-x-8">
-          <div>
-            <.field
+          <div class="flex-1">
+            <.settings_section icon="fa-user-solid" title="Profile" />
+            <.settings_field
               field={@profile_form[:name]}
               type="text"
               label="Name"
               required
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
 
-            <.field
+            <.settings_field
               field={@profile_form[:handle]}
               type="text"
               label="Username"
               required
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
 
-            <.field
+            <.settings_field
               field={@profile_form[:email]}
               type="text"
               label="Email"
               required
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
           </div>
 
-          <div>
-            <.field
+          <div class="flex-1">
+            <.settings_section icon="fa-lock-solid" title="Password" />
+            <.settings_field
               field={@profile_form[:password]}
               type="password"
               label="New password"
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
 
-            <.field
+            <.settings_field
               field={@profile_form[:password_confirmation]}
               type="password"
               label="Repeat New Password"
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
 
-            <.field
+            <.settings_field
               field={@profile_form[:current_password]}
               value={@current_password}
               type="password"
               label="Current Password"
               required={@profile_form[:password].value not in [nil, ""]}
-              class={if @in_app?, do: "bg-blue-900/10! text-white! border-white!", else: ""}
-              label_class={if @in_app?, do: "text-white!", else: ""}
             />
           </div>
         </div>
 
         <div class="w-full flex justify-center">
-          <%= if @in_app? do %>
-            <.action_button title="Save Profile" class="w-full" />
-          <% else %>
-            <.button class="w-full">
-              Save Profile
-            </.button>
-          <% end %>
+          {render_slot(@submit)}
         </div>
       </div>
     </.simple_form>
@@ -108,14 +92,12 @@
         type="text"
         label="Email"
         required
-        label_class={if @in_app?, do: "text-white!", else: ""}
       />
 
       <.field
         field={@new_user_session_form[:password]}
         type="password"
         label="New password"
-        label_class={if @in_app?, do: "text-white!", else: ""}
       />
     </.simple_form>
   </div>

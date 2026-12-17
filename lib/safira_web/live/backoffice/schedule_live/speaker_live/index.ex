@@ -32,7 +32,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.Index do
               <div class="flex gap-4 flex-center items-center">
                 <.avatar
                   src={Uploaders.Speaker.url({speaker.picture, speaker}, :original, signed: true)}
-                  handle={speaker.name}
+                  name={speaker.name}
                 />
                 <div class="self-center">
                   <p class="text-base font-semibold">{speaker.name}</p>

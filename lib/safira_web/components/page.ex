@@ -72,5 +72,5 @@ defmodule SafiraWeb.Components.Page do
   defp header_style(nil), do: nil
 
   defp header_style(banner),
-    do: "background-image: url(#{banner}); background-position: center; background-size: cover;"
+    do: "background-image: url(#{banner}); background-position: bottom; background-size: cover;"
 end

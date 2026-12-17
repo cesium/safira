@@ -5,6 +5,8 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
 
   use SafiraWeb, :component
 
+  import SafiraWeb.App.GamesLive.Components.Paytable
+
   alias Safira.Minigames
   alias Safira.Uploaders.SlotsReelIcon
 
@@ -12,9 +14,6 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
   attr :show, :boolean, default: false
   attr :wrapper_class, :string, default: ""
   attr :on_cancel, JS, default: %JS{}
-
-  attr :body_class, :string,
-    default: "bg-primary w-full rounded-2xl border border-light/10 ring-white p-8 pt-9"
 
   def paytable_modal(assigns) do
     paylines = Minigames.list_slots_paylines()
@@ -33,60 +32,52 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
       )
 
     ~H"""
-    <.modal
+    <.paytable
       id={@id}
       show={@show}
       on_cancel={@on_cancel}
       wrapper_class={@wrapper_class}
-      body_class={@body_class}
+      phx-hook="PaytableModal"
     >
-      <h2 class="text-3xl font-bold text-center mb-4 md:mb-8">
-        {gettext("PAYTABLE")}
-      </h2>
-
-      <div class="flex flex-col" id="paytable-content" phx-hook="PaytableModal">
-        <%= for {paytable, paylines_filtered} <- @paylines_by_multiplier do %>
-          <div class="flex flex-col md:flex-row justify-between items-center py-4 border-b-2 gap-4 border-light/5 last:border-0">
-            <div class="flex flex-col gap-1 items-center md:items-start">
-              <h3 class="text-lg md:text-xl font-semibold uppercase">
-                {if paytable.multiplier == 1,
-                  do: "Refund",
-                  else: "#{paytable.multiplier}x Multiplier"}
-              </h3>
-              <p class="text-sm text-light/50 self-start">
-                {gettext("Probability: %{probability}%",
-                  probability: Float.round(paytable.probability * 100, 4)
-                )}
-              </p>
-            </div>
-
-            <div class="payline-group">
-              <%= for {payline, idx} <- Enum.with_index(paylines_filtered) do %>
-                <div class={"flex items-center justify-center gap-2 payline-item #{if idx != 0, do: "hidden", else: ""}"}>
-                  <%= for {position, reel_idx} <- Enum.with_index([payline.position_0, payline.position_1, payline.position_2]) do %>
-                    <div class="size-14 sm:size-16 rounded-lg overflow-hidden flex items-center justify-center">
-                      <%= if is_nil(position) do %>
-                        <span class="text-3xl font-semibold">ANY</span>
-                      <% else %>
-                        <%= if icon = @reel_icons_map[reel_idx][position] do %>
-                          <img
-                            src={SlotsReelIcon.url({icon.image, icon}, :original, signed: true)}
-                            class="w-full h-full object-cover"
-                            alt="Slot icon"
-                          />
-                        <% end %>
-                      <% end %>
-                    </div>
-                  <% end %>
-                </div>
-              <% end %>
-            </div>
+      <.paytable_row
+        :for={{paytable, paylines} <- @paylines_by_multiplier}
+        title={multiplier_title(paytable.multiplier)}
+        probability={paytable.probability}
+      >
+        <div class="payline-group">
+          <div
+            :for={{payline, idx} <- Enum.with_index(paylines)}
+            class={["flex items-center justify-center gap-2 payline-item", idx != 0 && "hidden"]}
+          >
+            <.paytable_symbol :for={icon <- payline_icons(payline, @reel_icons_map)}>
+              <span :if={icon == :any} class="font-pixel text-3xl font-semibold">ANY</span>
+              <img
+                :if={is_map(icon)}
+                src={SlotsReelIcon.url({icon.image, icon}, :original, signed: true)}
+                class="w-full h-full object-cover"
+                alt="Slot icon"
+              />
+            </.paytable_symbol>
           </div>
-        <% end %>
-      </div>
-    </.modal>
+        </div>
+      </.paytable_row>
+    </.paytable>
     """
   end
+
+  defp payline_icons(payline, reel_icons_map) do
+    [payline.position_0, payline.position_1, payline.position_2]
+    |> Enum.with_index()
+    |> Enum.map(fn
+      {nil, _} -> :any
+      {position, reel_idx} -> reel_icons_map[reel_idx][position]
+    end)
+  end
+
+  defp multiplier_title(1), do: gettext("Refund")
+
+  defp multiplier_title(multiplier),
+    do: gettext("%{multiplier}x Multiplier", multiplier: multiplier)
 
   defp sort_reel_icons(icons, reel_field) do
     icons
