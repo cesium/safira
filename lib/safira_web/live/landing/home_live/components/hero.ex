@@ -17,7 +17,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Hero do
           <span class="font-pixel-grid opacity-70">{@event_start_date.year}</span>
         </h1>
 
-        <p class="font-mono text-lg lg:text-xl">
+        <p class="font-pixel text-lg lg:text-xl">
           {display_event_dates(@event_start_date, @event_end_date)}
         </p>
       </div>

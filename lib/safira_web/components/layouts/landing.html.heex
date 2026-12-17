@@ -1,9 +1,14 @@
 <div class="text-light font-mono relative min-h-screen">
   <.metaballs />
-  <div class={[Map.get(assigns, :current_page) != :home && "bg-black"]}>
+  <div class={[
+    Map.get(assigns, :current_page) == :faqs &&
+      "bg-linear-to-b from-zinc-800 via-zinc-900 via-5% to-black to-25%",
+    Map.get(assigns, :current_page) not in [:home, :faqs] && "bg-black"
+  ]}>
     <.navbar
       class={[
-        Map.get(assigns, :current_page) in [:home, :team] && "absolute inset-x-0 top-0 z-50"
+        Map.get(assigns, :current_page) in [:home, :team, :faqs] &&
+          "absolute inset-x-0 top-0 z-50"
       ]}
       pages={SafiraWeb.Config.landing_pages()}
       registrations_open?={Safira.Event.registrations_open?()}
