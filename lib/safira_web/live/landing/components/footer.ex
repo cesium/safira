@@ -59,12 +59,12 @@ defmodule SafiraWeb.Landing.Components.Footer do
           %{
             title: "Schedule",
             url: ~p"/schedule",
-            enabled: Event.get_feature_flag!("schedule_enabled")
+            enabled: Event.get_feature_flag("schedule_enabled")
           },
           %{
             title: "Speakers",
             url: ~p"/speakers",
-            enabled: Event.get_feature_flag!("speakers_enabled")
+            enabled: Event.get_feature_flag("speakers_enabled")
           },
           %{
             title: "Sponsors",
@@ -74,28 +74,28 @@ defmodule SafiraWeb.Landing.Components.Footer do
           %{
             title: "Challenges",
             url: ~p"/challenges",
-            enabled: Event.get_feature_flag!("challenges_enabled")
+            enabled: Event.get_feature_flag("challenges_enabled")
           }
         ]
       },
       %{
         title: "Information",
         links: [
-          %{title: "Team", url: ~p"/team", enabled: Event.get_feature_flag!("team_enabled")},
+          %{title: "Team", url: ~p"/team", enabled: Event.get_feature_flag("team_enabled")},
           %{
             title: "Info & Help",
             url: ~p"/faqs",
-            enabled: Event.get_feature_flag!("faqs_enabled")
+            enabled: Event.get_feature_flag("faqs_enabled")
           },
           %{
             title: "General Regulation",
             url: "/docs/regulation.pdf",
-            enabled: Event.get_feature_flag!("general_regulation_enabled")
+            enabled: Event.get_feature_flag("general_regulation_enabled")
           },
           %{
             title: "Survival Guide",
             url: "/docs/survival-guide.pdf",
-            enabled: Event.get_feature_flag!("survival_guide_enabled")
+            enabled: Event.get_feature_flag("survival_guide_enabled")
           },
           %{title: "Privacy Policy", url: "/docs/privacy_policy.pdf", enabled: true},
           %{title: "Previous Edition (SEI '25)", url: "https://2025.seium.org/", enabled: true}
