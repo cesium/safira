@@ -262,7 +262,11 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   defp user_links(%{type: :staff}),
     do: [%{key: :dashboard, title: "Dashboard", url: ~p"/dashboard/scanner"}]
 
-  defp user_links(%{type: :attendee}), do: [%{key: :app, title: "App", url: ~p"/app"}]
+  defp user_links(%{type: :attendee, confirmed_at: confirmed_at}) do
+    url = if confirmed_at, do: ~p"/app", else: ~p"/users/confirmation_pending"
+
+    [%{key: :app, title: "App", url: url}]
+  end
 
   defp user_links(%{type: :company}),
     do: [%{key: :scanner, title: "Scanner", url: ~p"/sponsor/scanner"}]
