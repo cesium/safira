@@ -3,10 +3,9 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   use SafiraWeb, :component
 
   import SafiraWeb.Components.Button
+  import SafiraWeb.Landing.Components.SponsorTiers
 
-  import SafiraWeb.Landing.Components.SponsorTiers,
-    only: [partners_heading: 1, tier_id: 1, tier_kind: 1]
-
+  alias Safira.Uploaders
   alias SafiraWeb.Config
 
   attr :tiers, :list, required: true
@@ -60,6 +59,59 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     """
   end
 
+  attr :tier, :map, required: true
+
+  def sponsors_section(assigns) do
+    ~H"""
+    <.tier_section
+      tier={@tier}
+      id={tier_id(@tier)}
+      class="scroll-mt-10 flex-col lg:flex-row"
+      panel_class="h-40 w-full px-6 text-3xl md:px-7.5 lg:h-62.5 lg:w-66"
+    >
+      <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-6 pb-7.5 md:grid-cols-2 md:px-7.5 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
+        <.sponsor_card :for={sponsor <- @tier.companies} sponsor={sponsor} tier={@tier} />
+      </div>
+    </.tier_section>
+    """
+  end
+
+  attr :sponsor, :map, required: true
+  attr :tier, :map, required: true
+
+  defp sponsor_card(assigns) do
+    ~H"""
+    <div class="row-span-4 grid grid-rows-subgrid gap-y-2.5">
+      <div class={[
+        "mb-4.5 flex items-center",
+        logo_class(tier_kind(@tier)),
+        !@sponsor.logo && "max-md:hidden"
+      ]}>
+        <img
+          :if={@sponsor.logo}
+          src={Uploaders.Company.url({@sponsor.logo, @sponsor}, :original, signed: true)}
+          alt={@sponsor.name}
+          class="max-h-full max-w-full object-contain object-left"
+        />
+      </div>
+      <h3 class="font-pixel text-2xl/normal text-white">{@sponsor.name}</h3>
+      <p :if={@sponsor.description} class="font-geist text-base/normal font-light text-white">
+        {@sponsor.description}
+      </p>
+      <.action_button
+        :if={@sponsor.url}
+        href={@sponsor.url}
+        target="_blank"
+        variant="softer"
+        title={gettext("Go to %{host}", host: host(@sponsor.url))}
+        icon="hero-link"
+        class="!m-0 place-self-start md:row-start-4"
+        title_class="text-base"
+      />
+    </div>
+    """
+  end
+
   def partners(assigns) do
     assigns = assign(assigns, :partners, Config.event_partners())
 
@@ -67,7 +119,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     <section id="partners" class="scroll-mt-10 overflow-hidden bg-blue-landing-darker pb-20">
       <div class="relative mx-auto h-50 w-full max-w-132.5">
         <img
-          src="/images/sponsors/partners-glow.webp"
+          src="/images/sponsors/partners-metaballs.webp"
           alt=""
           class="pointer-events-none absolute inset-0 size-full object-cover select-none"
         />
@@ -113,6 +165,18 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     </section>
     """
   end
+
+  defp tier_id(tier), do: tier.name |> String.downcase() |> String.replace(~r/\W+/, "-")
+
+  defp host(url) do
+    case URI.parse(url) do
+      %URI{host: host} when is_binary(host) -> String.replace_prefix(host, "www.", "")
+      _ -> url
+    end
+  end
+
+  defp logo_class(:gold), do: "h-25 w-50"
+  defp logo_class(_), do: "size-25"
 
   defp partner_logo_size("eeum.svg"), do: "h-45 w-50"
   defp partner_logo_size("ipdj.svg"), do: "h-48 w-36"
