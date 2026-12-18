@@ -35,7 +35,7 @@ defmodule SafiraWeb.Config do
       },
       %{
         key: :faqs,
-        title: "FAQs",
+        title: "Info & Help",
         url: "/faqs",
         feature_flag: "faqs_enabled"
       },

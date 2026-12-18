@@ -63,6 +63,7 @@ defmodule SafiraWeb.UserLoginLive do
 
     {:ok,
      assign(socket, form: form)
+     |> assign(:current_page, :login)
      |> assign(registrations_open: Event.registrations_open?())
      |> assign(:action_id, Map.get(params, "action_id"))
      |> assign(:action, Map.get(params, "action"))
