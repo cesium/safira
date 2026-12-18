@@ -171,8 +171,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
         title={gettext("Sponsor us")}
         icon="hero-arrow-up-right"
         icon_pos="right"
-        class="mt-2 h-11.25 !gap-1 !py-0 !pr-3.5 !pl-4.5"
-        title_class="!text-base/normal !font-normal"
+        class="mt-2"
       />
     </section>
     """
