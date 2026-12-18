@@ -59,27 +59,10 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     """
   end
 
-  attr :tier, :map, required: true
-
-  def sponsors_section(assigns) do
-    ~H"""
-    <.tier_section
-      tier={@tier}
-      id={tier_id(@tier)}
-      class="scroll-mt-10 flex-col lg:flex-row"
-      panel_class="h-40 w-full px-6 text-3xl md:px-7.5 lg:h-62.5 lg:w-66"
-    >
-      <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-6 pb-7.5 md:grid-cols-2 md:px-7.5 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
-        <.sponsor_card :for={sponsor <- @tier.companies} sponsor={sponsor} tier={@tier} />
-      </div>
-    </.tier_section>
-    """
-  end
-
   attr :sponsor, :map, required: true
   attr :tier, :map, required: true
 
-  defp sponsor_card(assigns) do
+  def sponsor_card(assigns) do
     ~H"""
     <div class="row-span-4 grid grid-rows-subgrid gap-y-2.5">
       <div class={[
@@ -106,7 +89,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
         title={gettext("Go to %{host}", host: host(@sponsor.url))}
         icon="hero-link"
         class="!m-0 place-self-start md:row-start-4"
-        title_class="text-base"
+        title_class="max-sm:text-base"
       />
     </div>
     """
@@ -166,7 +149,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     """
   end
 
-  defp tier_id(tier), do: tier.name |> String.downcase() |> String.replace(~r/\W+/, "-")
+  def tier_id(tier), do: tier.name |> String.downcase() |> String.replace(~r/\W+/, "-")
 
   defp host(url) do
     case URI.parse(url) do

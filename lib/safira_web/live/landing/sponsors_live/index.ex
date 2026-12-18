@@ -1,6 +1,7 @@
 defmodule SafiraWeb.Landing.SponsorsLive.Index do
   use SafiraWeb, :landing_view
 
+  import SafiraWeb.Landing.Components.SponsorTiers
   import SafiraWeb.Landing.SponsorsLive.Components.Sponsors
 
   alias Safira.Companies

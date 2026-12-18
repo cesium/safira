@@ -8,7 +8,17 @@
     </p>
   </header>
 
-  <.sponsors_section :for={tier <- @tiers} tier={tier} />
+  <.tier_section
+    :for={tier <- @tiers}
+    tier={tier}
+    id={tier_id(tier)}
+    class="scroll-mt-10 flex-col lg:flex-row"
+    panel_class="h-40 w-full px-6 text-3xl md:px-7.5 lg:h-62.5 lg:w-66"
+  >
+    <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-6 pb-7.5 md:grid-cols-2 md:px-7.5 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
+      <.sponsor_card :for={sponsor <- tier.companies} sponsor={sponsor} tier={tier} />
+    </div>
+  </.tier_section>
   <.partners />
 
   <div class="pt-12.5">
