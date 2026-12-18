@@ -3,7 +3,9 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   use SafiraWeb, :component
 
   import SafiraWeb.Components.Button
-  import SafiraWeb.Landing.Components.SponsorTiers, only: [tier_id: 1, tier_kind: 1]
+
+  import SafiraWeb.Landing.Components.SponsorTiers,
+    only: [partners_heading: 1, tier_id: 1, tier_kind: 1]
 
   alias SafiraWeb.Config
 
@@ -63,16 +65,13 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
 
     ~H"""
     <section id="partners" class="scroll-mt-10 overflow-hidden bg-blue-landing-darker pb-20">
-      <div class="relative mx-auto h-50 w-full max-w-132.5 overflow-hidden">
+      <div class="relative mx-auto h-50 w-full max-w-132.5">
         <img
           src="/images/sponsors/partners-glow.webp"
           alt=""
-          class="pointer-events-none absolute top-42 left-1/2 h-310 w-300 max-w-none -translate-x-1/2 -translate-y-1/2 rotate-13 select-none"
+          class="pointer-events-none absolute inset-0 size-full object-cover select-none"
         />
-        <h2 class="relative pt-16 text-center font-pixel text-3xl text-white">
-          <span class="block font-pixel-grid">{gettext("SEI is also backed")}</span>
-          <span class="block">{gettext("by these partners:")}</span>
-        </h2>
+        <.partners_heading class="relative pt-16 text-center text-3xl" />
       </div>
       <div class="flex flex-wrap items-center justify-center gap-x-32 gap-y-10 px-7.5">
         <.link

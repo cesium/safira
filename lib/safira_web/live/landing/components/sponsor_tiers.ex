@@ -16,11 +16,11 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
       id={tier_id(@tier)}
       class={["scroll-mt-10 flex flex-col overflow-hidden lg:flex-row", @theme.bg]}
     >
-      <div class="relative flex h-40 w-full shrink-0 items-center overflow-hidden px-7.5 lg:h-62.5 lg:w-66">
+      <div class="relative flex h-40 w-full shrink-0 items-center px-7.5 lg:h-62.5 lg:w-66">
         <img
           src={@theme.glow}
           alt=""
-          class={["pointer-events-none absolute max-w-none select-none", @theme.glow_class]}
+          class="pointer-events-none absolute inset-0 size-full object-cover select-none"
         />
         <h2 class="relative font-pixel text-3xl uppercase text-white">
           <span class="block">{@tier.name}</span>
@@ -65,6 +65,17 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
     """
   end
 
+  attr :class, :string, default: ""
+
+  def partners_heading(assigns) do
+    ~H"""
+    <h2 class={["font-pixel text-white", @class]}>
+      <span class="block font-pixel-grid">{gettext("SEI is also backed")}</span>
+      <span class="block">{gettext("by these partners:")}</span>
+    </h2>
+    """
+  end
+
   def tier_id(tier), do: tier.name |> String.downcase() |> String.replace(~r/\W+/, "-")
 
   def tier_kind(tier) do
@@ -88,24 +99,21 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
   defp theme(:gold) do
     %{
       bg: "bg-gold-dark",
-      glow: "/images/sponsors/gold-glow.webp",
-      glow_class: "-top-5 -left-85 h-80 w-208"
+      glow: "/images/sponsors/gold-glow.webp"
     }
   end
 
   defp theme(:silver) do
     %{
       bg: "bg-silver-dark",
-      glow: "/images/sponsors/silver-glow.webp",
-      glow_class: "-top-65 -left-65 h-140 w-240"
+      glow: "/images/sponsors/silver-glow.webp"
     }
   end
 
   defp theme(:bronze) do
     %{
       bg: "bg-bronze-dark",
-      glow: "/images/sponsors/bronze-glow.webp",
-      glow_class: "top-46 left-118 h-300 w-392 -translate-x-1/2 -translate-y-1/2 rotate-46"
+      glow: "/images/sponsors/bronze-glow.webp"
     }
   end
 end
