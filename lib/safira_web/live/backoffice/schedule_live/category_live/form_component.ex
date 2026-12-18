@@ -58,7 +58,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.CategoryLive.FormComponent do
       {:ok, _category} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Activity category updated successfully")
+         |> put_flash(:success, "Activity category updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -71,7 +71,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.CategoryLive.FormComponent do
       {:ok, _category} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Activity category created successfully")
+         |> put_flash(:success, "Activity category created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

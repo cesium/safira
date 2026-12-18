@@ -74,7 +74,7 @@ defmodule SafiraWeb.UserSessionController do
 
     case Safira.Activities.enrol(attendee.id, id) do
       {:ok, _} ->
-        put_flash(conn, :info, "Successfully enrolled")
+        put_flash(conn, :success, "Successfully enrolled")
         |> put_session(:user_return_to, return_to)
 
       {:error, _, _, _} ->

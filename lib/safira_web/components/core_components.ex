@@ -119,13 +119,36 @@ defmodule SafiraWeb.CoreComponents do
   attr :id, :string, doc: "the optional id of flash container"
   attr :flash, :map, default: %{}, doc: "the map of flash messages to display"
   attr :title, :string, default: nil
-  attr :kind, :atom, values: [:info, :error], doc: "used for styling and flash lookup"
+
+  attr :kind, :atom,
+    values: [:info, :error, :success, :tip],
+    doc: "used for styling and flash lookup"
+
   attr :rest, :global, doc: "the arbitrary HTML attributes to add to the flash container"
+
+  attr :variant, :atom,
+    values: [:default, :app],
+    default: :default,
+    doc: "the flash card variant style"
 
   slot :inner_block, doc: "the optional inner block that renders the flash message"
 
   def flash(assigns) do
     assigns = assign_new(assigns, :id, fn -> "flash-#{assigns.kind}" end)
+
+    assigns =
+      assign_new(assigns, :variant, fn ->
+        cond do
+          Map.has_key?(assigns, :variant) ->
+            assigns.variant
+
+          Map.has_key?(assigns, :rest) && Map.has_key?(assigns.rest, :variant) ->
+            assigns.rest.variant
+
+          true ->
+            :default
+        end
+      end)
 
     ~H"""
     <div
@@ -134,21 +157,71 @@ defmodule SafiraWeb.CoreComponents do
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
       class={[
-        "fixed top-2 right-2 mr-2 w-80 sm:w-96 z-50 rounded-lg p-3 ring-1",
-        @kind == :info && "bg-emerald-50 text-emerald-800 ring-emerald-500 fill-cyan-900",
-        @kind == :error && "bg-rose-50 text-rose-900 shadow-md ring-rose-500 fill-rose-900"
+        "flash-border fixed top-8 right-1 left-2 z-[101] overflow-hidden text-light shadow-[0_0_14px_1px] shadow-accent/10 sm:left-auto sm:right-6 sm:w-104 md:w-lg"
       ]}
       {@rest}
     >
-      <p :if={@title} class="flex items-center gap-1.5 text-sm font-semibold leading-6">
-        <.icon :if={@kind == :info} name="hero-information-circle-mini" class="h-4 w-4" />
-        <.icon :if={@kind == :error} name="hero-exclamation-circle-mini" class="h-4 w-4" />
-        {@title}
-      </p>
-      <p class="mt-2 text-sm leading-5">{msg}</p>
-      <button type="button" class="group absolute top-1 right-1 p-2" aria-label={gettext("close")}>
-        <.icon name="hero-x-mark-solid" class="h-5 w-5 opacity-40 group-hover:opacity-70" />
-      </button>
+      <div class={[
+        "flex flex-row justify-between bg-transparent py-3 sm:py-4"
+      ]}>
+        <div class="mx-3 flex shrink-0 flex-col items-center justify-center sm:mx-4">
+          <div class={[
+            "flex size-10 flex-col items-center justify-center border border-white/15 sm:size-12",
+            if(@kind == :error,
+              do: "bg-accent/10 text-accent",
+              else: "bg-blue-landing/15 text-white"
+            )
+          ]}>
+            <.icon name={get_flash_icon(@kind)} class="size-6 sm:size-7" />
+          </div>
+        </div>
+
+        <div class="my-auto flex min-w-0 flex-1 flex-col items-start justify-start pr-4">
+          <% final_title = @title || get_flash_title(@kind) %>
+
+          <%= if final_title do %>
+            <h3 class={[
+              "font-pixel text-base leading-tight text-light sm:text-lg"
+            ]}>
+              {final_title}
+            </h3>
+            <p class={[
+              "mt-1 wrap-break-words font-mono text-sm leading-snug text-light/80 sm:text-base"
+            ]}>
+              {msg}
+            </p>
+          <% else %>
+            <p class={[
+              "wrap-break-words font-mono text-sm leading-snug text-light sm:text-base"
+            ]}>
+              {msg}
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <div class={[
+        "my-auto flex min-h-9 flex-row flex-wrap items-center justify-start gap-3 border-t border-white/10 bg-transparent px-3 py-1.5 text-sm sm:h-10 sm:px-4 sm:py-0"
+      ]}>
+        <button
+          type="button"
+          class={[
+            "group ml-auto flex items-center font-pixel text-xs uppercase tracking-wide transition-colors",
+            "text-light/60 hover:text-accent"
+          ]}
+          aria-label={gettext("close")}
+          phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
+          phx-value-key={@kind}
+        >
+          <span class="mr-1">
+            <.icon
+              name="hero-x-mark"
+              class="size-4 text-current"
+            />
+          </span>
+          <span>fechar</span>
+        </button>
+      </div>
     </div>
     """
   end
@@ -163,11 +236,17 @@ defmodule SafiraWeb.CoreComponents do
   attr :flash, :map, required: true, doc: "the map of flash messages"
   attr :id, :string, default: "flash-group", doc: "the optional id of flash container"
 
+  attr :variant, :atom,
+    values: [:default, :app],
+    default: :default,
+    doc: "the flash card variant style"
+
   def flash_group(assigns) do
     ~H"""
     <div id={@id}>
-      <.flash kind={:info} title={gettext("Success!")} flash={@flash} />
-      <.flash kind={:error} title={gettext("Error!")} flash={@flash} />
+      <.flash kind={:info} flash={@flash} variant={@variant} />
+      <.flash kind={:success} flash={@flash} variant={@variant} />
+      <.flash kind={:error} flash={@flash} variant={@variant} />
       <.flash
         id="client-error"
         kind={:error}
@@ -175,9 +254,12 @@ defmodule SafiraWeb.CoreComponents do
         phx-disconnected={show(".phx-client-error #client-error")}
         phx-connected={hide("#client-error")}
         hidden
+        variant={@variant}
       >
-        {gettext("Attempting to reconnect")}
-        <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        <span class="flex items-center gap-2">
+          {gettext("Attempting to reconnect")}
+          <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        </span>
       </.flash>
 
       <.flash
@@ -187,13 +269,24 @@ defmodule SafiraWeb.CoreComponents do
         phx-disconnected={show(".phx-server-error #server-error")}
         phx-connected={hide("#server-error")}
         hidden
+        variant={@variant}
       >
-        {gettext("Hang in there while we get back on track")}
-        <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        <span class="flex items-center gap-2">
+          {gettext("Hang in there while we get back on track")}
+          <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        </span>
       </.flash>
     </div>
     """
   end
+
+  defp get_flash_icon(:success), do: "hero-check-circle"
+  defp get_flash_icon(:error), do: "hero-exclamation-triangle"
+  defp get_flash_icon(:info), do: "hero-information-circle"
+  defp get_flash_icon(_), do: "hero-information-circle"
+
+  defp get_flash_title(:tip), do: "Dica"
+  defp get_flash_title(_), do: nil
 
   @doc """
   Renders a simple form.

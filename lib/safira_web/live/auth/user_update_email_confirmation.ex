@@ -12,7 +12,7 @@ defmodule SafiraWeb.UserUpdateEmailConfirmation do
     socket =
       case Accounts.update_user_email(user, token) do
         :ok ->
-          put_flash(socket, :info, "Email changed successfully.")
+          put_flash(socket, :success, "Email changed successfully.")
 
         :error ->
           put_flash(socket, :error, "Email change link is invalid or it has expired.")

@@ -57,7 +57,7 @@ defmodule SafiraWeb.Backoffice.EventLive.FaqLive.FormComponent do
       {:ok, _faq} ->
         {:noreply,
          socket
-         |> put_flash(:info, "FAQ updated successfully")
+         |> put_flash(:success, "FAQ updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -70,7 +70,7 @@ defmodule SafiraWeb.Backoffice.EventLive.FaqLive.FormComponent do
       {:ok, _faq} ->
         {:noreply,
          socket
-         |> put_flash(:info, "FAQ created successfully")
+         |> put_flash(:success, "FAQ created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

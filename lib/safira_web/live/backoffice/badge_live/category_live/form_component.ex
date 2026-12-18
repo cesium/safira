@@ -77,7 +77,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.CategoryLive.FormComponent do
       {:ok, _category} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge category updated successfully")
+         |> put_flash(:success, "Badge category updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -90,7 +90,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.CategoryLive.FormComponent do
       {:ok, _category} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge category created successfully")
+         |> put_flash(:success, "Badge category created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
