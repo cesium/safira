@@ -5,7 +5,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   import SafiraWeb.Components.Button
 
   alias Safira.Uploaders
-  alias SafiraWeb.Landing.HomeLive.Components.Partners
+  alias SafiraWeb.Config
 
   attr :tiers, :list, required: true
 
@@ -121,7 +121,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   end
 
   def partners(assigns) do
-    assigns = assign(assigns, :partners, Partners.event_partners())
+    assigns = assign(assigns, :partners, Config.event_partners())
 
     ~H"""
     <section id="partners" class="scroll-mt-10 overflow-hidden bg-blue-landing-darker pb-20">
