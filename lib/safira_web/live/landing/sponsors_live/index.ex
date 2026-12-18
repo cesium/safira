@@ -9,10 +9,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Index do
 
   @impl true
   def mount(_params, _session, socket) do
-    tiers =
-      Companies.list_tiers_with_companies()
-      |> Enum.reject(&(&1.companies == []))
-      |> Enum.map(fn tier -> %{tier | companies: Enum.sort_by(tier.companies, & &1.name)} end)
+    tiers = Enum.reject(Companies.list_tiers_with_companies(), &(&1.companies == []))
 
     {:ok,
      socket
