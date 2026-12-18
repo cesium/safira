@@ -30,6 +30,7 @@ defmodule SafiraWeb.Router do
       live "/schedule", ScheduleLive.Index, :index
       live "/challenges", ChallengesLive.Index, :index
       live "/speakers", SpeakersLive.Index, :index
+      live "/sponsors", SponsorsLive.Index, :index
     end
   end
 

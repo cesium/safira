@@ -366,9 +366,11 @@ defmodule Safira.Companies do
   Returns the list of tiers with companies.
   """
   def list_tiers_with_companies do
+    companies = order_by(Company, :name)
+
     Tier
     |> order_by(:priority)
-    |> preload(:companies)
+    |> preload(companies: ^companies)
     |> Repo.all()
   end
 

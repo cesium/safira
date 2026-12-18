@@ -1,0 +1,29 @@
+<div class="flex flex-col gap-7.5 px-4 pb-20 md:px-12.5">
+  <header class="flex flex-col gap-4 px-6 pb-4 md:px-2">
+    <h1 class="font-pixel text-[42px]/tight text-white">{gettext("Sponsors")}</h1>
+    <p class="font-geist text-base/normal font-light text-white">
+      {gettext(
+        "Get to know more about the companies we partnered up with to bring you this week. You will have the opportunity to meet representatives, in person, during the event."
+      )}
+    </p>
+  </header>
+
+  <.tier_section
+    :for={tier <- @tiers}
+    tier={tier}
+    id={tier_id(tier)}
+    class="scroll-mt-10 flex-col lg:flex-row"
+    panel_class="h-40 w-full px-6 text-3xl md:px-7.5 lg:h-62.5 lg:w-66"
+  >
+    <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-6 pb-7.5 md:grid-cols-2 md:px-7.5 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
+      <.sponsor_card :for={sponsor <- tier.companies} sponsor={sponsor} tier={tier} />
+    </div>
+  </.tier_section>
+  <.partners />
+
+  <div class="pt-12.5">
+    <.sponsor_us />
+  </div>
+</div>
+
+<.tier_menu tiers={@tiers} />

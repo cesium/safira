@@ -81,6 +81,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.FormComponent do
               wrapper_class=""
             />
           </div>
+          <.field field={@form[:description]} type="textarea" label="Description" />
           <div class="w-full">
             <.field_label>Logo</.field_label>
             <p class="text-sm mb-4">
