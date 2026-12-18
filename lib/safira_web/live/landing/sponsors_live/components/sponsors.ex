@@ -24,7 +24,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
         active={index == 0}
         class={tab_class(tier_kind(tier))}
       >
-        {tier.name} {gettext("Sponsors")}
+        <span>{tier.name} <span class="max-sm:hidden">{gettext("Sponsors")}</span></span>
       </.menu_tab>
       <.menu_tab
         section_id="partners"
@@ -50,7 +50,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
       data-active={@active}
       phx-mounted={JS.ignore_attributes(["data-active"])}
       class={[
-        "flex h-8.75 shrink-0 items-center px-3.75 pt-1.5 pb-1.25 font-pixel text-base uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100",
+        "flex h-8.75 shrink-0 items-center px-2.5 pt-1.5 pb-1.25 font-pixel text-base uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100 sm:px-3.75",
         "data-active:bg-linear-to-b data-active:opacity-100",
         @class
       ]}

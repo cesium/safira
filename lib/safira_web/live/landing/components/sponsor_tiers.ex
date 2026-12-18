@@ -16,18 +16,18 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
       id={tier_id(@tier)}
       class={["scroll-mt-10 flex flex-col overflow-hidden lg:flex-row", @theme.bg]}
     >
-      <div class="relative flex h-40 w-full shrink-0 items-center px-7.5 lg:h-62.5 lg:w-66">
+      <div class="relative flex h-40 w-full shrink-0 items-center px-6 md:px-7.5 lg:h-62.5 lg:w-66">
         <img
           src={@theme.glow}
           alt=""
-          class="pointer-events-none absolute inset-0 size-full object-cover select-none"
+          class="pointer-events-none absolute inset-0 size-full object-cover select-none max-lg:mask-b-from-50%"
         />
         <h2 class="relative font-pixel text-3xl uppercase text-white">
           <span class="block">{@tier.name}</span>
           <span class="block font-pixel-grid">{gettext("Sponsors")}</span>
         </h2>
       </div>
-      <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-7.5 pb-7.5 md:grid-cols-2 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
+      <div class="grid flex-1 grid-cols-1 gap-x-5 gap-y-7.5 px-6 pb-7.5 md:grid-cols-2 md:px-7.5 lg:py-7.5 lg:pl-0 lg:pr-5 xl:grid-cols-3">
         <.sponsor_card :for={sponsor <- @tier.companies} sponsor={sponsor} tier={@tier} />
       </div>
     </section>
@@ -40,7 +40,11 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
   def sponsor_card(assigns) do
     ~H"""
     <div class="row-span-4 grid grid-rows-subgrid gap-y-2.5">
-      <div class={["mb-4.5 flex items-center", logo_class(tier_kind(@tier))]}>
+      <div class={[
+        "mb-4.5 flex items-center",
+        logo_class(tier_kind(@tier)),
+        !@sponsor.logo && "max-md:hidden"
+      ]}>
         <img
           :if={@sponsor.logo}
           src={Uploaders.Company.url({@sponsor.logo, @sponsor}, :original, signed: true)}
@@ -59,7 +63,8 @@ defmodule SafiraWeb.Landing.Components.SponsorTiers do
         variant="softer"
         title={gettext("Go to %{host}", host: host(@sponsor.url))}
         icon="hero-link"
-        class="!m-0 row-start-4 justify-self-start"
+        class="!m-0 place-self-start md:row-start-4"
+        title_class="text-base"
       />
     </div>
     """
