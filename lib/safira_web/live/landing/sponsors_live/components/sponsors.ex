@@ -10,52 +10,58 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   attr :tiers, :list, required: true
 
   def tier_menu(assigns) do
-    tabs =
-      Enum.map(assigns.tiers, fn tier ->
-        %{
-          id: tier_id(tier),
-          title: "#{tier.name} #{gettext("Sponsors")}",
-          class: theme(tier.name).tab
-        }
-      end) ++
-        [
-          %{
-            id: "partners",
-            title: gettext("Partners"),
-            class: "data-active:from-blue-landing data-active:to-blue-landing-dark"
-          }
-        ]
-
-    assigns = assign(assigns, :tabs, tabs)
-
     ~H"""
     <nav
       id="sponsors-tier-menu"
       phx-hook="ScrollSpy"
       class="fixed inset-x-4 bottom-4 z-30 mx-auto flex h-11.25 w-fit overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none lg:bottom-25"
     >
-      <.link
-        :for={{tab, index} <- Enum.with_index(@tabs)}
-        id={"sponsors-tier-menu-#{tab.id}"}
-        href={"##{tab.id}"}
-        data-active={index == 0}
-        phx-mounted={JS.ignore_attributes(["data-active"])}
-        class={[
-          "flex h-8.75 shrink-0 items-center px-3.75 pt-1.5 pb-1.25 font-pixel text-base uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100",
-          "data-active:bg-linear-to-b data-active:opacity-100",
-          tab.class
-        ]}
+      <.menu_tab
+        :for={{tier, index} <- Enum.with_index(@tiers)}
+        section_id={tier_id(tier)}
+        active={index == 0}
+        class={tab_class(tier_kind(tier))}
       >
-        {tab.title}
-      </.link>
+        {tier.name} {gettext("Sponsors")}
+      </.menu_tab>
+      <.menu_tab
+        section_id="partners"
+        active={@tiers == []}
+        class="data-active:from-blue-landing data-active:to-blue-landing-dark"
+      >
+        {gettext("Partners")}
+      </.menu_tab>
     </nav>
+    """
+  end
+
+  attr :section_id, :string, required: true
+  attr :active, :boolean, default: false
+  attr :class, :string, required: true
+  slot :inner_block, required: true
+
+  defp menu_tab(assigns) do
+    ~H"""
+    <.link
+      id={"sponsors-tier-menu-#{@section_id}"}
+      href={"##{@section_id}"}
+      data-active={@active}
+      phx-mounted={JS.ignore_attributes(["data-active"])}
+      class={[
+        "flex h-8.75 shrink-0 items-center px-3.75 pt-1.5 pb-1.25 font-pixel text-base uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100",
+        "data-active:bg-linear-to-b data-active:opacity-100",
+        @class
+      ]}
+    >
+      {render_slot(@inner_block)}
+    </.link>
     """
   end
 
   attr :tier, :map, required: true
 
   def tier_section(assigns) do
-    assigns = assign(assigns, :theme, theme(assigns.tier.name))
+    assigns = assign(assigns, :theme, theme(tier_kind(assigns.tier)))
 
     ~H"""
     <section
@@ -191,34 +197,42 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   defp partner_logo_size("wumrm.svg"), do: "h-52 w-38"
   defp partner_logo_size(_), do: "h-45 w-auto"
 
-  defp theme(tier_name) do
-    case String.downcase(tier_name) do
-      "gold" <> _ ->
-        %{
-          bg: "bg-gold-dark",
-          tab: "data-active:from-gold data-active:to-gold-shade",
-          glow: "/images/sponsors/gold-glow.webp",
-          glow_class: "-top-5 -left-85 h-80 w-208",
-          wide_logo: true
-        }
-
-      "bronze" <> _ ->
-        %{
-          bg: "bg-bronze-dark",
-          tab: "data-active:from-bronze data-active:to-bronze-shade",
-          glow: "/images/sponsors/bronze-glow.webp",
-          glow_class: "top-46 left-118 h-300 w-392 -translate-x-1/2 -translate-y-1/2 rotate-46",
-          wide_logo: false
-        }
-
-      _ ->
-        %{
-          bg: "bg-silver-dark",
-          tab: "data-active:from-silver data-active:to-silver-shade",
-          glow: "/images/sponsors/silver-glow.webp",
-          glow_class: "-top-65 -left-65 h-140 w-240",
-          wide_logo: false
-        }
+  defp tier_kind(tier) do
+    case String.downcase(tier.name) do
+      "gold" <> _ -> :gold
+      "bronze" <> _ -> :bronze
+      _ -> :silver
     end
+  end
+
+  defp tab_class(:gold), do: "data-active:from-gold data-active:to-gold-shade"
+  defp tab_class(:silver), do: "data-active:from-silver data-active:to-silver-shade"
+  defp tab_class(:bronze), do: "data-active:from-bronze data-active:to-bronze-shade"
+
+  defp theme(:gold) do
+    %{
+      bg: "bg-gold-dark",
+      glow: "/images/sponsors/gold-glow.webp",
+      glow_class: "-top-5 -left-85 h-80 w-208",
+      wide_logo: true
+    }
+  end
+
+  defp theme(:silver) do
+    %{
+      bg: "bg-silver-dark",
+      glow: "/images/sponsors/silver-glow.webp",
+      glow_class: "-top-65 -left-65 h-140 w-240",
+      wide_logo: false
+    }
+  end
+
+  defp theme(:bronze) do
+    %{
+      bg: "bg-bronze-dark",
+      glow: "/images/sponsors/bronze-glow.webp",
+      glow_class: "top-46 left-118 h-300 w-392 -translate-x-1/2 -translate-y-1/2 rotate-46",
+      wide_logo: false
+    }
   end
 end
