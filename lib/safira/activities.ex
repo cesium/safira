@@ -329,11 +329,10 @@ defmodule Safira.Activities do
   def list_daily_speakers(day) do
     Activity
     |> where([a], a.date == ^day)
-    |> order_by([a], asc: a.time_start)
-    |> join(:inner, [a], as in "activities_speakers", on: a.id == as.activity_id)
-    |> join(:inner, [a, as], s in Speaker, on: as.speaker_id == s.id)
-    |> join(:left, [a], c in assoc(a, :category))
-    |> select([a, as, s, c], %{speaker: s, activity: %{a | category: c}})
+    |> join(:inner, [a], s in assoc(a, :speakers))
+    |> order_by([a, s], [a.time_start, a.id, s.name])
+    |> preload(:category)
+    |> select([a, s], %{speaker: s, activity: a})
     |> Repo.all()
   end
 
