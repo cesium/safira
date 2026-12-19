@@ -21,7 +21,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
     ~H"""
     <div id="landing-navbar" class={["group", @class]}>
       <nav class="flex items-center justify-between pt-16 pb-10 lg:pt-10 px-10 md:px-15 box-content">
-        <.link href="/" class="select-none">
+        <.link navigate="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
         <.link
