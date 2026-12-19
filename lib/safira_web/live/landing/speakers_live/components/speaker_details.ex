@@ -8,7 +8,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   attr :speaker, :map, required: true
   attr :activity, :map, required: true
-  attr :schedule_url, :string, default: nil, doc: "link to the activity in the schedule"
+  attr :schedule_enabled?, :boolean, default: false
   attr :class, :any, default: nil
 
   def speaker_details(assigns) do
@@ -19,9 +19,9 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
       <.row>
         <:speaker><.speaker_info speaker={@speaker} /></:speaker>
         <:activity><.activity_info activity={@activity} /></:activity>
-        <:action :if={@schedule_url}>
+        <:action :if={@schedule_enabled?}>
           <.action_button
-            navigate={@schedule_url}
+            navigate={~p"/schedule?#{[date: Date.to_iso8601(@activity.date)]}" <> "##{@activity.id}"}
             variant="softer"
             title={gettext("Go to Schedule")}
             icon="hero-arrow-right"
@@ -79,7 +79,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
   defp activity_info(assigns) do
     ~H"""
     <p class="flex gap-3 font-geist text-sm font-light leading-snug">
-      <span>{format_time(@activity.time_start)}-{format_time(@activity.time_end)}</span>
+      <span>{display_time(@activity.time_start)}-{display_time(@activity.time_end)}</span>
       <span :if={@activity.location}>{@activity.location}</span>
     </p>
     <p :if={@activity.category} class="font-pixel-grid text-lg leading-snug">
@@ -189,6 +189,4 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
   defp social_media_link("linkedin", profile), do: "https://linkedin.com/in/#{profile}"
   defp social_media_link("x", profile), do: "https://x.com/#{profile}"
   defp social_media_link("website", profile), do: profile
-
-  defp format_time(time), do: Calendar.strftime(time, "%H:%M")
 end

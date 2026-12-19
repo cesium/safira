@@ -31,16 +31,6 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
      |> assign(:selected_index, selected_index(entries, params))}
   end
 
-  defp day_path(date), do: ~p"/speakers?#{[date: Date.to_iso8601(date)]}"
-
-  defp entry_path(date, speaker, activity) do
-    ~p"/speakers?#{[date: Date.to_iso8601(date), speaker_id: speaker.id, activity_id: activity.id]}"
-  end
-
-  defp schedule_path(activity) do
-    ~p"/schedule?#{[date: Date.to_iso8601(activity.date)]}" <> "##{activity.id}"
-  end
-
   defp fetch_date(params, [first_day | _] = days) do
     with day when is_binary(day) <- Map.get(params, "date"),
          {:ok, date} <- Date.from_iso8601(day),

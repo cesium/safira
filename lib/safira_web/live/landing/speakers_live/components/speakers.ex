@@ -11,9 +11,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.Speakers do
   attr :date, Date, required: true
   attr :entries, :list, required: true, doc: "list of `%{speaker: _, activity: _}`"
   attr :selected_index, :integer, required: true
-  attr :day_url, :any, required: true, doc: "function `Date -> url`"
-  attr :entry_url, :any, required: true, doc: "function `(speaker, activity) -> url`"
-  attr :schedule_url, :any, default: nil, doc: "function `activity -> url`, nil to hide the link"
+  attr :schedule_enabled?, :boolean, default: false
   attr :class, :any, default: nil
 
   def speakers(assigns) do
@@ -24,18 +22,17 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.Speakers do
       <.day_selector
         days={@days}
         selected={@date}
-        day_url={@day_url}
         class="relative z-10 shrink-0 md:w-20"
       />
 
       <div class="min-w-0 flex-1">
         <%= if @selected do %>
-          <.carousel entries={@entries} selected_index={@selected_index} entry_url={@entry_url} />
+          <.carousel date={@date} entries={@entries} selected_index={@selected_index} />
           <.speaker_details
             class="mt-6"
             speaker={@selected.speaker}
             activity={@selected.activity}
-            schedule_url={@schedule_url && @schedule_url.(@selected.activity)}
+            schedule_enabled?={@schedule_enabled?}
           />
         <% else %>
           <p class="py-16 font-geist font-light text-light-muted">

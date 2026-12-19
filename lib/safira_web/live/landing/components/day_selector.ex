@@ -1,31 +1,24 @@
 defmodule SafiraWeb.Landing.Components.DaySelector do
   @moduledoc """
   Event days selector component.
-
-  ## Examples
-
-      <.day_selector days={@days} selected={@date} day_url={&~p"/speakers?\#{[date: &1]}"} />
   """
   use SafiraWeb, :component
 
   attr :days, :list, required: true, doc: "list of `Date`s to show, in order"
   attr :selected, Date, required: true
-  attr :day_url, :any, required: true, doc: "function `Date -> url` used to patch to a day"
   attr :class, :any, default: nil
-  attr :rest, :global
 
   def day_selector(assigns) do
     ~H"""
     <nav
       aria-label={gettext("Event days")}
       class={["flex gap-6 md:flex-col md:gap-0", @class]}
-      {@rest}
     >
       <.day
         :for={day <- @days}
         day={day}
         selected={day == @selected}
-        patch={@day_url.(day)}
+        patch={~p"/speakers?#{[date: Date.to_iso8601(day)]}"}
       />
     </nav>
     """

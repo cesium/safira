@@ -16,8 +16,6 @@
     date={@date}
     entries={@entries}
     selected_index={@selected_index}
-    day_url={&day_path/1}
-    entry_url={&entry_path(@date, &1, &2)}
-    schedule_url={@schedule_enabled? && (&schedule_path/1)}
+    schedule_enabled?={@schedule_enabled?}
   />
 </div>
