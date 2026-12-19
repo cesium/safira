@@ -12,10 +12,10 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
   attr :class, :any, default: nil
 
   def speaker_details(assigns) do
-    assigns = assign(assigns, :key, "#{assigns.speaker.id}-#{assigns.activity.id}")
+    assigns = assign(assigns, :id, "speaker-details-#{assigns.speaker.id}-#{assigns.activity.id}")
 
     ~H"""
-    <div id={"speaker-details-#{@key}"} class={["flex flex-col gap-6 text-white lg:gap-5", @class]}>
+    <div id={@id} class={["group flex flex-col gap-6 text-white lg:gap-5", @class]}>
       <.row>
         <:speaker><.speaker_info speaker={@speaker} /></:speaker>
         <:activity><.activity_info activity={@activity} /></:activity>
@@ -35,10 +35,10 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
       <.row>
         <:speaker><.socials :if={@speaker.socials} socials={@speaker.socials} /></:speaker>
         <:activity :if={@speaker.biography}>
-          <.biography id={"speaker-bio-#{@key}"} text={@speaker.biography} />
+          <.biography text={@speaker.biography} />
         </:activity>
         <:action :if={@speaker.biography}>
-          <.read_more_button target={"speaker-bio-#{@key}"} />
+          <.read_more_button target={@id} />
         </:action>
       </.row>
     </div>
@@ -144,54 +144,42 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     """
   end
 
-  attr :id, :string, required: true
   attr :text, :string, required: true
 
   defp biography(assigns) do
     ~H"""
-    <div id={@id} class="relative h-20 overflow-hidden">
+    <div class="relative h-20 overflow-hidden group-data-expanded:h-auto">
       <p class="whitespace-pre-line font-geist text-base leading-snug">{@text}</p>
-      <div
-        id={"#{@id}-fade"}
-        class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 to-black"
-      />
+      <div class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 to-black group-data-expanded:hidden" />
     </div>
     """
   end
 
-  attr :target, :string, required: true, doc: "id of the `biography/1` to expand"
+  attr :target, :string, required: true, doc: "id of the `speaker_details/1` to expand"
 
   defp read_more_button(assigns) do
     assigns =
       assign(assigns,
-        toggle:
-          JS.toggle_class("h-20 overflow-hidden", to: "##{assigns.target}")
-          |> JS.toggle(to: "##{assigns.target}-fade")
-          |> JS.toggle(to: "##{assigns.target}-more")
-          |> JS.toggle(to: "##{assigns.target}-less")
+        toggle: JS.toggle_attribute({"data-expanded", "true"}, to: "##{assigns.target}")
       )
 
     ~H"""
-    <div id={"#{@target}-more"}>
-      <.action_button
-        variant="softer"
-        title={gettext("Read about")}
-        icon="hero-information-circle"
-        class="m-0! py-2!"
-        title_class="text-base font-normal"
-        phx-click={@toggle}
-      />
-    </div>
-    <div id={"#{@target}-less"} class="hidden">
-      <.action_button
-        variant="softer"
-        title={gettext("Show less")}
-        icon="hero-information-circle"
-        class="m-0! py-2!"
-        title_class="text-base font-normal"
-        phx-click={@toggle}
-      />
-    </div>
+    <.action_button
+      variant="softer"
+      title={gettext("Read about")}
+      icon="hero-information-circle"
+      class="m-0! py-2! group-data-expanded:hidden"
+      title_class="text-base font-normal"
+      phx-click={@toggle}
+    />
+    <.action_button
+      variant="softer"
+      title={gettext("Show less")}
+      icon="hero-information-circle"
+      class="m-0! py-2! not-group-data-expanded:hidden"
+      title_class="text-base font-normal"
+      phx-click={@toggle}
+    />
     """
   end
 end
