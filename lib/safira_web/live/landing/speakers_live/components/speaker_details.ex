@@ -26,8 +26,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
             title={gettext("Go to Schedule")}
             icon="hero-arrow-right"
             icon_pos="right"
-            class="m-0! py-2!"
-            title_class="text-base font-normal"
+            class="m-0!"
           />
         </:action>
       </.row>
@@ -54,12 +53,12 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     <div class="flex flex-col gap-4 lg:flex-row lg:gap-5">
       <div class="min-w-0 lg:flex-1">{render_slot(@speaker)}</div>
       <div class={[
-        "min-w-0 lg:min-h-20 lg:w-104",
+        "min-w-0 lg:min-h-20 lg:w-100",
         @activity != [] && "border-l-2 border-white/20 pl-5"
       ]}>
         {render_slot(@activity)}
       </div>
-      <div class="flex lg:w-52 lg:items-center lg:justify-end">{render_slot(@action)}</div>
+      <div class="flex lg:w-56 lg:items-center lg:justify-end">{render_slot(@action)}</div>
     </div>
     """
   end
@@ -168,16 +167,14 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
       variant="softer"
       title={gettext("Read about")}
       icon="hero-information-circle"
-      class="m-0! py-2! group-data-expanded:hidden"
-      title_class="text-base font-normal"
+      class="m-0! group-data-expanded:hidden"
       phx-click={@toggle}
     />
     <.action_button
       variant="softer"
       title={gettext("Show less")}
       icon="hero-information-circle"
-      class="m-0! py-2! not-group-data-expanded:hidden"
-      title_class="text-base font-normal"
+      class="m-0! not-group-data-expanded:hidden"
       phx-click={@toggle}
     />
     """
