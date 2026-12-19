@@ -150,13 +150,12 @@ defmodule SafiraWeb.Landing.Components.Schedule do
                 {if index != 0, do: ","}
               </span>
             <% end %>
-            <!-- Must be an <a> tag as to force page to reload completely so the #id rerouting works -->
-            <a
-              href={"/speakers?date=#{@activity.date}&speaker_id=#{speaker.id}#sp-#{speaker.id}-#{@activity.id}"}
+            <.link
+              navigate={"/speakers?date=#{@activity.date}&speaker_id=#{speaker.id}&activity_id=#{@activity.id}"}
               class="my-[0.4em] hover:underline"
             >
               {speaker.name}
-            </a>
+            </.link>
           </li>
         </ul>
 
