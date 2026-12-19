@@ -15,7 +15,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     assigns = assign(assigns, :id, "speaker-details-#{assigns.speaker.id}-#{assigns.activity.id}")
 
     ~H"""
-    <div id={@id} class={["group flex flex-col gap-6 text-white lg:gap-5", @class]}>
+    <div id={@id} class={["group flex flex-col gap-6 text-white xl:gap-5", @class]}>
       <.row>
         <:speaker><.speaker_info speaker={@speaker} /></:speaker>
         <:activity><.activity_info activity={@activity} /></:activity>
@@ -50,15 +50,15 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   defp row(assigns) do
     ~H"""
-    <div class="flex flex-col gap-4 lg:flex-row lg:gap-5">
-      <div class="min-w-0 lg:flex-1">{render_slot(@speaker)}</div>
+    <div class="flex flex-col gap-4 xl:flex-row xl:gap-5">
+      <div class="min-w-0 xl:flex-1">{render_slot(@speaker)}</div>
       <div class={[
-        "min-w-0 lg:min-h-20 lg:w-100",
+        "min-w-0 xl:min-h-20 xl:w-100",
         @activity != [] && "border-l-2 border-white/20 pl-5"
       ]}>
         {render_slot(@activity)}
       </div>
-      <div class="flex lg:w-56 lg:items-center lg:justify-end">{render_slot(@action)}</div>
+      <div class="flex xl:w-56 xl:items-center xl:justify-end">{render_slot(@action)}</div>
     </div>
     """
   end
