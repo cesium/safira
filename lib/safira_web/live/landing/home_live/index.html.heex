@@ -24,5 +24,6 @@
     <.speakers :if={@has_highlighted_speakers?} speakers={@streams.speakers} />
     <.sponsors :if={@has_sponsors?} tiers={@tiers} />
     <.partners />
+    <.explore active_feature_flags={@active_feature_flags} />
   </div>
 </.overlay>
