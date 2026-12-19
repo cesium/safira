@@ -154,7 +154,7 @@ defmodule SafiraWeb.PrizeLive.Daily.FormComponent do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Daily prizes changed successfully")
+       |> put_flash(:success, "Daily prizes changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}

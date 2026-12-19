@@ -49,7 +49,7 @@ defmodule SafiraWeb.UserConfirmationLive do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "User confirmed successfully.")
+         |> put_flash(:success, "User confirmed successfully.")
          |> push_event("redirect", %{url: ~p"/app", time: 1200})}
 
       :error ->

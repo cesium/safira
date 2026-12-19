@@ -123,7 +123,7 @@ defmodule SafiraWeb.Backoffice.StaffLive.RoleLive.FormComponent do
       {:ok, _role} ->
         {:noreply,
          socket
-         |> put_flash(:info, gettext("Role updated successfully"))
+         |> put_flash(:success, gettext("Role updated successfully"))
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -139,7 +139,7 @@ defmodule SafiraWeb.Backoffice.StaffLive.RoleLive.FormComponent do
       {:ok, _role} ->
         {:noreply,
          socket
-         |> put_flash(:info, gettext("Role created successfully"))
+         |> put_flash(:success, gettext("Role created successfully"))
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

@@ -80,7 +80,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.Index do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Team deleted successfully")
+         |> put_flash(:success, "Team deleted successfully")
          |> stream_delete(:teams, team)}
 
       {:error, _reason} ->

@@ -165,7 +165,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.ActivityLive.FormComponent do
           {:ok, _activity} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Activity updated successfully")
+             |> put_flash(:success, "Activity updated successfully")
              |> push_patch(to: socket.assigns.patch)}
 
           {:error, %Ecto.Changeset{} = changeset} ->
@@ -187,7 +187,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.ActivityLive.FormComponent do
           {:ok, _activity} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Activity created successfully")
+             |> put_flash(:success, "Activity created successfully")
              |> push_patch(to: socket.assigns.patch)}
 
           {:error, %Ecto.Changeset{} = changeset} ->

@@ -235,7 +235,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.WheelDrops.FormComponent do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Wheel configuration changed successfully")
+       |> put_flash(:success, "Wheel configuration changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}
