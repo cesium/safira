@@ -15,7 +15,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     <nav
       id="sponsors-tier-menu"
       phx-hook="ScrollSpy"
-      class="fixed inset-x-4 bottom-4 z-30 mx-auto flex h-11.25 w-fit overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none lg:bottom-25"
+      class="fixed inset-x-4 bottom-13 z-30 mx-auto flex h-11.25 w-fit overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none lg:bottom-25"
     >
       <.menu_tab
         :for={{tier, index} <- Enum.with_index(@tiers)}
