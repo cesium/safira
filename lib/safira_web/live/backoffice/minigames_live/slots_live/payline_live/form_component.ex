@@ -174,7 +174,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPayline.FormComponent do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Slots paytable changed successfully")
+       |> put_flash(:success, "Slots paytable changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}

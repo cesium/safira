@@ -148,7 +148,7 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.CredentialLive.FormComponent do
             {:noreply,
              socket
              |> put_flash(
-               :success,
+               :error,
                "This credential is already linked to an attendee! (400)"
              )
              |> push_patch(to: ~p"/dashboard/attendees/#{socket.assigns.attendee.id}")}

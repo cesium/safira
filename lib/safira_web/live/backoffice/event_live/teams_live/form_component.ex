@@ -130,7 +130,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.FormComponent do
       {:ok, _team} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Team created successfully")
+         |> put_flash(:success, "Team created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

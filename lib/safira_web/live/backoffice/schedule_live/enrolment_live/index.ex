@@ -121,7 +121,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Enrolments changed successfully")
+       |> put_flash(:success, "Enrolments changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}

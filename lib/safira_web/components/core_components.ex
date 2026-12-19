@@ -136,25 +136,10 @@ defmodule SafiraWeb.CoreComponents do
   def flash(assigns) do
     assigns = assign_new(assigns, :id, fn -> "flash-#{assigns.kind}" end)
 
-    assigns =
-      assign_new(assigns, :variant, fn ->
-        cond do
-          Map.has_key?(assigns, :variant) ->
-            assigns.variant
-
-          Map.has_key?(assigns, :rest) && Map.has_key?(assigns.rest, :variant) ->
-            assigns.rest.variant
-
-          true ->
-            :default
-        end
-      end)
-
     ~H"""
     <div
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
-      phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
       class={[
         "flash-border fixed top-8 right-1 left-2 z-101 overflow-hidden sm:left-auto sm:right-6 sm:w-104 md:w-lg",
@@ -189,24 +174,22 @@ defmodule SafiraWeb.CoreComponents do
         </div>
 
         <div class="my-auto flex min-w-0 flex-1 flex-col items-start justify-start pr-4">
-          <% final_title = @title || get_flash_title(@kind) %>
-
-          <%= if final_title do %>
+          <%= if @title do %>
             <h3 class={[
               "font-pixel text-base leading-tight sm:text-lg",
               if(@variant == :backoffice, do: "text-dark", else: "text-light")
             ]}>
-              {final_title}
+              {@title}
             </h3>
             <p class={[
-              "mt-1 wrap-break-words font-mono text-sm leading-snug sm:text-base",
+              "mt-1 wrap-break-word font-mono text-sm leading-snug sm:text-base",
               if(@variant == :backoffice, do: "text-dark/75", else: "text-light/80")
             ]}>
               {msg}
             </p>
           <% else %>
             <p class={[
-              "wrap-break-words font-mono text-sm leading-snug sm:text-base",
+              "wrap-break-word font-mono text-sm leading-snug sm:text-base",
               if(@variant == :backoffice, do: "text-dark", else: "text-light")
             ]}>
               {msg}
@@ -222,23 +205,14 @@ defmodule SafiraWeb.CoreComponents do
         <button
           type="button"
           class={[
-            "group ml-auto flex items-center font-pixel text-xs uppercase tracking-wide transition-colors",
-            if(@variant == :backoffice,
-              do: "text-darkMuted hover:text-accent",
-              else: "text-light/60 hover:text-accent"
-            )
+            "group ml-auto inline-flex cursor-pointer items-center gap-1 font-pixel text-xs uppercase leading-none tracking-wide transition-colors hover:text-accent",
+            if(@variant == :backoffice, do: "text-dark", else: "text-darkMuted")
           ]}
           aria-label={gettext("close")}
           phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
-          phx-value-key={@kind}
         >
-          <span class="mr-1">
-            <.icon
-              name="hero-x-mark"
-              class="size-4 text-current"
-            />
-          </span>
-          <span>fechar</span>
+          <.icon name="hero-x-mark" class="block size-4 shrink-0 text-current" />
+          <span class="leading-none">{gettext("close")}</span>
         </button>
       </div>
     </div>
@@ -303,8 +277,6 @@ defmodule SafiraWeb.CoreComponents do
   defp get_flash_icon(:error), do: "hero-exclamation-triangle"
   defp get_flash_icon(:info), do: "hero-information-circle"
   defp get_flash_icon(_), do: "hero-information-circle"
-
-  defp get_flash_title(_), do: nil
 
   @doc """
   Renders a simple form.
