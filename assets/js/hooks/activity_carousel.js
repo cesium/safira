@@ -14,7 +14,7 @@ export const ActivityCarousel = {
 
     this.index = 0
     this.activeCardIndex = this.cards.indexOf(this.originalCards[0])
-    this.timer = null
+    this.progressAnimation = null
     this.scrollEndTimer = null
     this.scrollFrame = null
     this.pointerInside = false
@@ -71,27 +71,40 @@ export const ActivityCarousel = {
       const cardCenter = cardRect.left + cardRect.width / 2
       const trackCenter = this.track.getBoundingClientRect().left + this.track.clientWidth / 2
       this.track.scrollBy({ left: cardCenter - trackCenter, behavior })
+      if (behavior === "smooth") this.onTrackScroll()
     }
 
     this.updatePlayback = () => {
       const shouldPlay =
+        !this.destroying &&
         this.mobileQuery.matches &&
         !this.reducedMotionQuery.matches &&
         !document.hidden &&
         this.visible &&
         !this.pointerInside &&
         !this.pointerDown &&
-        !this.focusWithin
+        !this.focusWithin &&
+        this.scrollEndTimer === null
 
-      if (shouldPlay && !this.timer) {
-        this.timer = window.setInterval(() => {
-          this.goToCard(this.activeCardIndex + 1)
-        }, 2000)
-      } else if (!shouldPlay && this.timer) {
-        window.clearInterval(this.timer)
-        this.timer = null
+      if (!shouldPlay) {
+        this.progressAnimation?.cancel()
+        this.progressAnimation = null
+        return
       }
 
+      if (this.progressAnimation) return
+
+      const progress = this.dots[this.index]?.querySelector("[data-carousel-progress]")
+      if (!progress) return
+
+      const animation = progress.animate(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration: 2000, easing: "linear", fill: "forwards" }
+      )
+      this.progressAnimation = animation
+      animation.onfinish = () => {
+        if (this.progressAnimation === animation) this.goToCard(this.activeCardIndex + 1)
+      }
     }
 
     this.dots.forEach((dot, index) => {
@@ -125,7 +138,10 @@ export const ActivityCarousel = {
           )
           this.goToCard(this.cards.indexOf(originalCard), "auto")
         }
+
+        this.updatePlayback()
       }, 120)
+      this.updatePlayback()
     }
     this.track.addEventListener("scroll", this.onTrackScroll, { passive: true })
 
@@ -159,7 +175,6 @@ export const ActivityCarousel = {
       if (!this.pointerDown) return
 
       this.pointerDown = false
-      this.updatePlayback()
       this.onTrackScroll()
     }
     window.addEventListener("pointerup", this.onPointerEnd, true)
@@ -195,7 +210,9 @@ export const ActivityCarousel = {
   },
 
   destroyed() {
-    if (this.timer) window.clearInterval(this.timer)
+    this.destroying = true
+    this.progressAnimation?.cancel()
+    this.progressAnimation = null
     if (this.scrollEndTimer) window.clearTimeout(this.scrollEndTimer)
     if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame)
     this.track?.removeEventListener("scroll", this.onTrackScroll)

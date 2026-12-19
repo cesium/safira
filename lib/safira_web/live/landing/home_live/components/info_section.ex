@@ -4,8 +4,6 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
   """
   use SafiraWeb, :component
 
-  import SafiraWeb.Landing.Components.ActivityCard
-
   def info_section(assigns) do
     activity_card_groups = activity_card_groups()
 
@@ -61,12 +59,11 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
                 title={activity.title}
                 description={activity.description}
                 img_src={activity.img_src}
-                link={activity.link}
               />
             </div>
           </div>
 
-          <div class="relative left-1/2 -translate-x-1/2 mt-4 flex w-screen items-center justify-center px-1 lg:hidden">
+          <div class="relative left-1/2 -translate-x-1/2 mt-10 flex w-screen items-center justify-center px-1 lg:hidden">
             <div class="max-w-full" role="group" aria-label="Selecionar atividade">
               <div class="flex w-max">
                 <button
@@ -75,9 +72,18 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
                   data-carousel-dot
                   aria-label={"Mostrar #{activity.title}"}
                   aria-current={if activity.index == 0, do: "true", else: "false"}
-                  class="group flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-accent"
+                  class="group flex h-11 shrink-0 items-center justify-center px-2 focus-visible:outline focus-visible:outline-accent"
                 >
-                  <span class="size-3 rounded-full bg-white/40 data-[active=true]:bg-accent" />
+                  <span
+                    aria-hidden="true"
+                    data-active={to_string(activity.index == 0)}
+                    class="block size-2 overflow-hidden bg-white/40 data-[active=true]:w-10"
+                  >
+                    <span
+                      data-carousel-progress
+                      class="block h-full w-full origin-left bg-accent [transform:scaleX(0)] motion-reduce:group-aria-[current=true]:[transform:scaleX(1)]"
+                    />
+                  </span>
                 </button>
               </div>
             </div>
@@ -98,18 +104,14 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             title: "Stands",
             description:
               "As empresas terão balcões pelo recinto para poderes conhecer as oportunidades que têm para ti.",
-            img_src: ~p"/images/landing/stands.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/stands.webp"
           },
           %{
             index: 1,
             title: "Gameshows",
             description:
               "Concursos ao vivo nos quais podes ser tanto espectador como participante - e, possivelmente, premiado!",
-            img_src: ~p"/images/landing/gameshows.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/gameshows.webp"
           }
         ]
       },
@@ -122,9 +124,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             description:
               "Atividades interativas organizadas por oradores e empresas que te convidam a meter as mãos na massa.",
             # TODO: Replace this image because it duplicates the Stands image.
-            img_src: ~p"/images/landing/workshops.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/workshops.webp"
           }
         ]
       },
@@ -136,18 +136,14 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             title: "Talks",
             description:
               "Palestras temáticas dadas por oradores convidados especiais de empresas de renome.",
-            img_src: ~p"/images/landing/talks.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/talks.webp"
           },
           %{
             index: 4,
             title: "Panel Discussions",
             description:
               "Mesa redonda com múltiplos convidados que discutem um assunto entre si, criando um momento de aprendizagem.",
-            img_src: ~p"/images/landing/panel_discussions.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/panel_discussions.webp"
           }
         ]
       },
@@ -159,17 +155,13 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
             title: "Leisure",
             description:
               "Focados em ligar-te a toda a gente do evento: tanto colegas como profissionais.",
-            img_src: ~p"/images/landing/leisure.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/leisure.webp"
           },
           %{
             index: 6,
             title: "Nightlife",
             description: "Momentos de descontração e diversão em locais icónicos da cidade.",
-            img_src: ~p"/images/landing/nightlife.webp",
-            # TODO
-            link: ~p"/"
+            img_src: ~p"/images/landing/nightlife.webp"
           }
         ]
       }
@@ -190,5 +182,35 @@ defmodule SafiraWeb.Landing.HomeLive.Components.InfoSection do
       | columns
     ] ++
       [%{class: "contents lg:hidden", activities: [Map.put(first_activity, :clone, true)]}]
+  end
+
+  attr :title, :string, doc: "The card title", required: true
+  attr :description, :string, doc: "The card descrition", required: true
+  attr :img_src, :string, doc: "The image url for the background", required: true
+  attr :class, :string, default: ""
+  attr :rest, :global
+
+  defp activity_card(assigns) do
+    ~H"""
+    <div
+      class={[
+        "@container/card relative mx-auto aspect-square w-full overflow-hidden max-w-74 p-[clamp(0px,3cqmin,1rem)]",
+        @class
+      ]}
+      {@rest}
+    >
+      <img
+        src={@img_src}
+        alt={@title}
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-linear-to-t from-black/60 to-black/20" />
+      <div class="flex h-full flex-col justify-end gap-2 relative z-10 ">
+        <p class="font-pixel leading-none text-[clamp(1.35rem,11cqw,2.5rem)]">{@title}</p>
+        <p class="font-geist leading-snug text-[clamp(0.75rem,7cqw,0.9rem)]">{@description}</p>
+      </div>
+    </div>
+    """
   end
 end
