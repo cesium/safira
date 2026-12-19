@@ -10,6 +10,7 @@ defmodule SafiraWeb.Backoffice.ProfileSettingsLive do
           module={SafiraWeb.UserAuth.Components.UserProfileSettings}
           id="attendee-user-profile-settings"
           user={@current_user}
+          flash_variant={:backoffice}
         >
           <:submit>
             <.button class="w-full">Save Profile</.button>

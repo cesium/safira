@@ -8,7 +8,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.ConditionLive.FormComponent do
   def render(assigns) do
     ~H"""
     <div>
-      <.flash_group flash={@flash} />
+      <.flash_group flash={@flash} variant={:backoffice} />
       <.page
         title={@title}
         subtitle={

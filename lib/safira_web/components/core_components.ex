@@ -121,13 +121,13 @@ defmodule SafiraWeb.CoreComponents do
   attr :title, :string, default: nil
 
   attr :kind, :atom,
-    values: [:info, :error, :success, :tip],
+    values: [:info, :error, :success],
     doc: "used for styling and flash lookup"
 
   attr :rest, :global, doc: "the arbitrary HTML attributes to add to the flash container"
 
   attr :variant, :atom,
-    values: [:default, :app],
+    values: [:default, :backoffice],
     default: :default,
     doc: "the flash card variant style"
 
@@ -157,7 +157,11 @@ defmodule SafiraWeb.CoreComponents do
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
       class={[
-        "flash-border fixed top-8 right-1 left-2 z-[101] overflow-hidden text-light shadow-[0_0_14px_1px] shadow-accent/10 sm:left-auto sm:right-6 sm:w-104 md:w-lg"
+        "flash-border fixed top-8 right-1 left-2 z-101 overflow-hidden sm:left-auto sm:right-6 sm:w-104 md:w-lg",
+        if(@variant == :backoffice,
+          do: "bg-[#f4f3fa] text-dark shadow-lg shadow-blue-landing/10",
+          else: "bg-[#111116] text-light shadow-[0_0_14px_1px] shadow-accent/10"
+        )
       ]}
       {@rest}
     >
@@ -166,10 +170,18 @@ defmodule SafiraWeb.CoreComponents do
       ]}>
         <div class="mx-3 flex shrink-0 flex-col items-center justify-center sm:mx-4">
           <div class={[
-            "flex size-10 flex-col items-center justify-center border border-white/15 sm:size-12",
-            if(@kind == :error,
-              do: "bg-accent/10 text-accent",
-              else: "bg-blue-landing/15 text-white"
+            "flex size-10 flex-col items-center justify-center border sm:size-12",
+            if(@variant == :backoffice,
+              do:
+                if(@kind == :error,
+                  do: "border-accent/20 bg-accent/5 text-accent",
+                  else: "border-blue-landing/15 bg-blue-landing/5 text-blue-landing"
+                ),
+              else:
+                if(@kind == :error,
+                  do: "border-accent/20 bg-accent/10 text-accent",
+                  else: "border-white/15 bg-blue-landing/15 text-white"
+                )
             )
           ]}>
             <.icon name={get_flash_icon(@kind)} class="size-6 sm:size-7" />
@@ -181,18 +193,21 @@ defmodule SafiraWeb.CoreComponents do
 
           <%= if final_title do %>
             <h3 class={[
-              "font-pixel text-base leading-tight text-light sm:text-lg"
+              "font-pixel text-base leading-tight sm:text-lg",
+              if(@variant == :backoffice, do: "text-dark", else: "text-light")
             ]}>
               {final_title}
             </h3>
             <p class={[
-              "mt-1 wrap-break-words font-mono text-sm leading-snug text-light/80 sm:text-base"
+              "mt-1 wrap-break-words font-mono text-sm leading-snug sm:text-base",
+              if(@variant == :backoffice, do: "text-dark/75", else: "text-light/80")
             ]}>
               {msg}
             </p>
           <% else %>
             <p class={[
-              "wrap-break-words font-mono text-sm leading-snug text-light sm:text-base"
+              "wrap-break-words font-mono text-sm leading-snug sm:text-base",
+              if(@variant == :backoffice, do: "text-dark", else: "text-light")
             ]}>
               {msg}
             </p>
@@ -201,13 +216,17 @@ defmodule SafiraWeb.CoreComponents do
       </div>
 
       <div class={[
-        "my-auto flex min-h-9 flex-row flex-wrap items-center justify-start gap-3 border-t border-white/10 bg-transparent px-3 py-1.5 text-sm sm:h-10 sm:px-4 sm:py-0"
+        "my-auto flex min-h-9 flex-row flex-wrap items-center justify-start gap-3 border-t bg-transparent px-3 py-1.5 text-sm sm:h-10 sm:px-4 sm:py-0",
+        if(@variant == :backoffice, do: "border-dark/10", else: "border-white/10")
       ]}>
         <button
           type="button"
           class={[
             "group ml-auto flex items-center font-pixel text-xs uppercase tracking-wide transition-colors",
-            "text-light/60 hover:text-accent"
+            if(@variant == :backoffice,
+              do: "text-darkMuted hover:text-accent",
+              else: "text-light/60 hover:text-accent"
+            )
           ]}
           aria-label={gettext("close")}
           phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
@@ -237,7 +256,7 @@ defmodule SafiraWeb.CoreComponents do
   attr :id, :string, default: "flash-group", doc: "the optional id of flash container"
 
   attr :variant, :atom,
-    values: [:default, :app],
+    values: [:default, :backoffice],
     default: :default,
     doc: "the flash card variant style"
 
@@ -285,7 +304,6 @@ defmodule SafiraWeb.CoreComponents do
   defp get_flash_icon(:info), do: "hero-information-circle"
   defp get_flash_icon(_), do: "hero-information-circle"
 
-  defp get_flash_title(:tip), do: "Dica"
   defp get_flash_title(_), do: nil
 
   @doc """

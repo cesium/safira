@@ -165,15 +165,13 @@ select:-webkit-autofill:focus {
 @layer components {
   .flash-border {
     border: 1px solid transparent;
-    background:
-      linear-gradient(#111116, #111116) padding-box,
-      linear-gradient(
-          110deg,
-          color-mix(in srgb, var(--color-blue-landing) 65%, transparent),
-          color-mix(in srgb, var(--color-accent) 58%, transparent),
-          color-mix(in srgb, var(--color-blue-landing) 65%, transparent)
-        )
-        border-box;
+    border-image: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent),
+        color-mix(in srgb, var(--color-accent) 58%, transparent),
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent)
+      )
+      1;
   }
 
   .markdown-body {
