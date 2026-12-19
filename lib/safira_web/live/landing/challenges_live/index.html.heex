@@ -1,24 +1,18 @@
-<div class="py-12.5 px-10 md:px-15">
-  <div class="relative z-20 font-bold animate-slide-in">
-    <h5 class="font-pixel uppercase m-1 text-2xl text-accent">
-      {gettext("Challenges")}
-    </h5>
-    <h1 class="font-pixel uppercase relative z-20 text-white text-5xl xs:text-5xl sm:text-6xl w-full md:text-7xl lg:text-8xl 2xl:w-5/6 2xl:text-8xl 2xl:leading-[5rem]">
-      <span class="relative z-20">
-        {gettext("Participate in new challenges every")}
-        <span class="underline decoration-8 underline-offset-8">{gettext("day")}</span>
-      </span>
-    </h1>
-  </div>
+<div class="px-10 pb-12.5 md:px-15">
+  <header class="flex flex-col gap-4 pb-4 text-light">
+    <h1 class="font-pixel text-[42px]/tight">{gettext("Challenges")}</h1>
+    <p class="font-geist text-base/normal font-light">
+      {gettext("Participate in new challenges every day and win great prizes!")}
+    </p>
+  </header>
 
-  <div class="mt-28 mb-24 grid grid-cols-1 gap-20 xl:grid-cols-2">
+  <div class="mt-7.5 mb-24 grid grid-cols-1 gap-y-20 xl:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] xl:gap-x-5">
     <div class="hidden xl:flex">
-      <ul class="font-pixel uppercase select-none text-xl">
+      <ul class="font-pixel select-none text-xl">
         <%= for challenge <- @challenges do %>
-          <li class={"mb-6 transition-all ease-in-out uppercase text-white text-opacity-50 #{if @selected_challenge.id == challenge.id do "!text-opacity-100 ml-8" end}"}>
+          <li class={"mb-6 transition-all ease-in-out text-white text-2xl  #{if @selected_challenge.id != challenge.id do "opacity-60" end}"}>
             <button
               phx-click="challenge_change"
-              class="uppercase"
               phx-value-challenge_id={challenge.id}
             >
               {challenge.name}
@@ -28,49 +22,41 @@
       </ul>
     </div>
     <div :if={@selected_challenge} class="hidden xl:flex">
-      <div>
-        <h2 class="font-pixel uppercase select-none text-3xl text-white md:text-4xl xl:text-5xl">
-          {@selected_challenge.name}
-        </h2>
-        <div class="mt-10">
-          <p class="font-mono text-white">
-            <.markdown content={@selected_challenge.description} class="[&_a]:text-accent" />
-          </p>
-        </div>
-        <div class="mt-3 flex flex-col"></div>
+      <div class="w-full min-w-0">
         <div>
-          <h3 class="md:text-md xl:text-md mt-5 mb-3 text-xl text-white ">Awards 🏆</h3>
-          <%= for cp <- @selected_challenge.prizes do %>
-            <p class="text-iregular">
-              <a class="text-accent">
-                {cp.place}<sup class="font-mono"><%= Helpers.place_suffix(cp.place) %></sup> place - {cp.prize.name}
-              </a>
-            </p>
-          <% end %>
+          <div class="justify-start text-white text-2xl font-normal font-pixel leading-8">
+            How it works
+          </div>
+          <.markdown
+            content={@selected_challenge.description}
+            class="mt-3 font-geist text-base leading-6 font-light text-light"
+          />
+        </div>
+        <div class="mt-16">
+          <div class="font-pixel mt-5 mb-3 text-2xl text-white ">The prizes</div>
+          <ol class="mt-3 space-y-2">
+            <.prize_card :for={prize <- @selected_challenge.prizes} prize={prize} />
+          </ol>
         </div>
       </div>
     </div>
     <div class="grid grid-cols-1 space-y-20 xl:hidden">
       <%= for challenge <- @challenges do %>
         <div>
-          <h2 class="font-pixel uppercase select-none text-3xl text-white md:text-4xl xl:text-5xl">
-            {challenge.name}
-          </h2>
-          <div class="mt-10">
-            <p class="font-mono text-white">
-              <.markdown content={challenge.description} class="[&_a]:text-accent" />
-            </p>
-          </div>
-          <div class="mt-3 flex flex-col"></div>
           <div>
-            <h3 class="md:text-md xl:text-md mt-5 mb-3 text-xl text-white ">Awards 🏆</h3>
-            <%= for cp <- challenge.prizes do %>
-              <p class="text-iregular">
-                <a class="text-accent">
-                  {cp.place}<sup class="font-mono"><%= Helpers.place_suffix(cp.place) %></sup> place - {cp.prize.name}
-                </a>
-              </p>
-            <% end %>
+            <h2 class="font-pixel select-none text-3xl text-white md:text-4xl xl:text-5xl">
+              {challenge.name}
+            </h2>
+            <.markdown
+              content={challenge.description}
+              class="mt-10 font-geist text-base leading-6 font-light text-light"
+            />
+          </div>
+          <div class="mt-8">
+            <h3 class="font-pixel mt-5 mb-3 text-xl md:text-2xl text-white ">The prizes</h3>
+            <ol class="space-y-2">
+              <.prize_card :for={prize <- challenge.prizes} prize={prize} />
+            </ol>
           </div>
         </div>
       <% end %>

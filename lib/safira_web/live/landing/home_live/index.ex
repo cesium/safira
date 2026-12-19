@@ -3,7 +3,15 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
   use SafiraWeb, :landing_view
 
   import SafiraWeb.Landing.Components.Overlay
-  import SafiraWeb.Landing.HomeLive.Components.{Hero, Partners, Pitch, Sponsors, Speakers}
+
+  import SafiraWeb.Landing.HomeLive.Components.{
+    Hero,
+    Partners,
+    Pitch,
+    Sponsors,
+    Speakers,
+    Explore
+  }
 
   alias Safira.{Activities, Event}
 
@@ -14,6 +22,7 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
     {:ok,
      socket
      |> assign(:current_page, :home)
+     |> assign(:active_feature_flags, Event.get_active_feature_flags!())
      |> assign(:tiers, Companies.list_tiers_with_companies())
      |> assign(:event_start_date, Event.get_event_start_date())
      |> assign(:event_end_date, Event.get_event_end_date())
