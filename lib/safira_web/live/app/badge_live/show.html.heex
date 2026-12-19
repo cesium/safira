@@ -1,7 +1,7 @@
 <.page
   title={@badge.name}
   size={:xl}
-  title_class="uppercase"
+  title_class="font-pixel uppercase"
   back_to_link="/app/badges"
   back_to_link_text="Back to Badgedex"
   back_to_link_class="text-light/50 hover:text-white mt-2 transition-colors duration-300"
@@ -20,7 +20,7 @@
       <p class="lg:px-16 text-light/50">{@badge.description}</p>
     </div>
     <div class="w-full">
-      <h2 class="uppercase text-2xl pb-4 text-light/50">
+      <h2 class="font-pixel-grid uppercase text-2xl pb-4 text-light/50">
         {gettext("With this badge")} ({@owners_count})
       </h2>
       <ul
@@ -35,7 +35,7 @@
           >
             <div class="flex gap-4 flex-center items-center">
               <.avatar
-                handle={redeem.attendee.user.handle}
+                name={redeem.attendee.user.name}
                 src={
                   Uploaders.UserPicture.url(
                     {redeem.attendee.user.picture, redeem.attendee.user},

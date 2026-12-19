@@ -13,7 +13,7 @@ defmodule SafiraWeb.App.VaultLive.Components.Item do
   def item(assigns) do
     ~H"""
     <li id={@id} class={"flex flex-row items-center py-5 #{if @redeemed do "opacity-50" end}"}>
-      <figure class={["w-26 h-26 rounded-xl shrink-0", product_gradient_class(@data.id)]}>
+      <figure class={["w-26 h-26 shrink-0", product_gradient_class(@data.id)]}>
         <%= if @image do %>
           <img class="w-full p-4" src={@image} />
         <% end %>
