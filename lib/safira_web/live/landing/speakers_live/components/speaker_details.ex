@@ -96,27 +96,47 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
   defp socials(assigns) do
     ~H"""
     <div class="flex flex-wrap gap-1.5">
-      <.social platform="linkedin" profile={@socials.linkedin} />
-      <.social platform="github" profile={@socials.github} />
-      <.social platform="x" profile={@socials.x} />
-      <.social platform="website" profile={@socials.website} />
+      <.social
+        :if={@socials.linkedin}
+        icon="fa-brand-linkedin"
+        title="LinkedIn"
+        href={"https://linkedin.com/in/#{@socials.linkedin}"}
+      />
+      <.social
+        :if={@socials.github}
+        icon="fa-brand-github"
+        title="GitHub"
+        href={"https://github.com/#{@socials.github}"}
+      />
+      <.social
+        :if={@socials.x}
+        icon="fa-brand-x-twitter"
+        title={gettext("X (formerly Twitter)")}
+        href={"https://x.com/#{@socials.x}"}
+      />
+      <.social
+        :if={@socials.website}
+        icon="fa-globe-solid"
+        title={gettext("Website")}
+        href={@socials.website}
+      />
     </div>
     """
   end
 
-  attr :platform, :string, required: true
-  attr :profile, :string, default: nil
+  attr :icon, :string, required: true
+  attr :title, :string, required: true
+  attr :href, :string, required: true
 
   defp social(assigns) do
     ~H"""
     <.action_button
-      :if={@profile not in [nil, ""]}
-      href={social_media_link(@platform, @profile)}
+      href={@href}
       target="_blank"
       rel="noopener noreferrer"
       variant="standard"
-      title={social_media_label(@platform)}
-      icon={social_media_icon(@platform)}
+      title={@title}
+      icon={@icon}
       icon_pos="top"
       class="m-0! gap-1! px-3! py-1.5!"
       title_class="text-base font-normal"
@@ -174,19 +194,4 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     </div>
     """
   end
-
-  defp social_media_icon("github"), do: "fa-brand-github"
-  defp social_media_icon("linkedin"), do: "fa-brand-linkedin"
-  defp social_media_icon("x"), do: "fa-brand-x-twitter"
-  defp social_media_icon("website"), do: "fa-globe-solid"
-
-  defp social_media_label("github"), do: "GitHub"
-  defp social_media_label("linkedin"), do: "LinkedIn"
-  defp social_media_label("x"), do: gettext("X (formerly Twitter)")
-  defp social_media_label("website"), do: gettext("Website")
-
-  defp social_media_link("github", profile), do: "https://github.com/#{profile}"
-  defp social_media_link("linkedin", profile), do: "https://linkedin.com/in/#{profile}"
-  defp social_media_link("x", profile), do: "https://x.com/#{profile}"
-  defp social_media_link("website", profile), do: profile
 end
