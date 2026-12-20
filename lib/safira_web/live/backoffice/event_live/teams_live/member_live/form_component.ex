@@ -86,7 +86,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.MemberLive.FormComponent
             {:noreply,
              socket
              |> assign(:member, member)
-             |> put_flash(:info, "Member updated successfully")
+             |> put_flash(:success, "Member updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
@@ -103,7 +103,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.MemberLive.FormComponent
             {:noreply,
              socket
              |> assign(:member, member)
-             |> put_flash(:info, "Member created successfully")
+             |> put_flash(:success, "Member created successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 

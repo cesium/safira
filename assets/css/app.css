@@ -161,8 +161,19 @@ select:-webkit-autofill:focus {
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* Rendered markdown (in a layer so utility classes passed to <.markdown> win) */
+/* Custom components (in a layer so utility classes win) */
 @layer components {
+  .flash-border {
+    border: 1px solid transparent;
+    border-image: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent),
+        color-mix(in srgb, var(--color-accent) 58%, transparent),
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent)
+      )
+      1;
+  }
+
   .markdown-body {
     background-color: transparent !important;
     color: inherit;

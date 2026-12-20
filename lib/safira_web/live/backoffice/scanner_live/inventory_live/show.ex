@@ -139,7 +139,7 @@ defmodule SafiraWeb.Backoffice.ScannerLive.InventoryLive.Show do
         {:noreply,
          socket
          |> assign(:selected_item, nil)
-         |> put_flash(:info, "Item has been successfully delivered.")
+         |> put_flash(:success, "Item has been successfully delivered.")
          |> stream_insert(:items, item)}
 
       {:error, _reason} ->

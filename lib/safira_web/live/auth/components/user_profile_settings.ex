@@ -44,6 +44,7 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
     socket =
       socket
       |> assign(assigns)
+      |> assign_new(:flash_variant, fn -> :default end)
       |> assign(:profile_form, to_form(profile_changeset))
       |> assign(new_user_session_form: to_form(new_user_session_changeset))
       |> assign(current_password: nil)
@@ -124,7 +125,7 @@ defmodule SafiraWeb.UserAuth.Components.UserProfileSettings do
              |> assign(current_password: nil)
              |> assign(trigger_form_action: password_changed?)
              |> assign(notification_text: info)
-             |> put_flash(:info, info)}
+             |> put_flash(:success, info)}
         end
 
       {:error, changeset} ->

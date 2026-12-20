@@ -145,7 +145,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.FormComponent do
           {:ok, _badge} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Badge updated successfully")
+             |> put_flash(:success, "Badge updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
@@ -161,7 +161,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.FormComponent do
           {:ok, _badge} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Badge created successfully")
+             |> put_flash(:success, "Badge created successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 

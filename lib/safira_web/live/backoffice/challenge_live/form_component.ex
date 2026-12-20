@@ -118,7 +118,7 @@ defmodule SafiraWeb.ChallengeLive.FormComponent do
       {:ok, _challenge} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Challenge updated successfully")
+         |> put_flash(:success, "Challenge updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -131,7 +131,7 @@ defmodule SafiraWeb.ChallengeLive.FormComponent do
       {:ok, _challenge} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Challenge created successfully")
+         |> put_flash(:success, "Challenge created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

@@ -164,7 +164,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.FormComponent do
       {:noreply,
        socket
        |> assign(symbols: symbols)
-       |> put_flash(:info, "Scratch card configuration changed successfully")
+       |> put_flash(:success, "Scratch card configuration changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket |> assign(symbols: symbols)}

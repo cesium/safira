@@ -142,7 +142,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.FormComponent do
           {:ok, _company} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Company updated successfully")
+             |> put_flash(:success, "Company updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
