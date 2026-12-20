@@ -23,12 +23,12 @@ defmodule SafiraWeb.UserAuth.Components.AuthPanel do
     ~H"""
     <section
       class={[
-        "mx-auto flex flex-col gap-3 bg-black p-7 2xl:p-9",
-        if(@fit_title, do: "w-fit", else: "w-full max-w-104 2xl:max-w-lg")
+        "mx-auto flex flex-col gap-3 bg-black p-7 md:min-h-115 lg:min-h-97 2xl:min-h-110 2xl:p-9",
+        if(@fit_title, do: "w-fit", else: "w-full max-w-104 md:max-w-3xl")
       ]}
       {@rest}
     >
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-2.5">
         <div class="flex items-center gap-3">
           <.link :if={@back} navigate={@back} aria-label={gettext("Back")} class="hover:text-accent">
             <.icon name="hero-arrow-left" class="size-6" />
@@ -55,13 +55,13 @@ defmodule SafiraWeb.UserAuth.Components.AuthPanel do
   attr :rest, :global, include: ~w(action method)
 
   slot :inner_block, required: true
-  slot :actions, required: true
+  slot :actions
 
   def auth_form(assigns) do
     ~H"""
     <.form for={@for} class="flex flex-1 flex-col gap-1.5" {@rest}>
       {render_slot(@inner_block)}
-      <.actions>{render_slot(@actions)}</.actions>
+      <.actions :if={@actions != []}>{render_slot(@actions)}</.actions>
     </.form>
     """
   end
