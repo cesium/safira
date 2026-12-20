@@ -135,6 +135,11 @@ defmodule SafiraWeb.UserAuth do
       on user_token.
       Redirects to login page if there's no logged user.
 
+    * `{:ensure_confirmed, type}` - Requires the current_user to be
+      confirmed and of the given type. Must run after `:ensure_authenticated`.
+      Redirects to the confirmation pending page if the user is unconfirmed,
+      or to the homepage if the type doesn't match.
+
     * `:redirect_if_user_is_authenticated` - Authenticates the user from the session.
       Redirects to signed_in_path if there's a logged user.
 
@@ -172,6 +177,22 @@ defmodule SafiraWeb.UserAuth do
         |> Phoenix.LiveView.redirect(to: ~p"/users/log_in")
 
       {:halt, socket}
+    end
+  end
+
+  def on_mount({:ensure_confirmed, type}, _params, _session, socket) do
+    case socket.assigns.current_user do
+      %{confirmed_at: nil} ->
+        {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/users/confirmation_pending")}
+
+      %{type: ^type} ->
+        {:cont, socket}
+
+      _ ->
+        {:halt,
+         socket
+         |> Phoenix.LiveView.put_flash(:error, "You don't have access to this page.")
+         |> Phoenix.LiveView.redirect(to: ~p"/")}
     end
   end
 
