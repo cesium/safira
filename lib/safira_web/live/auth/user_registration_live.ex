@@ -1,10 +1,10 @@
 defmodule SafiraWeb.UserRegistrationLive do
-  use SafiraWeb, :landing_view
+  use SafiraWeb, :auth_view
 
   alias Safira.Accounts
   alias Safira.Accounts.User
 
-  import SafiraWeb.Components.Button
+  import SafiraWeb.UserAuth.Components.AuthPanel
 
   def mount(_params, _session, socket) do
     changeset = Accounts.change_user_registration(%User{})
@@ -13,6 +13,7 @@ defmodule SafiraWeb.UserRegistrationLive do
       socket
       |> assign(:current_page, :register)
       |> assign(trigger_submit: false, errors: false)
+      |> assign(:page_title, gettext("Log in or sign up"))
       |> assign_form(changeset)
 
     {:ok, socket, temporary_assigns: [form: nil]}

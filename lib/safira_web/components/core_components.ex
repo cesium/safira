@@ -405,7 +405,10 @@ defmodule SafiraWeb.CoreComponents do
   def input(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     assigns
     |> assign(field: nil, id: assigns.id || field.id)
-    |> assign(:errors, Enum.map(field.errors, &translate_error(&1)))
+    |> assign(
+      :errors,
+      if(used_input?(field), do: Enum.map(field.errors, &translate_error(&1)), else: [])
+    )
     |> assign_new(:name, fn -> if assigns.multiple, do: field.name <> "[]", else: field.name end)
     |> assign_new(:value, fn -> field.value end)
     |> input()
@@ -418,7 +421,7 @@ defmodule SafiraWeb.CoreComponents do
       end)
 
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <label class="flex items-center gap-4 text-sm leading-6 text-zinc-600">
         <input type="hidden" name={@name} value="false" />
         <input
@@ -439,7 +442,7 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "select"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <select
         id={@id}
@@ -458,14 +461,14 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "textarea"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <textarea
         id={@id}
         name={@name}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-          "min-h-[6rem] phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400",
+          "min-h-[6rem]",
           @class,
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -479,11 +482,11 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "handle"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <div class={[
         "mt-2 flex bg-white w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-        "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400 select-none",
+        "select-none",
         @class,
         @errors == [] && "border-zinc-300 focus:border-zinc-400",
         @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -509,7 +512,7 @@ defmodule SafiraWeb.CoreComponents do
   # All other inputs text, datetime-local, url, password, etc. are handled here...
   def input(assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <input
         type={@type}
@@ -518,7 +521,6 @@ defmodule SafiraWeb.CoreComponents do
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-          "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400",
           @class,
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -552,7 +554,7 @@ defmodule SafiraWeb.CoreComponents do
 
   def error(assigns) do
     ~H"""
-    <p class="mt-3 flex gap-3 text-sm leading-6 text-rose-600 phx-no-feedback:hidden">
+    <p class="mt-3 flex gap-3 text-sm leading-6 text-rose-600">
       <.icon name="hero-exclamation-circle-mini" class="mt-0.5 h-5 w-5 flex-none" />
       {render_slot(@inner_block)}
     </p>

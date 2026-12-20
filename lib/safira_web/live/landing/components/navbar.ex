@@ -20,7 +20,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
 
     ~H"""
     <div id="landing-navbar" class={["group", @class]}>
-      <nav class="flex items-center justify-between pt-16 pb-10 lg:pt-10 px-10 md:px-15 box-content">
+      <nav class="flex items-center justify-between pt-16 pb-10 lg:pt-10 px-6.5 md:px-15 box-content">
         <.link navigate="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
@@ -44,7 +44,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
           </.link>
         </div>
-        <div class="flex flex-col px-10 pt-16 gap-3">
+        <div class="flex flex-col px-6.5 pt-16 gap-3">
           <.mobile_item :for={{link, index} <- Enum.with_index(@mobile_links)} index={index}>
             <.link
               navigate={link.url}
@@ -90,7 +90,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
       </div>
       <nav
         :if={@current_page not in [:login, :register]}
-        class="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] px-10 md:px-15 pt-12.5 pb-13 lg:pb-12.5 bg-linear-to-t from-black via-black/80 to-transparent lg:bg-radial-[100%_100%_at_bottom] lg:from-black/80 lg:via-none transition duration-300 max-lg:group-data-menu-open:from-transparent max-lg:group-data-menu-open:via-transparent select-none pointer-events-none"
+        class="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] px-6.5 md:px-15 pt-12.5 pb-13 lg:pb-12.5 bg-linear-to-t from-black via-black/80 to-transparent lg:bg-radial-[100%_100%_at_bottom] lg:from-black/80 lg:via-none transition duration-300 max-lg:group-data-menu-open:from-transparent max-lg:group-data-menu-open:via-transparent select-none pointer-events-none"
       >
         <div
           aria-hidden="true"

@@ -26,7 +26,7 @@ defmodule SafiraWeb.Components.Page do
     <div>
       <.header
         title_class={"#{size_class(@size)} #{@title_class}"}
-        class={"#{if @banner, do: "min-h-40 text-white items-end! pt-0 pb-5.5", else: ""} px-6 lg:px-8 py-9"}
+        class={"#{if @banner, do: "min-h-40 text-white items-end! pt-0 pb-5.5", else: ""} px-6.5 lg:px-8 py-9"}
         style={header_style(@banner)}
         overlay_class={@banner && "bg-gradient-to-t from-primary from-0% to-transparent to-[60%]"}
       >
@@ -53,7 +53,7 @@ defmodule SafiraWeb.Components.Page do
       </.header>
       <div class={[
         @child_class,
-        "px-6 sm:px-6 lg:px-8 pb-28 lg:pb-8"
+        "px-6.5 lg:px-8 pb-28 lg:pb-8"
       ]}>
         {render_slot(@inner_block)}
       </div>

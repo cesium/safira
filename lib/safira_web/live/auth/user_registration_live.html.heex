@@ -1,95 +1,72 @@
-<div class="mx-auto max-w-lg py-2">
-  <div class="px-28 sm:px-40 py-12">
-    <img
-      class="w-full h-full block select-none pointer-events-none"
-      src={~p"/images/star-struck-void.svg"}
-    />
-  </div>
-  <.header class="text-center px-4">
-    <h1 class="text-3xl text-center font-pixel uppercase font-semibold">Event Registration</h1>
-    <:subtitle>
-      {gettext("Already registered?")}
-      <.link
-        id="registration-login-link"
-        navigate={~p"/users/log_in"}
-        class="font-semibold text-accent hover:underline"
-      >
-        Log in
-      </.link>
-      {gettext("to your account now")}
-    </:subtitle>
-  </.header>
+<.auth_panel title={gettext("Sign up")} back={~p"/users/log_in"}>
+  <:description>
+    {gettext(
+      "Signing up and participating in SEI is free, and there's really nothing to lose. Get onboard!"
+    )}
+  </:description>
 
-  <.form
+  <.auth_form
     for={@form}
     id="registration_form"
     phx-change="validate"
     phx-trigger-action={@trigger_submit}
     action={~p"/users/register"}
-    class="mx-auto w-90 flex flex-col px-6 sm:px-0 sm:grid grid-cols-2 gap-4 py-10"
   >
-    <.input
-      field={@form[:name]}
-      type="text"
-      label="Name"
-      placeholder="John Doe"
-      autocomplete="off"
-      required
-    />
-    <.input
-      field={@form[:handle]}
-      type="handle"
-      label="Username"
-      autocomplete="off"
-      required
-      placeholder="johndoe"
-    />
-    <.input
-      field={@form[:email]}
-      type="email"
-      label="Email"
-      required
-      wrapper_class="col-span-2"
-      placeholder="john.doe@cesium.pt"
-    />
-    <.input field={@form[:password]} type="password" label="Password" required />
-    <.input
-      field={@form[:password_confirmation]}
-      type="password"
-      label="Confirm Password"
-      required
-    />
+    <div class="grid gap-1.5 sm:grid-cols-2">
+      <.auth_input field={@form[:name]} label={gettext("Name")} autocomplete="name" required />
+      <.auth_input
+        field={@form[:handle]}
+        label={gettext("Username")}
+        autocomplete="username"
+        required
+      />
+      <.auth_input
+        field={@form[:email]}
+        type="email"
+        label={gettext("Email")}
+        autocomplete="email"
+        class="sm:col-span-2"
+        required
+      />
+      <.auth_input
+        field={@form[:password]}
+        type="password"
+        label={gettext("Password")}
+        autocomplete="new-password"
+        required
+      />
+      <.auth_input
+        field={@form[:password_confirmation]}
+        type="password"
+        label={gettext("Confirm password")}
+        autocomplete="new-password"
+        required
+      />
+    </div>
 
-    <.label class="col-span-2 pt-4">
-      <div class="flex">
-        <div class="mr-1 mt-1 pr-2">
-          <.input name="consent" label="" type="checkbox" value={false} required />
-        </div>
-
-        <div class="inline">
-          {gettext("I have read and agree to the ")}
+    <div class="mt-auto flex flex-col gap-10 pt-3 md:flex-row md:items-end md:justify-between md:gap-3">
+      <div class="flex flex-col gap-3">
+        <.auth_checkbox field={@form[:consent]} required>
+          {gettext("I have read and agree to the")}
           <.link
             href={~p"/docs/privacy_policy.pdf"}
             target="_blank"
-            class="font-semibold text-accent hover:underline"
+            class="font-pixel text-accent hover:underline"
           >
-            {gettext("Privacy Policy.")}
+            {gettext("Privacy Policy")}
           </.link>
-        </div>
-      </div>
-    </.label>
-    <.label class="col-span-2 pb-8">
-      <div class="flex">
-        <div class="mr-1 mt-1 pr-2">
-          <.input label="" type="checkbox" field={@form[:allows_marketing]} />
-        </div>
-        <div class="inline">
+        </.auth_checkbox>
+        <.auth_checkbox field={@form[:allows_marketing]}>
           {gettext("I want to receive marketing emails promoting the event.")}
-        </div>
+        </.auth_checkbox>
       </div>
-    </.label>
-    <div class="col-span-2 w-full flex items-center">
-      <.action_button title="Register" subtitle="" class="mx-12" disabled={@errors} />
+
+      <div>
+        <.auth_button
+          title={gettext("Register")}
+          disabled={@errors}
+        />
+      </div>
     </div>
-  </.form>
-</div>
+  </.auth_form>
+</.auth_panel>
