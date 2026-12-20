@@ -25,7 +25,7 @@ defmodule SafiraWeb.App.GamesLive.CoinFlipLive.Index do
 
       {:ok,
        socket
-       |> assign(:current_page, :coin_flip)
+       |> assign(:current_page, :games)
        |> assign(:attendee_tokens, socket.assigns.current_user.attendee.tokens)
        |> assign(:coin_flip_fee, Minigames.get_coin_flip_fee())
        |> assign(:result, nil)

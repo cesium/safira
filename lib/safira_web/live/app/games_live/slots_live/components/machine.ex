@@ -18,14 +18,14 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.Machine do
 
     ~H"""
     <div id="slots-machine" phx-hook="ReelAnimation" class="w-full max-w-xl">
-      <div class="flex flex-col justify-center border border-light/10 shadow-[0_0_30px_2px] shadow-accent/0 w-full rounded-xl">
-        <div class="inline-flex gap-2 py-3 items-center justify-center rounded-t-xl border-b border-light/10">
-          <h3 class="uppercase tracking-wider font-semibold text-accent">safira slots</h3>
+      <div class="flex flex-col justify-center border border-light/10 shadow-[0_0_30px_2px] shadow-accent/0 w-full">
+        <div class="inline-flex gap-2 py-3 items-center justify-center border-b border-light/10">
+          <h3 class="font-pixel uppercase tracking-wider font-semibold text-accent">safira slots</h3>
         </div>
 
         <div class="slots-container flex gap-2 sm:gap-5 py-4 sm:py-8 px-1 sm:px-2 items-center justify-center bg-light/2">
           <%= for reel_num <- 0..2 do %>
-            <div class="border border-light/10 px-2 py-2 sm:px-4 sm:py-4 rounded-xl">
+            <div class="border border-light/10 px-2 py-2 sm:px-4 sm:py-4">
               <div
                 id={"slots-reel-#{reel_num}"}
                 class="reel-slot"
@@ -36,7 +36,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.Machine do
           <% end %>
         </div>
 
-        <div class="inline-flex gap-2 py-3 items-center justify-center rounded-b-xl border-t border-light/10">
+        <div class="inline-flex gap-2 py-3 items-center justify-center border-t border-light/10">
           <span class="h-px max-w-12 w-full bg-accent/80" />
           <p class="uppercase text-light/50 text-xs">{gettext("payline")}</p>
           <span class="h-px max-w-12 w-full bg-accent/80" />

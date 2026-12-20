@@ -11,6 +11,7 @@ defmodule SafiraWeb.UserRegistrationLive do
 
     socket =
       socket
+      |> assign(:current_page, :register)
       |> assign(trigger_submit: false, errors: false)
       |> assign(:page_title, gettext("Log in or sign up"))
       |> assign_form(changeset)

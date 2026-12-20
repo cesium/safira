@@ -11,7 +11,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
     ~H"""
     <.overlay fade={:out}>
       <footer class="relative flex min-h-95 flex-col justify-start px-6.5 md:px-15">
-        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 py-10 ">
+        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 pt-10 pb-38 lg:pb-10">
           <div class="flex col-span-2 lg:col-span-1 justify-center select-none items-start gap-4">
             <img
               src="/images/sei-logo.svg"

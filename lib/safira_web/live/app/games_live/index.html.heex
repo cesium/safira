@@ -1,7 +1,7 @@
 <.page
   title="Minigames"
   size={:xl}
-  title_class="uppercase"
+  title_class="font-pixel uppercase"
 >
   <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-10">
     <.game_card
@@ -10,6 +10,7 @@
       path={game.path}
       name={game.name}
       desc={game.desc}
+      disabled={not game.active?}
     />
   </div>
 </.page>
