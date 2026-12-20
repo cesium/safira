@@ -85,5 +85,5 @@ defmodule SafiraWeb.UserSessionController do
   defp process_action(conn, _action, _id, _user, _return_to, nil), do: conn
 
   defp process_action(conn, _action, _id, _user, _return_to, info),
-    do: put_flash(conn, :info, info)
+    do: put_flash(conn, :success, info)
 end
