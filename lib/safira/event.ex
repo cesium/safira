@@ -119,6 +119,7 @@ defmodule Safira.Event do
       "schedule_enabled",
       "challenges_enabled",
       "speakers_enabled",
+      "sponsors_enabled",
       "team_enabled",
       "survival_guide_enabled",
       "faqs_enabled",
@@ -141,20 +142,6 @@ defmodule Safira.Event do
     |> Constants.get_many!()
     |> Enum.filter(fn {_k, v} -> v == "true" end)
     |> Enum.map(fn {k, _v} -> k end)
-  end
-
-  @doc """
-  Returns the feature flag.
-
-  Raises `Ecto.NoResultsError` if the flag does not exist.
-
-  ## Examples
-
-      iex> get_feature_flag!("login_enabled")
-      true
-  """
-  def get_feature_flag!(flag) do
-    with {:ok, value} <- Constants.get(flag), do: value == "true"
   end
 
   @doc """

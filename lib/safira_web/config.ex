@@ -34,6 +34,12 @@ defmodule SafiraWeb.Config do
         feature_flag: "speakers_enabled"
       },
       %{
+        key: :sponsors,
+        title: "Sponsors",
+        url: "/sponsors",
+        feature_flag: "sponsors_enabled"
+      },
+      %{
         key: :faqs,
         title: "Info & Help",
         url: "/faqs",
@@ -47,6 +53,26 @@ defmodule SafiraWeb.Config do
       }
     ]
     |> Enum.filter(fn x -> Enum.member?(enabled_flags, x.feature_flag) end)
+  end
+
+  def event_partners do
+    [
+      %{
+        name: "UMinho School of Engineering",
+        url: "https://www.eng.uminho.pt",
+        logo: "eeum.svg"
+      },
+      %{
+        name: "IPDJ",
+        url: "https://ipdj.gov.pt",
+        logo: "ipdj.svg"
+      },
+      %{
+        name: "wUMrm",
+        url: "https://wumrm.github.io/",
+        logo: "wumrm.svg"
+      }
+    ]
   end
 
   def app_pages(attendee_eligible?) do
