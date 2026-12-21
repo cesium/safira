@@ -5,6 +5,7 @@ defmodule SafiraWeb.UserSessionControllerTest do
   alias Safira.Constants
 
   setup do
+    Constants.set("login_enabled", "true")
     Constants.set("registrations_open", "true")
     Constants.set("start_time", "2024-09-29T17:57:00Z")
     %{user: user_fixture()}
@@ -74,6 +75,31 @@ defmodule SafiraWeb.UserSessionControllerTest do
 
       assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Invalid email or password"
       assert redirected_to(conn) == ~p"/users/log_in"
+    end
+
+    test "refuses non-staff users when login is disabled", %{conn: conn, user: user} do
+      Constants.set("login_enabled", "false")
+
+      conn =
+        post(conn, ~p"/users/log_in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      refute get_session(conn, :user_token)
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Login is currently disabled"
+      assert redirected_to(conn) == ~p"/users/log_in"
+    end
+
+    test "logs staff in when login is disabled", %{conn: conn, user: user} do
+      Constants.set("login_enabled", "false")
+      user |> Ecto.Changeset.change(type: :staff) |> Safira.Repo.update!()
+
+      conn =
+        post(conn, ~p"/users/log_in", %{
+          "user" => %{"email" => user.email, "password" => valid_user_password()}
+        })
+
+      assert get_session(conn, :user_token)
     end
   end
 

@@ -108,7 +108,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
           %{
             title: "App",
             url: ~p"/app",
-            enabled: Event.get_feature_flag("login_enabled")
+            enabled: Event.login_enabled?()
           },
           %{
             title: "Report a Problem",

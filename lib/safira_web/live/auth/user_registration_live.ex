@@ -6,6 +6,8 @@ defmodule SafiraWeb.UserRegistrationLive do
 
   import SafiraWeb.UserAuth.Components.AuthPanel
 
+  on_mount {SafiraWeb.EventRoles, :registrations_open}
+
   def mount(_params, _session, socket) do
     changeset = Accounts.change_user_registration(%User{})
 

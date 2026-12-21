@@ -4,7 +4,12 @@ defmodule SafiraWeb.UserLoginLiveTest do
   import Phoenix.LiveViewTest
   import Safira.AccountsFixtures
 
-  alias Safira.Event
+  alias Safira.{Constants, Event}
+
+  setup do
+    Constants.set("login_enabled", "true")
+    :ok
+  end
 
   describe "Log in page" do
     test "redirects if already logged in", %{conn: conn} do
