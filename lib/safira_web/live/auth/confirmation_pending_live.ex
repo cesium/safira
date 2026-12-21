@@ -52,15 +52,20 @@ defmodule SafiraWeb.ConfirmationPendingLive do
     if throttle_socket?(socket) do
       {:noreply, socket}
     else
-      Accounts.deliver_user_confirmation_instructions(
-        socket.assigns.current_user,
-        &url(~p"/users/confirm/#{&1}")
-      )
+      case Accounts.deliver_user_confirmation_instructions(
+             socket.assigns.current_user,
+             &url(~p"/users/confirm/#{&1}")
+           ) do
+        {:ok, _} ->
+          {:noreply,
+           socket
+           |> put_flash(:info, gettext("The email has been sent to your inbox"))
+           |> assign(:last_sent, DateTime.utc_now())}
 
-      {:noreply,
-       socket
-       |> put_flash(:info, "The email has been sent to your inbox")
-       |> assign(:last_sent, DateTime.utc_now())}
+        {:error, _} ->
+          {:noreply,
+           put_flash(socket, :error, gettext("We couldn't send the email. Please try again."))}
+      end
     end
   end
 
