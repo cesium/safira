@@ -6,6 +6,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
 
   attr :pages, :list, default: []
   attr :registrations_open?, :boolean, default: false
+  attr :login_enabled?, :boolean, default: false
   attr :current_user, :map, default: nil
   attr :current_page, :atom, default: nil
   attr :class, :any, default: nil
@@ -78,10 +79,10 @@ defmodule SafiraWeb.Landing.Components.Navbar do
               class="w-fit m-0! mt-3!"
             />
             <.action_button
-              :if={!@current_user}
+              :if={!@current_user && @login_enabled?}
               navigate={~p"/users/log_in"}
               phx-click={close_mobile_navbar()}
-              title={gettext("Log in or sign up")}
+              title={login_title(@registrations_open?)}
               title_class="text-white/80 leading-none"
               class="w-fit m-0! mt-3!"
             />
@@ -144,9 +145,9 @@ defmodule SafiraWeb.Landing.Components.Navbar do
 
         <div class="hidden lg:block lg:col-start-3 lg:justify-self-end pointer-events-auto">
           <.action_button
-            :if={!@current_user}
+            :if={!@current_user && @login_enabled?}
             navigate={~p"/users/log_in"}
-            title={gettext("Log in or sign up")}
+            title={login_title(@registrations_open?)}
             title_class="text-sm leading-none"
           />
           <.dropdown
@@ -272,6 +273,9 @@ defmodule SafiraWeb.Landing.Components.Navbar do
     do: [%{key: :scanner, title: "Scanner", url: ~p"/sponsor/scanner"}]
 
   defp user_links(_), do: []
+
+  defp login_title(true), do: gettext("Log in or sign up")
+  defp login_title(false), do: gettext("Log in")
 
   defp user_type?(user, type) do
     user && user.type == type

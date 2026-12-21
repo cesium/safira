@@ -29,6 +29,20 @@ defmodule SafiraWeb.UserRegistrationLiveTest do
       assert {:ok, _conn} = result
     end
 
+    test "is not found when registrations are closed", %{conn: conn} do
+      Constants.set("registrations_open", "false")
+
+      assert_error_sent 404, fn -> get(conn, ~p"/users/register") end
+    end
+
+    test "is not found on live navigation when registrations are closed", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/users/log_in")
+      Constants.set("registrations_open", "false")
+
+      assert {%{reason: "reload", status: 404}, _} =
+               catch_exit(live_redirect(lv, to: ~p"/users/register"))
+    end
+
     test "renders errors for invalid data", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 

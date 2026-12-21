@@ -18,13 +18,10 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
 
         <div class="font-geist space-y-4 text-base leading-relaxed max-w-2xl mx-auto">
           <p>
-            After a year's break, we're back, and fresher than ever, the Software
-            Engineering Week is here to bring you an incredible selection of speakers,
-            Sponsors and challenges.
+            After a year’s break, we’re back and better than ever! SEI is returning with an incredible lineup of speakers, sponsors, and challenges.
           </p>
           <p>
-            Expect four days full of opportunities, learning, and most excitingly, amazing
-            prizes, and check it all out right here.
+            Get ready for four days packed with learning, opportunities, and, most excitingly, amazing prizes. Explore everything we have planned for you right here!
           </p>
         </div>
       </div>
@@ -82,48 +79,47 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
       %{
         title: "Stands",
         description:
-          "As empresas terão balcões pelo recinto para poderes conhecer as oportunidades que têm para ti.",
+          "Explore company stands throughout the event venue and discover the opportunities they have in store for you.",
         img_src: ~p"/images/landing/stands.webp",
         class: "lg:col-start-1 lg:row-start-1"
       },
       %{
         title: "Gameshows",
         description:
-          "Concursos ao vivo nos quais podes ser tanto espectador como participante - e, possivelmente, premiado!",
+          "Watch or take part in live competitions, and you might even walk away with a prize!",
         img_src: ~p"/images/landing/gameshows.webp",
         class: "lg:col-start-1 lg:row-start-3"
       },
       %{
         title: "Workshops",
-        description:
-          "Atividades interativas organizadas por oradores e empresas que te convidam a meter as mãos na massa.",
+        description: "Engage with interactive activities led by speakers and companies.",
         img_src: ~p"/images/landing/workshops.webp",
         class: "lg:col-start-2 lg:row-start-2"
       },
       %{
         title: "Talks",
         description:
-          "Palestras temáticas dadas por oradores convidados especiais de empresas de renome.",
+          "Deepen your knowledge in tech topics with special guest speakers from renowned companies.",
         img_src: ~p"/images/landing/talks.webp",
         class: "lg:col-start-3 lg:row-start-1"
       },
       %{
         title: "Panel Discussions",
         description:
-          "Mesa redonda com múltiplos convidados que discutem um assunto entre si, criando um momento de aprendizagem.",
+          "Join a panel of guests as they share perspectives, exchange ideas, and explore exciting topics together. ",
         img_src: ~p"/images/landing/panel_discussions.webp",
         class: "lg:col-start-3 lg:row-start-3"
       },
       %{
         title: "Leisure",
         description:
-          "Focados em ligar-te a toda a gente do evento: tanto colegas como profissionais.",
+          "Connect with everyone at the event, from fellow students to industry professionals.",
         img_src: ~p"/images/landing/leisure.webp",
         class: "lg:col-start-4 lg:row-start-2"
       },
       %{
         title: "Nightlife",
-        description: "Momentos de descontração e diversão em locais icónicos da cidade.",
+        description: "Unwind and have fun at some of the city’s most iconic venues.",
         img_src: ~p"/images/landing/nightlife.webp",
         class: "lg:col-start-4 lg:row-start-4"
       }

@@ -11,20 +11,20 @@ defmodule SafiraWeb.ConfirmationPendingLive do
   def render(assigns) do
     ~H"""
     <.auth_panel title={gettext("We need to verify your email address!")} fit_title>
-      <:description>
-        <p>
-          {gettext("We have sent an email to")}
-          <span class="break-all font-pixel text-accent/80">{@current_user.email}</span>
-          {gettext("containing instructions on how to verify your account.")}
-        </p>
-        <p class="mt-2">
-          {gettext("If you don't see it, you may need to check your spam folder.")}
-        </p>
-        <p class="mt-2">
-          {gettext("Still can't find it? Need help? Contact us at")}
-          <span class="break-all font-pixel text-accent/80">geral@seium.org</span>.
-        </p>
-      </:description>
+      <div class="flex flex-1 flex-col justify-between gap-10 pt-5 font-geist text-base leading-relaxed contain-inline-size">
+        <div class="flex flex-col gap-1">
+          <p>{gettext("We have sent instructions on how to verify your account to")}</p>
+          <p class="break-all font-pixel text-lg text-accent">{@current_user.email}</p>
+        </div>
+
+        <div class="flex flex-col gap-3 text-white/70">
+          <p>{gettext("If you don't see it, you may need to check your spam folder.")}</p>
+          <p>
+            {gettext("Still can't find it? Need help? Contact us at")}
+            <span class="break-all font-pixel text-accent">geral@seium.org</span>.
+          </p>
+        </div>
+      </div>
 
       <:actions>
         <.auth_button
@@ -52,15 +52,20 @@ defmodule SafiraWeb.ConfirmationPendingLive do
     if throttle_socket?(socket) do
       {:noreply, socket}
     else
-      Accounts.deliver_user_confirmation_instructions(
-        socket.assigns.current_user,
-        &url(~p"/users/confirm/#{&1}")
-      )
+      case Accounts.deliver_user_confirmation_instructions(
+             socket.assigns.current_user,
+             &url(~p"/users/confirm/#{&1}")
+           ) do
+        {:ok, _} ->
+          {:noreply,
+           socket
+           |> put_flash(:info, gettext("The email has been sent to your inbox"))
+           |> assign(:last_sent, DateTime.utc_now())}
 
-      {:noreply,
-       socket
-       |> put_flash(:info, "The email has been sent to your inbox")
-       |> assign(:last_sent, DateTime.utc_now())}
+        {:error, _} ->
+          {:noreply,
+           put_flash(socket, :error, gettext("We couldn't send the email. Please try again."))}
+      end
     end
   end
 

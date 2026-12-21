@@ -30,6 +30,16 @@ defmodule Safira.Event do
     end
   end
 
+  @doc """
+  Returns whether non-staff users can log in.
+
+  ## Examples
+
+      iex> login_enabled?()
+      false
+  """
+  def login_enabled?, do: get_feature_flag("login_enabled")
+
   defp bool_to_string(true), do: "true"
   defp bool_to_string(false), do: "false"
 
