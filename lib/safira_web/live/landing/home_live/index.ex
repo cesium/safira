@@ -10,7 +10,7 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
     Pitch,
     Sponsors,
     Speakers,
-    InfoSection
+    About
   }
 
   alias Safira.{Activities, Event}
