@@ -1,12 +1,14 @@
 <tr>
-  <td align="center" bgcolor="#000000" style="background-color:#000000;padding:40px 24px 0">
+  <td align="center" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:40px 24px 0">
     <img src="<%= @phx_host %>/images/email/void.png" alt="Void, the SEI mascot" width="260" style="display:block;width:260px;max-width:100%;height:auto;margin:0 auto;border:0;outline:none;text-decoration:none;color:#ffffff;font-family:Arial,sans-serif" />
   </td>
 </tr>
 <tr>
-  <td class="panel" align="left" bgcolor="#000000" style="background-color:#000000;padding:40px;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:26px;color:#ffffff">
-    <h1 class="title" style="margin:0 0 24px;font-family:'Geist Pixel',Menlo,Consolas,'Courier New',monospace;font-size:30px;line-height:38px;font-weight:400;color:#ffffff">Congratulations <%= @user_name %>!<br />You are going to SEI</h1>
-    <p style="margin:0 0 16px">Get ready to explore cutting-edge insights and connect with the industry titans. We're looking forward to meeting you at SEI! 🤖</p>
-    <p style="margin:0">See you soon,<br /><span style="color:#b3b3b3">SEI Team</span></p>
+  <td class="panel" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:40px;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:26px;color:#ffffff">
+    <div class="gmail-blend-screen"><div class="gmail-blend-difference">
+      <h1 class="title" style="margin:0 0 24px;font-family:'Geist Pixel',Menlo,Consolas,'Courier New',monospace;font-size:30px;line-height:38px;font-weight:400;color:#ffffff">Congratulations <%= @user_name %>!<br />You are going to SEI</h1>
+      <p style="margin:0 0 16px">Get ready to explore cutting-edge insights and connect with the industry titans. We're looking forward to meeting you at SEI! 🤖</p>
+      <p style="margin:0">See you soon,<br /><span style="color:#b3b3b3">SEI Team</span></p>
+    </div></div>
   </td>
 </tr>
