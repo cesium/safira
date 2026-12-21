@@ -44,7 +44,7 @@ defmodule SafiraWeb.Backoffice.SpotlightLive.Confirm do
         {:ok, _spotlight} ->
           {:noreply,
            socket
-           |> put_flash(:info, "Spotlight started successfully.")
+           |> put_flash(:success, "Spotlight started successfully.")
            |> push_navigate(to: ~p"/dashboard/spotlights")}
 
         {:error, msg} ->

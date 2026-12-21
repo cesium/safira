@@ -156,7 +156,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelsPosition.FormComponent do
       {:ok, _results} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Reel configuration saved successfully")
+         |> put_flash(:success, "Reel configuration saved successfully")
          |> push_patch(to: ~p"/dashboard/minigames/slots")}
 
       {:error, reason} ->

@@ -2,7 +2,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   @moduledoc false
   use SafiraWeb, :component
 
-  import SafiraWeb.Components.{Avatar, Dropdown}
+  import SafiraWeb.Components.{Avatar, Dropdown, Button}
 
   attr :pages, :list, default: []
   attr :registrations_open?, :boolean, default: false
@@ -11,31 +11,147 @@ defmodule SafiraWeb.Landing.Components.Navbar do
   attr :class, :any, default: nil
 
   def navbar(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :mobile_links,
+        mobile_links(assigns.pages, assigns.current_page, assigns.current_user)
+      )
+
     ~H"""
-    <div class={@class}>
-      <nav class="flex items-center justify-between py-10 px-10 md:px-15 box-content">
-        <.link href="/" class="select-none">
+    <div id="landing-navbar" class={["group", @class]}>
+      <nav class="flex items-center justify-between pt-16 pb-10 lg:pt-10 px-6.5 md:px-15 box-content">
+        <.link navigate="/" class="select-none">
           <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
         </.link>
+        <.link
+          href="https://cesium.di.uminho.pt/pt"
+          target="_blank"
+          class="hidden lg:block select-none"
+        >
+          <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
+        </.link>
+      </nav>
+      <div
+        id="mobile-navbar"
+        phx-window-keydown={close_mobile_navbar()}
+        phx-key="Escape"
+        class="lg:hidden fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-black/70 backdrop-blur-sm pb-24 invisible opacity-0 transition-all duration-300 ease-out group-data-menu-open:visible group-data-menu-open:opacity-100"
+      >
+        <div class="flex gap-10 justify-center pt-16">
+          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
+          <.link href="https://cesium.di.uminho.pt/pt" target="_blank">
+            <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
+          </.link>
+        </div>
+        <div class="flex flex-col px-6.5 pt-16 gap-3">
+          <.mobile_item :for={{link, index} <- Enum.with_index(@mobile_links)} index={index}>
+            <.link
+              navigate={link.url}
+              phx-click={close_mobile_navbar()}
+              aria-current={link.key == @current_page && "page"}
+              class={[
+                "flex w-fit items-center gap-3 font-pixel text-3xl transition-colors duration-75 ease-in",
+                if(link.key == @current_page,
+                  do: "text-white",
+                  else: "text-white/60 hover:text-accent"
+                )
+              ]}
+            >
+              <.icon :if={link.key == :home} name="hero-arrow-left" />
+              <span
+                :if={link.key == @current_page}
+                class="relative flex before:absolute before:-inset-x-3 before:-inset-y-2 before:rounded-full before:bg-white/40 before:blur-md"
+              >
+                <.icon name="fa-circle-solid" class="relative size-1.5" />
+              </span>
+              {link.title}
+            </.link>
+          </.mobile_item>
+          <.mobile_item index={length(@mobile_links)}>
+            <.action_button
+              :if={@current_user}
+              method="delete"
+              href={~p"/users/log_out"}
+              title={gettext("Sign out")}
+              title_class="text-white/80 leading-none"
+              class="w-fit m-0! mt-3!"
+            />
+            <.action_button
+              :if={!@current_user}
+              navigate={~p"/users/log_in"}
+              phx-click={close_mobile_navbar()}
+              title={gettext("Log in or sign up")}
+              title_class="text-white/80 leading-none"
+              class="w-fit m-0! mt-3!"
+            />
+          </.mobile_item>
+        </div>
+      </div>
+      <nav
+        :if={@current_page not in [:login, :register]}
+        class="fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] px-6.5 md:px-15 pt-12.5 pb-13 lg:pb-12.5 bg-linear-to-t from-black via-black/80 to-transparent lg:bg-radial-[100%_100%_at_bottom] lg:from-black/80 lg:via-none transition duration-300 max-lg:group-data-menu-open:from-transparent max-lg:group-data-menu-open:via-transparent select-none pointer-events-none"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 bottom-0 -top-16 lg:top-0 -z-10 backdrop-blur-xs mask-t-from-50% transition-opacity duration-300 max-lg:group-data-menu-open:opacity-0"
+        >
+        </div>
 
-        <div class="hidden lg:flex items-center gap-8.75 select-none">
+        <.link
+          :if={@current_page != :home}
+          navigate={~p"/"}
+          class="pointer-events-auto lg:col-start-1 lg:justify-self-start flex items-center gap-2 font-pixel text-base text-white opacity-80 transition duration-300 ease-out hover:text-accent max-lg:group-data-menu-open:invisible max-lg:group-data-menu-open:opacity-0"
+        >
+          <.icon name="hero-arrow-left-mini" class="size-4" /> Back to homepage
+        </.link>
+
+        <.link
+          :if={@current_page == :home}
+          id="hero-scroll-link"
+          href="#about"
+          phx-hook="HeroScrollLink"
+          data-hidden
+          inert
+          phx-mounted={JS.ignore_attributes(["data-hidden", "inert"])}
+          class="pointer-events-auto lg:col-start-1 lg:justify-self-start flex items-center gap-2 whitespace-nowrap font-pixel text-base text-white opacity-80 transition duration-500 ease-in-out hover:text-accent max-lg:data-hidden:-translate-y-full lg:data-hidden:-translate-x-full data-hidden:opacity-0 max-lg:group-data-menu-open:invisible max-lg:group-data-menu-open:opacity-0"
+        >
+          Scroll to discover more <.icon name="hero-arrow-down-mini" class="size-4" />
+        </.link>
+
+        <div class="hidden lg:flex lg:col-start-2 gap-8.75">
           <.link
+            :for={page <- @pages}
+            navigate={page.url}
+            aria-current={page.key == @current_page && "page"}
+            class={[
+              "pointer-events-auto font-pixel text-base text-white transition-colors duration-75 ease-in",
+              if(page.key == @current_page,
+                do:
+                  "relative after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:bg-white/60 after:blur-sm",
+                else: "opacity-70 hover:text-accent"
+              )
+            ]}
+          >
+            {page.title}
+            <.icon
+              :if={page.key == @current_page}
+              name="fa-circle-solid"
+              class="absolute -bottom-2.5 left-1/2 size-1.5 -translate-x-1/2"
+            />
+          </.link>
+        </div>
+
+        <div class="hidden lg:block lg:col-start-3 lg:justify-self-end pointer-events-auto">
+          <.action_button
             :if={!@current_user}
             navigate={~p"/users/log_in"}
-            class="text-base text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Log in
-          </.link>
-          <.link
-            :if={@registrations_open? && !@current_user}
-            navigate={~p"/users/register"}
-            class="font-pixel text-base text-accent transition-colors duration-75 ease-in hover:text-white"
-          >
-            Join Us
-          </.link>
+            title={gettext("Log in or sign up")}
+            title_class="text-sm leading-none"
+          />
           <.dropdown
             :if={@current_user}
-            menu_items_wrapper_class="rounded-none bg-primary border-2 border-white/20 shadow-none ring-0"
+            menu_items_wrapper_class="bottom-full mb-2 origin-bottom-right rounded-none bg-primary border-2 border-white/20 shadow-none ring-0"
           >
             <:trigger_element>
               <.avatar
@@ -48,7 +164,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
                   )
                 }
                 size={:sm}
-                class="rounded-full border-2 border-white/20 transition-colors duration-300 hover:border-accent"
+                class="rounded-full border-2 border-white/20 transition-colors duration-300 hover:border-accent cursor-pointer"
               />
             </:trigger_element>
             <.dropdown_menu_item
@@ -86,169 +202,76 @@ defmodule SafiraWeb.Landing.Components.Navbar do
           </.dropdown>
         </div>
 
-        <span class="cursor-pointer lg:hidden" phx-click={show_mobile_navbar()}>
-          <.icon name="hero-bars-3" />
-        </span>
-      </nav>
-      <nav
-        :if={@pages != []}
-        class="fixed inset-x-0 bottom-0 z-30 hidden lg:flex justify-center pt-12.5 pb-12.5 bg-radial-[100%_100%_at_bottom] from-black/80 to-transparent select-none pointer-events-none"
-      >
-        <div
-          aria-hidden="true"
-          class="absolute inset-0 -z-10 backdrop-blur-xs mask-t-from-50%"
+        <button
+          id="mobile-navbar-toggle"
+          type="button"
+          phx-click={toggle_mobile_navbar()}
+          aria-label="Menu"
+          aria-controls="mobile-navbar"
+          aria-expanded="false"
+          class="lg:hidden pointer-events-auto relative flex items-center gap-2 font-pixel font-medium text-base text-white cursor-pointer transition-colors duration-300 hover:text-accent after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:bg-white/60 after:blur-sm"
         >
-        </div>
-        <.link
-          :if={@current_page != :home}
-          navigate={~p"/"}
-          class="pointer-events-auto absolute bottom-12.5 left-10 md:left-15 flex items-center gap-2 font-pixel text-base text-white opacity-80 transition-colors duration-75 ease-in hover:text-accent"
-        >
-          <.icon name="hero-arrow-left-mini" class="size-4" /> Back to homepage
-        </.link>
-        <.link
-          id="hero-scroll-link"
-          href="#about"
-          phx-hook="HeroScrollLink"
-          data-hidden
-          inert
-          phx-mounted={JS.ignore_attributes(["data-hidden", "inert"])}
-          class="group pointer-events-auto grid grid-cols-[1fr] opacity-80 transition-[grid-template-columns] duration-500 ease-in-out data-hidden:grid-cols-[0fr]"
-        >
-          <span class="min-w-0">
-            <span class="flex items-center gap-2 whitespace-nowrap pr-8.75 font-pixel text-base text-white transition duration-500 ease-in-out group-hover:text-accent group-data-hidden:translate-x-full group-data-hidden:opacity-0">
-              Scroll to discover more <.icon name="hero-arrow-down-mini" class="size-4" />
+          <span aria-hidden="true" class="relative h-3 w-4.5">
+            <span class="absolute inset-x-0 top-0 h-0.5 bg-current transition duration-300 ease-out group-data-menu-open:translate-y-1.25 group-data-menu-open:rotate-45" />
+            <span class="absolute inset-x-0 top-1.25 h-0.5 bg-current transition duration-300 ease-out group-data-menu-open:scale-x-0" />
+            <span class="absolute inset-x-0 bottom-0 h-0.5 bg-current transition duration-300 ease-out group-data-menu-open:-translate-y-1.25 group-data-menu-open:-rotate-45" />
+          </span>
+          <span aria-hidden="true" class="grid overflow-hidden text-left">
+            <span class="col-start-1 row-start-1 transition duration-300 ease-out group-data-menu-open:-translate-y-full">
+              Menu
+            </span>
+            <span class="col-start-1 row-start-1 translate-y-full transition duration-300 ease-out group-data-menu-open:translate-y-0">
+              Close
             </span>
           </span>
-        </.link>
-        <div class="relative z-10 flex gap-8.75">
-          <.link
-            :for={page <- @pages}
-            navigate={page.url}
-            aria-current={page.key == @current_page && "page"}
-            class={[
-              "pointer-events-auto font-pixel text-base text-white transition-colors duration-75 ease-in",
-              if(page.key == @current_page,
-                do:
-                  "relative after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:bg-white/60 after:blur-sm",
-                else: "opacity-70 hover:text-accent"
-              )
-            ]}
-          >
-            {page.title}
-            <.icon
-              :if={page.key == @current_page}
-              name="fa-circle-solid"
-              class="absolute -bottom-2.5 left-1/2 size-1.5 -translate-x-1/2"
-            />
-          </.link>
-        </div>
+        </button>
       </nav>
-      <div
-        id="mobile-navbar"
-        class="bg-primary w-full h-dvh overflow-y-auto absolute top-0 left-0 bottom-0 z-40 flex flex-col"
-        style="display: none;"
-      >
-        <div class="w-full flex flex-col items-end px-10 py-12">
-          <span class="cursor-pointer" phx-click={hide_mobile_navbar()}>
-            <.icon name="hero-x-mark" />
-          </span>
-        </div>
-        <div class="flex flex-col w-full items-center gap-16 mb-16">
-          <%= for page <- @pages do %>
-            <.link
-              navigate={page.url}
-              phx-click={hide_mobile_navbar()}
-              class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-            >
-              {page.title}
-            </.link>
-          <% end %>
-          <.link
-            :if={!@current_user}
-            navigate={~p"/users/log_in"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Log in
-          </.link>
-          <.link
-            :if={@registrations_open? && !@current_user}
-            navigate={~p"/users/register"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-accent transition-colors duration-75 ease-in hover:text-white"
-          >
-            Join Us
-          </.link>
-          <.link
-            :if={user_type?(@current_user, :staff)}
-            patch={~p"/dashboard/scanner"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Dashboard
-          </.link>
-          <.link
-            :if={user_type?(@current_user, :attendee)}
-            patch={~p"/app"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            App
-          </.link>
-          <.link
-            :if={user_type?(@current_user, :company)}
-            patch={~p"/sponsor/scanner"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Scanner
-          </.link>
-          <.link
-            :if={@current_user}
-            method="delete"
-            href={~p"/users/log_out"}
-            phx-click={hide_mobile_navbar()}
-            class="font-pixel uppercase text-3xl text-white transition-colors duration-75 ease-in hover:text-accent"
-          >
-            Sign Out
-          </.link>
-        </div>
-      </div>
     </div>
     """
   end
 
-  def show_mobile_navbar(js \\ %JS{}) do
-    js
-    |> JS.add_class("overflow-hidden", to: "body")
-    |> JS.show(to: "#mobile-navbar-container", transition: "fade-in")
-    |> JS.show(
-      to: "#mobile-navbar",
-      display: "flex",
-      time: 300,
-      transition:
-        {"transition ease-in-out duration-300 transform", "-translate-x-full", "translate-x-0"}
-    )
-    |> JS.add_class("overflow-hidden", to: "body")
-    |> JS.hide(to: "#show-mobile-navbar", transition: "fade-out")
-    |> JS.dispatch("js:call", to: "#hide-mobile-navbar", detail: %{call: "focus", args: []})
+  attr :index, :integer, required: true
+  slot :inner_block, required: true
+
+  defp mobile_item(assigns) do
+    ~H"""
+    <div
+      class="translate-y-8 opacity-0 transition duration-500 ease-out group-data-menu-open:translate-y-0 group-data-menu-open:opacity-100 motion-reduce:transition-none"
+      style={"transition-delay: #{@index * 50}ms"}
+    >
+      {render_slot(@inner_block)}
+    </div>
+    """
   end
 
-  def hide_mobile_navbar(js \\ %JS{}) do
-    js
-    |> JS.remove_class("overflow-hidden", to: "body")
-    |> JS.hide(to: "#mobile-navbar-container", transition: "fade-out")
-    |> JS.hide(
-      to: "#mobile-navbar",
-      time: 300,
-      transition:
-        {"transition ease-in-out duration-300 transform", "translate-x-0", "-translate-x-full"}
-    )
-    |> JS.remove_class("overflow-hidden", to: "body")
-    |> JS.show(to: "#show-mobile-navbar", transition: "fade-in")
-    |> JS.dispatch("js:call", to: "#show-mobile-navbar", detail: %{call: "focus", args: []})
+  defp toggle_mobile_navbar do
+    JS.toggle_attribute({"data-menu-open", "true"}, to: "#landing-navbar")
+    |> JS.toggle_attribute({"aria-expanded", "true", "false"}, to: "#mobile-navbar-toggle")
   end
+
+  defp close_mobile_navbar do
+    JS.remove_attribute("data-menu-open", to: "#landing-navbar")
+    |> JS.set_attribute({"aria-expanded", "false"}, to: "#mobile-navbar-toggle")
+  end
+
+  defp mobile_links(pages, current_page, user) do
+    home = if current_page == :home, do: [], else: [%{key: :home, title: "Home", url: ~p"/"}]
+    home ++ pages ++ user_links(user)
+  end
+
+  defp user_links(%{type: :staff}),
+    do: [%{key: :dashboard, title: "Dashboard", url: ~p"/dashboard/scanner"}]
+
+  defp user_links(%{type: :attendee, confirmed_at: confirmed_at}) do
+    url = if confirmed_at, do: ~p"/app", else: ~p"/users/confirmation_pending"
+
+    [%{key: :app, title: "App", url: url}]
+  end
+
+  defp user_links(%{type: :company}),
+    do: [%{key: :scanner, title: "Scanner", url: ~p"/sponsor/scanner"}]
+
+  defp user_links(_), do: []
 
   defp user_type?(user, type) do
     user && user.type == type

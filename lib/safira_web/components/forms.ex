@@ -99,7 +99,10 @@ defmodule SafiraWeb.Components.Forms do
   def field(%{field: %HTML.FormField{} = field} = assigns) do
     assigns
     |> assign(field: nil, id: assigns.id || field.id)
-    |> assign(:errors, Enum.map(field.errors, &translate_error(&1)))
+    |> assign(
+      :errors,
+      if(used_input?(field), do: Enum.map(field.errors, &translate_error(&1)), else: [])
+    )
     |> assign_new(:name, fn ->
       if assigns.multiple && assigns.type not in ["checkbox-group", "radio-group"],
         do: field.name <> "[]",
@@ -376,7 +379,6 @@ defmodule SafiraWeb.Components.Forms do
   defp field_wrapper(assigns) do
     ~H"""
     <div
-      phx-feedback-for={@name}
       {@rest}
       class={[
         "safira-form-field-wrapper",

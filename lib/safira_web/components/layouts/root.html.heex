@@ -28,7 +28,7 @@
       data-website-id={Application.get_env(:safira, :umami_website_id)}
     />
   </head>
-  <body class="bg-primary">
+  <body class="bg-primary max-lg:has-data-menu-open:overflow-hidden">
     {@inner_content}
   </body>
 </html>

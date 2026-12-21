@@ -118,6 +118,15 @@ defmodule SafiraWeb do
     end
   end
 
+  def auth_view do
+    quote do
+      use Phoenix.LiveView,
+        layout: {SafiraWeb.Layouts, :auth}
+
+      unquote(html_helpers())
+    end
+  end
+
   def live_component do
     quote do
       use Phoenix.LiveComponent

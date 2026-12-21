@@ -1,41 +1,34 @@
 defmodule SafiraWeb.UserConfirmationLive do
-  use SafiraWeb, :landing_view
+  use SafiraWeb, :auth_view
 
   alias Safira.Accounts
 
+  import SafiraWeb.UserAuth.Components.AuthPanel
+
   def render(%{live_action: :edit} = assigns) do
     ~H"""
-    <div
+    <.auth_panel
       id="user-email-confirmed"
       phx-hook="Redirect"
-      class="mx-auto max-w-lg py-12 flex flex-col items-center"
+      title={gettext("Email address has been verified!")}
     >
-      <div class="w-full flex items-center justify-center">
-        <span class="ring-2 sm:ring-4 ring-white rounded-full p-4 sm:p-6">
-          <.icon name="hero-check" class="w-10 h-10 sm:w-16 sm:h-16" />
-        </span>
-      </div>
-      <h1 class="px-4 font-pixel uppercase text-3xl text-center mt-8 sm:mt-10">
-        {gettext("Email address has been verified!")}
-      </h1>
-      <p class="text-center mt-6 px-4">
-        {gettext("Your account has been activated successfully.")}
-      </p>
-      <p class="text-center mt-4 px-4">
-        {gettext("Redirecting you to the app...")}
-      </p>
-      <.link
-        navigate={~p"/app"}
-        class="text-sm sm:text-md text-center mt-8 opacity-80 px-4 hover:underline"
-      >
-        {gettext("Not working? Click here.")}
-      </.link>
-    </div>
+      <:description>
+        <p>{gettext("Your account has been activated successfully.")}</p>
+        <p class="mt-2">{gettext("Redirecting you to the app...")}</p>
+      </:description>
+
+      <:actions>
+        <.auth_button
+          title={gettext("Go to the app")}
+          navigate={~p"/app"}
+        />
+      </:actions>
+    </.auth_panel>
     """
   end
 
   def mount(_params, _session, socket) do
-    {:ok, socket}
+    {:ok, assign(socket, :page_title, gettext("Verify your email"))}
   end
 
   def handle_params(%{"token" => token}, _url, socket) do
@@ -49,7 +42,7 @@ defmodule SafiraWeb.UserConfirmationLive do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "User confirmed successfully.")
+         |> put_flash(:success, "User confirmed successfully.")
          |> push_event("redirect", %{url: ~p"/app", time: 1200})}
 
       :error ->

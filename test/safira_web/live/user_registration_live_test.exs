@@ -49,7 +49,7 @@ defmodule SafiraWeb.UserRegistrationLiveTest do
 
       {:ok, _login_live, login_html} =
         lv
-        |> element("nav a[href='/users/log_in']")
+        |> element(~s|a[href="/users/log_in"][aria-label="Back"]|)
         |> render_click()
         |> follow_redirect(conn, ~p"/users/log_in")
 

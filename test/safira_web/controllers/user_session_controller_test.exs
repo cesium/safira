@@ -63,7 +63,7 @@ defmodule SafiraWeb.UserSessionControllerTest do
         })
 
       assert redirected_to(conn) == ~p"/dashboard/profile_settings"
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "Your best notification message!"
+      assert Phoenix.Flash.get(conn.assigns.flash, :success) =~ "Your best notification message!"
     end
 
     test "redirects to login page with invalid credentials", %{conn: conn} do

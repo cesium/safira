@@ -122,7 +122,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.FormComponent do
           {:ok, _speaker} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Speaker updated successfully")
+             |> put_flash(:success, "Speaker updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
@@ -138,7 +138,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.FormComponent do
           {:ok, _speaker} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Speaker created successfully")
+             |> put_flash(:success, "Speaker created successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 

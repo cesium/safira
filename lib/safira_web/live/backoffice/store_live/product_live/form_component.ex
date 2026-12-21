@@ -89,7 +89,7 @@ defmodule SafiraWeb.Backoffice.ProductLive.FormComponent do
           {:ok, _product} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Product updated successfully")
+             |> put_flash(:success, "Product updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
@@ -105,7 +105,7 @@ defmodule SafiraWeb.Backoffice.ProductLive.FormComponent do
           {:ok, _product} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Product created successfully")
+             |> put_flash(:success, "Product created successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
