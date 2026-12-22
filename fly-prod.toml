@@ -9,7 +9,7 @@ kill_signal = "SIGTERM"
   PHX_HOST = "seium.org"
   MIX_ENV = "prod"
   PORT = "8080"
-  FROM_EMAIL_NAME = "SEI '25"
+  FROM_EMAIL_NAME = "SEI '26"
   FROM_EMAIL_ADDRESS = "no-reply@seium.org"
   DNS_CLUSTER_QUERY = "safira-prod.internal"
 
