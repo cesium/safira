@@ -154,21 +154,7 @@ defmodule Safira.Event do
   end
 
   @doc """
-  Returns the feature flag.
-
-  Raises `Ecto.NoResultsError` if the flag does not exist.
-
-  ## Examples
-
-      iex> get_feature_flag!("login_enabled")
-      true
-  """
-  def get_feature_flag!(flag) do
-    with {:ok, value} <- Constants.get(flag), do: value == "true"
-  end
-
-  @doc """
-  Returns the feature flag.
+  Returns whether the feature flag is enabled. A flag that was never set is disabled.
 
   ## Examples
 
