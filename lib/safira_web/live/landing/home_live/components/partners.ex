@@ -14,7 +14,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Partners do
           class="m-auto w-40 select-none opacity-80 hover:opacity-100 hover:scale-105 duration-500 transition-all"
         >
           <.link href={partner.url} target="_blank" rel="noreferrer">
-            <img src={"/images/partners/#{partner.logo}"} class="w-full h-40" alt={partner.name} />
+            <img src={~p"/images/partners/#{partner.logo}"} class="w-full h-40" alt={partner.name} />
           </.link>
         </div>
       </div>

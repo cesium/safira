@@ -14,7 +14,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
         <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 pt-10 pb-38 lg:pb-10">
           <div class="flex col-span-2 lg:col-span-1 justify-center select-none items-start gap-4">
             <img
-              src="/images/sei-logo.svg"
+              src={~p"/images/sei-logo.svg"}
               width={100}
               height={100}
               alt="SEI Logo"
