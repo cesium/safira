@@ -24,7 +24,7 @@ defmodule SafiraWeb.ErrorHTML do
 
       <header>
         <.link href="/" class="select-none">
-          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-7 w-auto 2xl:h-8" />
+          <img src={~p"/images/sei-logo.svg"} alt="SEI Logo" class="h-7 w-auto 2xl:h-8" />
         </.link>
       </header>
 
