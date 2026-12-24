@@ -26,7 +26,7 @@ defmodule SafiraWeb.Components.Badge do
     >
       <img
         :if={@badge.image}
-        src={Uploaders.Badge.url({@badge.image, @badge}, :original, signed: true)}
+        src={Uploaders.Badge.url({@badge.image, @badge}, :original)}
         alt={@badge.name}
         loading="lazy"
         class={[

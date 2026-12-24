@@ -93,7 +93,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.FormComponent do
               <.image_uploader
                 class="h-full"
                 upload={@uploads.image}
-                image={Uploaders.Badge.url({@badge.image, @badge}, :original, signed: true)}
+                image={Uploaders.Badge.url({@badge.image, @badge}, :original)}
                 icon="hero-check-badge"
               />
             </div>

@@ -31,8 +31,7 @@ defmodule SafiraWeb.App.GamesLive.ScratchCardLive.Components.PaytableModal do
               src={
                 ScratchCardSymbols.url(
                   {drop.scratch_card_symbol.image, drop.scratch_card_symbol},
-                  :original,
-                  signed: true
+                  :original
                 )
               }
               class="w-full h-full object-cover"

@@ -91,9 +91,7 @@ defmodule SafiraWeb.App.GamesLive.CoinFlipLive.Components.Room do
         <div class="relative inline-flex">
           <.avatar
             name={@player.user.name}
-            src={
-              Uploaders.UserPicture.url({@player.user.picture, @player.user}, :original, signed: true)
-            }
+            src={Uploaders.UserPicture.url({@player.user.picture, @player.user}, :original)}
             size={:md}
             class="shadow-[0_0_20px_2px] shadow-light/25 rounded-full"
           />

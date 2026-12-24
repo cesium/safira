@@ -53,7 +53,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.PaytableModal do
               <span :if={icon == :any} class="font-pixel text-3xl font-semibold">ANY</span>
               <img
                 :if={is_map(icon)}
-                src={SlotsReelIcon.url({icon.image, icon}, :original, signed: true)}
+                src={SlotsReelIcon.url({icon.image, icon}, :original)}
                 class="w-full h-full object-cover"
                 alt="Slot icon"
               />

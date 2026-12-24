@@ -12,7 +12,7 @@
         size={:xxl}
         name={@user.name}
         class="border-4 border-dark-muted/70 shadow-[0_0_30px_2px] shadow-white/25 rounded-full"
-        src={Uploaders.UserPicture.url({@user.picture, @user}, :original, signed: true)}
+        src={Uploaders.UserPicture.url({@user.picture, @user}, :original)}
       />
       <div class="text-center space-y-2">
         <h1 class="font-pixel text-3xl font-black uppercase tracking-wide">{@user.name}</h1>

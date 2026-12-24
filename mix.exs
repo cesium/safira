@@ -48,17 +48,19 @@ defmodule Safira.MixProject do
       {:bcrypt_elixir, "~> 3.3.2"},
 
       # uploads
-      {:waffle_ecto, "~> 0.0.12"},
-      {:waffle, "~> 1.1.9"},
-      {:ex_aws, "~> 2.6.0"},
-      {:ex_aws_s3, "~> 2.5.8"},
-      {:hackney, "~> 1.25.0"},
-      {:httpoison, "~> 2.2.3"},
+      {:waffle_ecto, "~> 0.1.0"},
+      {:waffle, "~> 2.1.0"},
+      {:ex_aws, "~> 2.8.3"},
+      {:ex_aws_s3, "~> 2.6.1"},
+      # phoenix_swoosh still declares an optional hackney ~> 1.10 that it never calls,
+      # which would otherwise block the hackney 4 that ex_aws 2.8 requires.
+      {:hackney, "~> 4.15.0", override: true},
+      {:httpoison, "~> 3.0.0"},
       {:sweet_xml, "~> 0.7.5"},
       {:zstream, "~> 0.6.7"},
 
       # mailer
-      {:swoosh, "~> 1.19.8"},
+      {:swoosh, "~> 1.32.0"},
       {:phoenix_swoosh, "~> 1.2.1"},
       {:gen_smtp, "~>1.3.0"},
       {:phoenix_html, "~> 4.3.0"},

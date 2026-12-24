@@ -31,7 +31,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.Index do
             <:col :let={{_id, speaker}} sortable field={:name} label="Name">
               <div class="flex gap-4 flex-center items-center">
                 <.avatar
-                  src={Uploaders.Speaker.url({speaker.picture, speaker}, :original, signed: true)}
+                  src={Uploaders.Speaker.url({speaker.picture, speaker}, :original)}
                   name={speaker.name}
                 />
                 <div class="self-center">
