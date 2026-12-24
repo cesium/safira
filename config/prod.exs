@@ -24,12 +24,8 @@ config :swoosh, :api_client, Swoosh.ApiClient.Hackney
 
 config :safira, Safira.Mailer, adapter: Swoosh.Adapters.ExAwsAmazonSES
 
-# ## SSL Support
-#
-# To get SSL working, you will need to add the `https` key
-# to the previous section and set your `:url` port to 443:
-#
+# force_ssl is read at compile time, so it has to stay here. The endpoint url
+# comes from PHX_HOST in config/runtime.exs.
 config :safira, SafiraWeb.Endpoint,
-  url: [scheme: "https", host: System.get_env("PHX_HOST") || "stg.seium.org", port: 443],
   force_ssl: [rewrite_on: [:x_forwarded_proto]],
   cache_static_manifest: "priv/static/cache_manifest.json"
