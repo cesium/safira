@@ -12,10 +12,13 @@ defmodule Safira.Challenges.Challenge do
 
   @challenge_types ~w(daily global other)a
 
-  @derive {
-    Flop.Schema,
-    filterable: [:name], sortable: [:name, :date, :type], default_limit: 11
-  }
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name],
+    sortable: [:name, :date, :type],
+    default_limit: 11
+  ]
   schema "challenges" do
     field :name, :string
     field :description, :string

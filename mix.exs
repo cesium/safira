@@ -35,17 +35,17 @@ defmodule Safira.MixProject do
     [
       # core
       {:phoenix, "~> 1.8.19"},
-      {:phoenix_live_view, "~> 1.1.13"},
+      {:phoenix_live_view, "~> 1.2.18"},
       {:phoenix_live_reload, "~> 1.7.0", only: :dev},
 
       # database
       {:ecto_sql, "~> 3.15.0"},
       {:phoenix_ecto, "~> 4.7.1"},
       {:postgrex, ">= 0.0.0"},
-      {:flop, "~> 0.26.3"},
+      {:flop, "~> 0.29.2"},
 
       # security
-      {:bcrypt_elixir, "~> 3.3.2"},
+      {:bcrypt_elixir, "~> 4.0.0"},
 
       # uploads
       {:waffle_ecto, "~> 0.1.0"},
@@ -66,7 +66,7 @@ defmodule Safira.MixProject do
       # tools
       {:qrcode_ex, "~> 0.1.1"},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
-      {:faker, "~> 0.18.0"},
+      {:faker, "~> 0.19.0"},
       {:earmark, "~> 1.4.50"},
 
       # frontend
@@ -91,17 +91,17 @@ defmodule Safira.MixProject do
       # monitoring
       {:telemetry_metrics, "~> 1.2.0"},
       {:telemetry_poller, "~> 1.3.0"},
-      {:phoenix_live_dashboard, "~> 0.8.7"},
+      {:phoenix_live_dashboard, "~> 0.9.1"},
 
       #  utilities
-      {:gettext, "~> 0.20"},
+      {:gettext, "~> 1.1"},
       {:jason, "~> 1.4"},
-      {:timex, "~> 3.7.11"},
+      {:timex, "~> 4.0.0"},
       {:nimble_csv, "~> 1.3.1"},
 
       # server
       {:bandit, "~> 1.16.0"},
-      {:dns_cluster, "~> 0.2.0"},
+      {:dns_cluster, "~> 0.3.1"},
 
       # jobs
       {:oban, "~> 2.24.3"},

@@ -9,10 +9,13 @@ defmodule Safira.Activities.Speaker do
   @required_fields ~w(name company title)a
   @optional_fields ~w(biography highlighted)a
 
-  @derive {
-    Flop.Schema,
-    filterable: [:name], sortable: [:name, :company, :id], default_limit: 3
-  }
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name],
+    sortable: [:name, :company, :id],
+    default_limit: 3
+  ]
 
   schema "speakers" do
     field :name, :string

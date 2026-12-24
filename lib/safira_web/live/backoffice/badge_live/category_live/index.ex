@@ -26,8 +26,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.CategoryLive.Index do
                 <span
                   aria-hidden="true"
                   class={"h-6 w-6 block #{get_color_class(category.color)} rounded-full"}
-                >
-                </span>
+                ></span>
                 {category.name}
               </span>
               <.ensure_permissions user={@current_user} permissions={%{"badges" => ["edit"]}}>

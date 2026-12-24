@@ -6,8 +6,9 @@ defmodule Safira.Companies.Company do
 
   alias Safira.Accounts.User
 
-  @derive {
-    Flop.Schema,
+  use Flop.Schema
+
+  @flop_options [
     filterable: [:name],
     sortable: [:name, :tier],
     default_limit: 11,
@@ -19,7 +20,7 @@ defmodule Safira.Companies.Company do
         ecto_type: :integer
       ]
     ]
-  }
+  ]
 
   @required_fields ~w(name tier_id)a
   @optional_fields ~w(badge_id user_id url)a
