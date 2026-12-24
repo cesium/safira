@@ -52,16 +52,13 @@ defmodule Safira.MixProject do
       {:waffle, "~> 2.1.0"},
       {:ex_aws, "~> 2.8.3"},
       {:ex_aws_s3, "~> 2.6.1"},
-      # phoenix_swoosh still declares an optional hackney ~> 1.10 that it never calls,
-      # which would otherwise block the hackney 4 that ex_aws 2.8 requires.
-      {:hackney, "~> 4.15.0", override: true},
+      {:hackney, "~> 4.15.0"},
       {:httpoison, "~> 3.0.0"},
       {:sweet_xml, "~> 0.7.5"},
       {:zstream, "~> 0.6.7"},
 
       # mailer
       {:swoosh, "~> 1.32.0"},
-      {:phoenix_swoosh, "~> 1.2.1"},
       {:gen_smtp, "~>1.3.0"},
       {:phoenix_html, "~> 4.3.0"},
       {:finch, "~> 0.20.0"},
