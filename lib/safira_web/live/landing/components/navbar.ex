@@ -23,14 +23,14 @@ defmodule SafiraWeb.Landing.Components.Navbar do
     <div id="landing-navbar" class={["group", @class]}>
       <nav class="flex items-center justify-between pt-16 pb-10 lg:pt-10 px-6.5 md:px-15 box-content">
         <.link navigate="/" class="select-none">
-          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
+          <img src={~p"/images/sei-logo.svg"} alt="SEI Logo" class="h-8 w-auto" />
         </.link>
         <.link
           href="https://cesium.di.uminho.pt/pt"
           target="_blank"
           class="hidden lg:block select-none"
         >
-          <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
+          <img src={~p"/images/cesium-logo.svg"} alt="CeSIUM Logo" class="h-8 w-auto" />
         </.link>
       </nav>
       <div
@@ -40,9 +40,9 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         class="lg:hidden fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-black/70 backdrop-blur-sm pb-24 invisible opacity-0 transition-all duration-300 ease-out group-data-menu-open:visible group-data-menu-open:opacity-100"
       >
         <div class="flex gap-10 justify-center pt-16">
-          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-8 w-auto" />
+          <img src={~p"/images/sei-logo.svg"} alt="SEI Logo" class="h-8 w-auto" />
           <.link href="https://cesium.di.uminho.pt/pt" target="_blank">
-            <img src="/images/cesium-logo.svg" alt="CeSIUM Logo" class="h-8 w-auto" />
+            <img src={~p"/images/cesium-logo.svg"} alt="CeSIUM Logo" class="h-8 w-auto" />
           </.link>
         </div>
         <div class="flex flex-col px-6.5 pt-16 gap-3">
