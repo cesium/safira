@@ -5,6 +5,6 @@
       <p style="margin:0 0 16px">Hi <strong><%= @user_name %></strong>,</p>
       <p style="margin:0 0 16px">To confirm your email change, click the button below. If you didn't request this change, please ignore this email.</p>
     </div></div>
-    <%= render("_action.html", url: @confirm_email_link, label: "Change email") %>
+    <%= action(%{url: @confirm_email_link, label: "Change email"}) %>
   </td>
 </tr>

@@ -76,7 +76,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.Machine do
     urls =
       reel_images
       |> Enum.map_join(", ", fn {reel, _} ->
-        url = SlotsReelIcon.url({reel.image, reel}, :original, signed: true)
+        url = SlotsReelIcon.url({reel.image, reel}, :original)
         "url('#{url}')"
       end)
 

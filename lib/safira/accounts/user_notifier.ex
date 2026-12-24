@@ -4,9 +4,9 @@ defmodule Safira.Accounts.UserNotifier do
   """
   import Swoosh.Email
 
+  alias Phoenix.HTML.Safe
   alias Safira.Mailer
-
-  use Phoenix.Swoosh, view: SafiraWeb.EmailView, layout: {SafiraWeb.EmailView, :layout}
+  alias SafiraWeb.EmailView
 
   defp base_html_email(recipient, subject, preheader) do
     sender = {Mailer.get_sender_name(), Mailer.get_sender_address()}
@@ -26,6 +26,20 @@ defmodule Safira.Accounts.UserNotifier do
     |> assign(:preheader, preheader)
   end
 
+  # The layout reads the email itself (for its subject), so it is passed in as an assign.
+  defp render_body(email, template) do
+    assigns = Map.put(email.assigns, :email, email)
+
+    html =
+      assigns
+      |> Map.put(:inner_content, template.(assigns))
+      |> EmailView.layout()
+      |> Safe.to_iodata()
+      |> IO.iodata_to_binary()
+
+    html_body(email, html)
+  end
+
   @doc """
   Deliver instructions to confirm account.
   """
@@ -38,7 +52,7 @@ defmodule Safira.Accounts.UserNotifier do
       )
       |> assign(:user_name, user.name)
       |> assign(:confirm_email_link, url)
-      |> render_body("confirm_email.html")
+      |> render_body(&EmailView.confirm_email/1)
 
     case Mailer.deliver(email) do
       {:ok, _metadata} -> {:ok, email}
@@ -58,7 +72,7 @@ defmodule Safira.Accounts.UserNotifier do
       )
       |> assign(:user_name, user.name)
       |> assign(:reset_password_link, url)
-      |> render_body("reset_password.html")
+      |> render_body(&EmailView.reset_password/1)
 
     case Mailer.deliver(email) do
       {:ok, _metadata} -> {:ok, email}
@@ -73,7 +87,7 @@ defmodule Safira.Accounts.UserNotifier do
     email =
       base_html_email(user.email, "Welcome to SEI", "You're registered for SEI! 🎉")
       |> assign(:user_name, user.name)
-      |> render_body("welcome.html")
+      |> render_body(&EmailView.welcome/1)
 
     case Mailer.deliver(email) do
       {:ok, _metadata} -> {:ok, email}
@@ -93,7 +107,7 @@ defmodule Safira.Accounts.UserNotifier do
       )
       |> assign(:user_name, user.name)
       |> assign(:confirm_email_link, url)
-      |> render_body("confirm_email_change.html")
+      |> render_body(&EmailView.confirm_email_change/1)
 
     case Mailer.deliver(email) do
       {:ok, _metadata} -> {:ok, email}

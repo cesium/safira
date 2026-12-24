@@ -43,7 +43,8 @@
           <%= for cp <- @selected_challenge.prizes do %>
             <p class="text-iregular">
               <a class="text-accent">
-                {cp.place}<sup class="font-mono"><%= Helpers.place_suffix(cp.place) %></sup> place - {cp.prize.name}
+                {cp.place}<sup class="font-mono">{Helpers.place_suffix(cp.place)}</sup>
+                place - {cp.prize.name}
               </a>
             </p>
           <% end %>
@@ -67,7 +68,8 @@
             <%= for cp <- challenge.prizes do %>
               <p class="text-iregular">
                 <a class="text-accent">
-                  {cp.place}<sup class="font-mono"><%= Helpers.place_suffix(cp.place) %></sup> place - {cp.prize.name}
+                  {cp.place}<sup class="font-mono">{Helpers.place_suffix(cp.place)}</sup>
+                  place - {cp.prize.name}
                 </a>
               </p>
             <% end %>

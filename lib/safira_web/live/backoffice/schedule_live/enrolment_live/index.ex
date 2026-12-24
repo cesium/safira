@@ -43,9 +43,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
             <:col :let={{_id, attendee}} sortable field={:name} label="Name">
               <div class="flex gap-4 flex-center items-center">
                 <.avatar
-                  src={
-                    Uploaders.UserPicture.url({attendee.picture, attendee}, :original, signed: true)
-                  }
+                  src={Uploaders.UserPicture.url({attendee.picture, attendee}, :original)}
                   name={attendee.name}
                 />
                 <div class="self-center">

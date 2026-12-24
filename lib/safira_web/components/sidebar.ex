@@ -263,7 +263,7 @@ defmodule SafiraWeb.Components.Sidebar do
               <.avatar
                 size={:sm}
                 name={@user.name}
-                src={Uploaders.UserPicture.url({@user.picture, @user}, :original, signed: true)}
+                src={Uploaders.UserPicture.url({@user.picture, @user}, :original)}
               />
               <span class="flex flex-col flex-1 min-w-0">
                 <span class={"#{@title |> Enum.at(0) |> Map.get(:color)}  text-sm font-medium truncate"}>
@@ -407,7 +407,7 @@ defmodule SafiraWeb.Components.Sidebar do
               <.avatar
                 size={:sm}
                 name={@user.name}
-                src={Uploaders.UserPicture.url({@user.picture, @user}, :original, signed: true)}
+                src={Uploaders.UserPicture.url({@user.picture, @user}, :original)}
               />
               <span class="flex flex-col flex-1 min-w-0">
                 <span class={"#{@title |> Enum.at(0) |> Map.get(:color)}  text-sm font-medium truncate"}>

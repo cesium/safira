@@ -38,7 +38,7 @@
         <div class="flex gap-4 flex-center items-center">
           <.avatar
             name={user.name}
-            src={Uploaders.UserPicture.url({user.picture, user}, :original, signed: true)}
+            src={Uploaders.UserPicture.url({user.picture, user}, :original)}
           />
           <div class="self-center">
             <p class="text-base font-semibold">{user.name}</p>

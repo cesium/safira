@@ -12,8 +12,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
       <div class="max-w-3xl text-center space-y-6 mb-16">
         <h2 class="font-pixel lg:text-3xl text-4xl md:text-5xl leading-tight">
           The Software Engineering Week is back, <br /> let's just
-          <span class="underline underline-offset-8">SEI</span>
-          that
+          <span class="underline underline-offset-8">SEI</span> that
         </h2>
 
         <div class="font-geist space-y-4 text-base leading-relaxed max-w-2xl mx-auto">

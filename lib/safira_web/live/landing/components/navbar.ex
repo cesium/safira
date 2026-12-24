@@ -160,8 +160,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
                 src={
                   Uploaders.UserPicture.url(
                     {@current_user.picture, @current_user},
-                    :original,
-                    signed: true
+                    :original
                   )
                 }
                 size={:sm}

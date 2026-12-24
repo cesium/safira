@@ -4,8 +4,9 @@ defmodule Safira.Inventory.Item do
   """
   use Safira.Schema
 
-  @derive {
-    Flop.Schema,
+  use Flop.Schema
+
+  @flop_options [
     filterable: [:product_name],
     sortable: [:redeemed_at, :inserted_at, :id],
     default_limit: 11,
@@ -17,7 +18,7 @@ defmodule Safira.Inventory.Item do
         ecto_type: :string
       ]
     ]
-  }
+  ]
 
   @required_fields ~w(type attendee_id)a
   @optional_fields ~w(redeemed_at product_id prize_id staff_id)a

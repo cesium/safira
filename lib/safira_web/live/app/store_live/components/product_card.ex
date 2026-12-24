@@ -18,7 +18,7 @@ defmodule SafiraWeb.App.StoreLive.Components.ProductCard do
         <%= if @data.image do %>
           <img
             class={"w-full h-full p-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] object-contain#{if @data.stock > 0 do " group-hover:scale-105" end} transition-transform duration-300"}
-            src={Uploaders.Product.url({@data.image, @data}, :original, signed: true)}
+            src={Uploaders.Product.url({@data.image, @data}, :original)}
           />
         <% end %>
       </figure>

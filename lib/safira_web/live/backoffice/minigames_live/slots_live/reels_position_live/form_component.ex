@@ -27,7 +27,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelsPosition.FormComponent do
                 class="relative group"
               >
                 <img
-                  src={Uploaders.SlotsReelIcon.url({reel.image, reel}, :original, signed: true)}
+                  src={Uploaders.SlotsReelIcon.url({reel.image, reel}, :original)}
                   alt="Icon"
                   class="size-20 bg-primary"
                 />

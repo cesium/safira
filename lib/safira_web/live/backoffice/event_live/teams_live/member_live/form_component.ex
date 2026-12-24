@@ -28,7 +28,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.MemberLive.FormComponent
               class="h-80"
               image_class="h-80"
               upload={@uploads.image}
-              image={Uploaders.Member.url({@member.image, @member}, :original, signed: true)}
+              image={Uploaders.Member.url({@member.image, @member}, :original)}
               icon="hero-user-circle"
             />
           </div>

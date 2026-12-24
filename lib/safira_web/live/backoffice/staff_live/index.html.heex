@@ -31,7 +31,7 @@
         <div class="flex gap-4 flex-center items-center">
           <.avatar
             name={user.name}
-            src={Uploaders.UserPicture.url({user.picture, user}, :original, signed: true)}
+            src={Uploaders.UserPicture.url({user.picture, user}, :original)}
           />
           <div class="self-center">
             <p class="text-base font-semibold">{user.name}</p>
@@ -44,8 +44,7 @@
         <%= if user.is_online do %>
           <div class="mt-2 flex items-center space-x-2">
             <span class="relative flex h-3 w-3">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75 duration-500">
-              </span>
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75 duration-500"></span>
               <span class="relative inline-flex h-3 w-3 rounded-full bg-green-500"></span>
             </span>
 

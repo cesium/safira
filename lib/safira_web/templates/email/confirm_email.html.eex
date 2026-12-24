@@ -5,6 +5,6 @@
       <p style="margin:0 0 16px">Hi <strong><%= @user_name %></strong>,</p>
       <p style="margin:0 0 16px">We're excited to have you here! To get started, please verify your email address by clicking the button below.</p>
     </div></div>
-    <%= render("_action.html", url: @confirm_email_link, label: "Verify your email") %>
+    <%= action(%{url: @confirm_email_link, label: "Verify your email"}) %>
   </td>
 </tr>

@@ -15,8 +15,7 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.CredentialLive.FormComponent do
           <div :if={@has_credential}>
             <p>
               This user has a credential with the id
-              <span class="font-semibold">#{@credential.id}</span>
-              linked to his account
+              <span class="font-semibold">#{@credential.id}</span> linked to his account
             </p>
 
             <div class="my-6 mx-auto w-fit scale-100 p-2 bg-light-muted rounded-xl select-none">

@@ -45,12 +45,12 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.ResultModal do
           >
             <img
               :if={@drop_type == :prize}
-              src={Uploaders.Prize.url({@drop.prize.image, @drop.prize}, :original, signed: true)}
+              src={Uploaders.Prize.url({@drop.prize.image, @drop.prize}, :original)}
               class="max-h-40"
             />
             <img
               :if={@drop_type == :badge}
-              src={Uploaders.Badge.url({@drop.badge.image, @drop.badge}, :original, signed: true)}
+              src={Uploaders.Badge.url({@drop.badge.image, @drop.badge}, :original)}
               class="max-h-40"
             />
           </figure>

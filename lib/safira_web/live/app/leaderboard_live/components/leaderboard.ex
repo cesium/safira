@@ -122,7 +122,7 @@ defmodule SafiraWeb.App.LeaderboardLive.Components.Leaderboard do
 
   defp get_picture_url(%{picture: picture, user_id: user_id}) when not is_nil(picture) do
     user = %User{id: user_id, picture: picture}
-    Uploaders.UserPicture.url({picture, user}, :original, signed: true)
+    Uploaders.UserPicture.url({picture, user}, :original)
   end
 
   defp get_picture_url(_entry), do: nil
