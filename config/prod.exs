@@ -24,8 +24,4 @@ config :swoosh, :api_client, Swoosh.ApiClient.Hackney
 
 config :safira, Safira.Mailer, adapter: Swoosh.Adapters.ExAwsAmazonSES
 
-# force_ssl is read at compile time, so it has to stay here. The endpoint url
-# comes from PHX_HOST in config/runtime.exs.
-config :safira, SafiraWeb.Endpoint,
-  force_ssl: [rewrite_on: [:x_forwarded_proto]],
-  cache_static_manifest: "priv/static/cache_manifest.json"
+config :safira, SafiraWeb.Endpoint, cache_static_manifest: "priv/static/cache_manifest.json"
