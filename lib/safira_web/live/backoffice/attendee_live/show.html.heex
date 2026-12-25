@@ -32,7 +32,11 @@
     <.avatar
       size={:xl}
       name={@attendee.user.name}
-      src={Uploaders.UserPicture.url({@attendee.user.picture, @attendee.user}, :original)}
+      src={
+        Uploaders.UserPicture.url({@attendee.user.picture, @attendee.user}, :original,
+          signed: true
+        )
+      }
     />
     <div>
       <h1 class="text-xl font-semibold">{@attendee.user.name}</h1>

@@ -15,7 +15,7 @@
           rounded
           upload={@uploads.picture}
           icon="hero-user"
-          image={Uploaders.UserPicture.url({@user.picture, @user}, :original)}
+          image={Uploaders.UserPicture.url({@user.picture, @user}, :original, signed: true)}
         >
           <:placeholder>
             <.avatar size={:xl} name={@user.name} />
