@@ -57,8 +57,7 @@
       title={gettext("Play")}
       subtitle={gettext("CURRENT FEE: %{fee}%", fee: round(@coin_flip_fee * 100))}
       class="w-full md:max-w-80 gap-0! mx-0"
-      subtitle_class="text-xs text-light/50"
-      title_class="text-lg"
+      subtitle_class="text-light/50"
       disabled={@bet > @attendee_tokens || not @coin_flip_active?}
       phx-click="create-room"
     />

@@ -148,7 +148,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             :if={!@current_user && @login_enabled?}
             navigate={~p"/users/log_in"}
             title={login_title(@registrations_open?)}
-            title_class="text-sm leading-none"
+            title_class="leading-none"
           />
           <.dropdown
             :if={@current_user}
