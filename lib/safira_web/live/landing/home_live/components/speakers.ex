@@ -18,7 +18,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Speakers do
           <.action_button
             navigate={~p"/speakers"}
             title="MEET THE SPEAKERS"
-            title_class="!text-lg !font-mono font-bold"
+            title_class="font-mono! font-bold"
           />
         </div>
       </div>
