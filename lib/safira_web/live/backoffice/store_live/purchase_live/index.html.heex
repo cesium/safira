@@ -12,10 +12,10 @@
   </:actions>
   <div class="py-4">
     <.table id="items-table" items={@streams.items} meta={@meta} params={@params}>
-      <:col :let={{_id, item}} label="Attendee" field={:attendee_name}>
+      <:col :let={{_id, item}} sortable label="Attendee" field={:attendee_name}>
         {item.attendee.user.name}
       </:col>
-      <:col :let={{_id, item}} label="Product" field={:name}>
+      <:col :let={{_id, item}} sortable label="Product" field={:product_name}>
         {item.product.name}
       </:col>
       <:col :let={{_id, item}} sortable label="Purchased at" field={:inserted_at}>
