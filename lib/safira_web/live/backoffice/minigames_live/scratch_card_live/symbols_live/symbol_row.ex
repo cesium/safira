@@ -18,7 +18,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.SymbolRow do
             <.image_uploader
               class="size-20 border-2 border-dashed"
               upload={@uploads[@upload_name]}
-              image={ScratchCardSymbols.url({@symbol.image, @symbol}, :original, signed: true)}
+              image={ScratchCardSymbols.url({@symbol.image, @symbol}, :original)}
               icon="hero-squares-plus"
             />
             <%= for {msg, opts} <- @form[:image].errors do %>

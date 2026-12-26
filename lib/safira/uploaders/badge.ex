@@ -15,7 +15,7 @@ defmodule Safira.Uploaders.Badge do
   end
 
   def storage_dir(_, {_file, %Badge{} = badge}) do
-    "uploads/contest/badges/#{badge.id}"
+    "public/uploads/contest/badges/#{badge.id}"
   end
 
   def filename(version, _) do

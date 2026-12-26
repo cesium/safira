@@ -4,8 +4,7 @@ config :logger, :console, format: "[$level] $message\n"
 
 config :waffle,
   storage: Waffle.Storage.S3,
-  bucket: {:system, "AWS_S3_BUCKET"},
-  asset_host: {:system, "ASSET_HOST"}
+  bucket: {:system, "AWS_S3_BUCKET"}
 
 config :ex_aws,
   json_codec: Jason,

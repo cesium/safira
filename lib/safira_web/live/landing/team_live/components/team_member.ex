@@ -22,7 +22,7 @@ defmodule SafiraWeb.TeamMemberComponent do
         <img
           src={
             if @member.image,
-              do: Uploaders.Member.url({@member.image, @member}, :original, signed: true),
+              do: Uploaders.Member.url({@member.image, @member}, :original),
               else: ~p"/images/heart-eyes-void.svg"
           }
           loading="lazy"

@@ -15,7 +15,7 @@ defmodule Safira.Uploaders.Product do
   end
 
   def storage_dir(_, {_file, %Product{} = product}) do
-    "uploads/store/products/#{product.id}"
+    "public/uploads/store/products/#{product.id}"
   end
 
   def filename(version, _) do
