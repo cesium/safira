@@ -60,10 +60,7 @@ defmodule Safira.Store do
   """
 
   def list_purchases(params) do
-    Item
-    |> join(:left, [i], p in assoc(i, :product), as: :product)
-    |> where([i], not is_nil(i.product_id))
-    |> preload(attendee: [:user], product: [])
+    purchases_query()
     |> Flop.validate_and_run(params,
       for: Item,
       default_order: %{order_by: [:inserted_at, :id], order_directions: [:desc, :desc]}
@@ -71,15 +68,23 @@ defmodule Safira.Store do
   end
 
   def list_purchases(%{} = params, opts) when is_list(opts) do
-    Item
-    |> join(:left, [i], p in assoc(i, :product), as: :product)
-    |> where([i], not is_nil(i.product_id))
+    purchases_query()
     |> apply_filters(opts)
-    |> preload(attendee: [:user], product: [])
     |> Flop.validate_and_run(params,
       for: Item,
       default_order: %{order_by: [:inserted_at, :id], order_directions: [:desc, :desc]}
     )
+  end
+
+  # The prize join is always empty for purchases, but Item lets prize_name be
+  # filtered on, and Flop raises when the binding for a field is missing.
+  defp purchases_query do
+    Item
+    |> join(:inner, [i], p in assoc(i, :product), as: :product)
+    |> join(:inner, [i], a in assoc(i, :attendee), as: :attendee)
+    |> join(:inner, [attendee: a], u in assoc(a, :user), as: :user)
+    |> join(:left, [i], pr in assoc(i, :prize), as: :prize)
+    |> preload([product: p, attendee: a, user: u], product: p, attendee: {a, user: u})
   end
 
   @doc """
