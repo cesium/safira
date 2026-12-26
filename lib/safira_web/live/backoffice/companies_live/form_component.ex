@@ -91,7 +91,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.FormComponent do
               image_class="h-80 p-16 bg-dark hover:bg-dark/90 w-full transition-colors rounded-xl"
               icon="hero-building-office"
               upload={@uploads.logo}
-              image={Uploaders.Company.url({@company.logo, @company}, :original, signed: true)}
+              image={Uploaders.Company.url({@company.logo, @company}, :original)}
             />
           </div>
         </div>
@@ -142,7 +142,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.FormComponent do
           {:ok, _company} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Company updated successfully")
+             |> put_flash(:success, "Company updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 

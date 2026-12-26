@@ -8,9 +8,10 @@ defmodule SafiraWeb.Components.CVUpload do
   alias Safira.Uploaders.CV
 
   import SafiraWeb.Components.ImageUploader
-  import SafiraWeb.Components.Button
 
-  attr :in_app, :boolean, default: false
+  attr :class, :string, default: "mt-10", doc: "Classes for the form body."
+  attr :uploader_radius, :string, default: "rounded-2xl", doc: "Corner radius of the drop zone."
+  slot :submit, required: true
 
   @impl true
   def render(assigns) do
@@ -22,17 +23,19 @@ defmodule SafiraWeb.Components.CVUpload do
         phx-target={@myself}
         phx-change="validate"
         phx-submit="save"
+        class={@class}
       >
         <div class="flex flex-col md:flex-row w-full gap-4">
           <div class="w-full space-y-2">
             <.image_uploader
-              class="h-40 rounded-2xl border-light/20! hover:border-accent/50! hover:shadow-[0_0_20px_2px] hover:shadow-accent/25 transition-all! duration-300! hover:bg-accent/10!"
+              radius={@uploader_radius}
+              class="h-40 border-light/20! hover:border-accent/50! hover:shadow-[0_0_20px_2px] hover:shadow-accent/25 transition-all! duration-300! hover:bg-accent/10!"
               upload={@uploads.cv}
             >
               <:placeholder>
                 <div class="select-none flex flex-col gap-2 items-center text-lightMuted dark:text-darkMuted">
                   <.icon name="hero-arrow-up-tray" class="w-12 h-12" />
-                  <p class="px-4 text-center">Upload your Curriculum Vitae</p>
+                  <p class="px-4 text-center font-pixel">Upload your Curriculum Vitae</p>
                 </div>
               </:placeholder>
             </.image_uploader>
@@ -47,11 +50,7 @@ defmodule SafiraWeb.Components.CVUpload do
           </div>
         </div>
         <:actions>
-          <%= if @in_app do %>
-            <.action_button title="Upload" phx-disable-with="Uploading..." />
-          <% else %>
-            <.button phx-disable-with="Uploading...">Upload</.button>
-          <% end %>
+          {render_slot(@submit)}
         </:actions>
       </.simple_form>
     </div>
@@ -96,7 +95,7 @@ defmodule SafiraWeb.Components.CVUpload do
           {:ok, user} ->
             {:noreply,
              socket
-             |> put_flash(:info, "CV uploaded successfully.")
+             |> put_flash(:success, "CV uploaded successfully.")
              |> assign(current_user: Map.put(socket.assigns.current_user, :cv, user.cv))
              |> push_patch(to: socket.assigns.patch)}
 

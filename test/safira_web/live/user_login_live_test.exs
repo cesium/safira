@@ -4,7 +4,12 @@ defmodule SafiraWeb.UserLoginLiveTest do
   import Phoenix.LiveViewTest
   import Safira.AccountsFixtures
 
-  alias Safira.Event
+  alias Safira.{Constants, Event}
+
+  setup do
+    Constants.set("login_enabled", "true")
+    :ok
+  end
 
   describe "Log in page" do
     test "redirects if already logged in", %{conn: conn} do
@@ -71,13 +76,13 @@ defmodule SafiraWeb.UserLoginLiveTest do
     } do
       {:ok, lv, _html} = live(conn, ~p"/users/log_in")
 
-      {:ok, conn} =
+      {:ok, _forgot_live, forgot_html} =
         lv
-        |> element("main a", "Forgot your password?")
+        |> element("main a", "Forgot my password")
         |> render_click()
         |> follow_redirect(conn, ~p"/users/reset_password")
 
-      assert conn.resp_body =~ "Forgot your password?"
+      assert forgot_html =~ "Forgot your password?"
     end
   end
 end

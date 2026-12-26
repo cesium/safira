@@ -379,7 +379,7 @@ defmodule SafiraWeb.Landing.Components.Schedule do
   defp actual_enrol(activity_id, socket) do
     case Activities.enrol(socket.assigns.current_user.attendee.id, activity_id) do
       {:ok, _} ->
-        send(self(), {:update_flash, {:info, gettext("Successfully enrolled")}})
+        send(self(), {:update_flash, {:success, gettext("Successfully enrolled")}})
 
         {:noreply,
          socket
@@ -388,8 +388,8 @@ defmodule SafiraWeb.Landing.Components.Schedule do
            Activities.get_attendee_enrolments(socket.assigns.current_user.attendee.id)
          )}
 
-      {:error, _} ->
-        send(self(), {:update_flash, {:info, gettext("Unable to enrol")}})
+      {:error, _, _, _} ->
+        send(self(), {:update_flash, {:error, gettext("Unable to enrol")}})
         {:noreply, socket}
     end
   end

@@ -15,7 +15,7 @@ defmodule Safira.Uploaders.Speaker do
   end
 
   def storage_dir(_, {_file, %Speaker{} = speaker}) do
-    "uploads/activities/speakers/#{speaker.id}"
+    "public/uploads/activities/speakers/#{speaker.id}"
   end
 
   def filename(version, _) do

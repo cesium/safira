@@ -12,13 +12,13 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.SymbolRow do
   def render(assigns) do
     ~H"""
     <li class="border-b pb-2 last:border-b-0 border-lightShade dark:border-darkShade">
-      <.simple_form id={@id} for={@form} phx-change="validate" phx-target={@myself} class="mt-0!">
+      <.simple_form id={@id} for={@form} phx-change="validate" phx-target={@myself} class="mt-0">
         <div class="flex gap-8 pl-1">
           <div class="flex flex-col gap-1">
             <.image_uploader
               class="size-20 border-2 border-dashed"
               upload={@uploads[@upload_name]}
-              image={ScratchCardSymbols.url({@symbol.image, @symbol}, :original, signed: true)}
+              image={ScratchCardSymbols.url({@symbol.image, @symbol}, :original)}
               icon="hero-squares-plus"
             />
             <%= for {msg, opts} <- @form[:image].errors do %>

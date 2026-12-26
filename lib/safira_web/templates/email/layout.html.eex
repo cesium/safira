@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <title><%= @email.subject %></title>
+    <!--[if mso]>
+    <xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
+    <style>
+      table, td, p, a, h1 { font-family: Arial, sans-serif !important; }
+      .gmail-blend-screen, .gmail-blend-difference { background: none !important; }
+    </style>
+    <![endif]-->
+    <!--[if !mso]><!-->
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&amp;family=Geist+Pixel&amp;display=swap" rel="stylesheet" />
+    <!--<![endif]-->
+    <style>
+      :root { color-scheme: light only; supported-color-schemes: light only; }
+      html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; min-width: 100% !important; height: 100% !important; background-color: #060040 !important; background-image: linear-gradient(#060040, #060040) !important; }
+      /* Outlook.com and the Outlook apps prefix classes with x_. They don't need the Gmail text fix, and without blend mode support its black layers would show as boxes. */
+      [class~="x_gmail-blend-screen"], [class~="x_gmail-blend-difference"] { background: none !important; mix-blend-mode: normal !important; }
+      @media (max-width: 480px) {
+        .panel { padding: 28px 24px !important; }
+        .title { font-size: 24px !important; line-height: 32px !important; }
+      }
+    </style>
+  </head>
+  <%!-- No bgcolor attribute on the body. Gmail on iOS moves it onto its own wrapper and inverts it in dark mode, which shows as a light area around the email. --%>
+  <%!--
+    Gmail's dark mode inverts both text and background colors. Each block of white text is wrapped in a gmail-blend-screen and a gmail-blend-difference layer, which turn the inverted text white again and leave it unchanged everywhere else. Their styles are inline because Gmail does not always apply the head styles.
+  --%>
+  <body style="margin:0;padding:0;width:100%;min-width:100%;height:100%;background-color:#060040;background-image:linear-gradient(#060040,#060040);-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
+    <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all">
+      <%= @preheader %>
+      <%!-- Padding, so the inbox preview doesn't continue with the email's text. --%>
+      <%= raw(String.duplicate("&#847;&zwnj;&nbsp;", 100)) %>
+    </div>
+    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#060040" style="width:100%;min-width:100%;margin:0;padding:0;border-collapse:collapse;background-color:#060040;background-image:linear-gradient(#060040,#060040)">
+      <tr>
+        <td align="center" bgcolor="#060040" style="padding:32px 16px 40px;background-color:#060040;background-image:linear-gradient(#060040,#060040)">
+          <!--[if mso]><table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+          <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto">
+            <tr>
+              <td align="left" style="padding:0 0 28px">
+                <img src="<%= @phx_host %>/images/email/sei-logo-blue.png" alt="SEI" width="78" height="51" style="display:block;border:0;outline:none;text-decoration:none;color:#ffffff;font-family:Arial,sans-serif;font-size:28px" />
+              </td>
+            </tr>
+            <%= @inner_content %>
+            <tr>
+              <td align="left" style="padding:24px 0 0;font-family:Geist,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:22px;color:#c4c3dc">
+                <div class="gmail-blend-screen" style="background:#000;mix-blend-mode:screen"><div class="gmail-blend-difference" style="background:#000;mix-blend-mode:difference">
+                  Semana da Engenharia Informática<br />
+                  Need help? Contact us at <a href="mailto:geral@seium.org" style="color:#ffffff;text-decoration:underline">geral@seium.org</a>
+                </div></div>
+              </td>
+            </tr>
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -12,8 +12,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.ResultModal do
   attr :wrapper_class, :string, default: ""
 
   attr :content_class, :string,
-    default:
-      "bg-primary w-full max-w-lg mx-auto rounded-2xl border border-light/10 ring-white p-8 pt-9"
+    default: "bg-primary w-full max-w-lg mx-auto border border-light/10 ring-white p-8 pt-9"
 
   attr :container_class, :string, default: "flex min-h-full items-center justify-center"
   attr :show_vault_link, :boolean, default: true
@@ -32,13 +31,13 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.ResultModal do
     >
       <div class="flex flex-col items-center gap-6">
         <span class="text-center space-y-2">
-          <h2 class="uppercase text-3xl font-bold">{result_title(@drop_type)}</h2>
+          <h2 class="font-pixel uppercase text-3xl font-bold">{result_title(@drop_type)}</h2>
           <p class="text-lg text-light/50">{result_description(@drop_type, @drop)}</p>
         </span>
 
         <div
           :if={result_reward?(@drop_type)}
-          class="flex flex-col items-center gap-2 mt-2 w-full bg-dark-muted/10 p-4 rounded-xl border border-light/5"
+          class="flex flex-col items-center gap-2 mt-2 w-full bg-dark-muted/10 p-4 border border-light/5"
         >
           <figure
             :if={@drop_type in [:prize, :badge]}
@@ -46,12 +45,12 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.ResultModal do
           >
             <img
               :if={@drop_type == :prize}
-              src={Uploaders.Prize.url({@drop.prize.image, @drop.prize}, :original, signed: true)}
+              src={Uploaders.Prize.url({@drop.prize.image, @drop.prize}, :original)}
               class="max-h-40"
             />
             <img
               :if={@drop_type == :badge}
-              src={Uploaders.Badge.url({@drop.badge.image, @drop.badge}, :original, signed: true)}
+              src={Uploaders.Badge.url({@drop.badge.image, @drop.badge}, :original)}
               class="max-h-40"
             />
           </figure>

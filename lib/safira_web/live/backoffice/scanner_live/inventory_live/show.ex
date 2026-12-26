@@ -139,7 +139,7 @@ defmodule SafiraWeb.Backoffice.ScannerLive.InventoryLive.Show do
         {:noreply,
          socket
          |> assign(:selected_item, nil)
-         |> put_flash(:info, "Item has been successfully delivered.")
+         |> put_flash(:success, "Item has been successfully delivered.")
          |> stream_insert(:items, item)}
 
       {:error, _reason} ->
@@ -163,10 +163,10 @@ defmodule SafiraWeb.Backoffice.ScannerLive.InventoryLive.Show do
   defp get_item_image(type, data) do
     case type do
       :product ->
-        Uploaders.Product.url({data.image, data}, :original, signed: true)
+        Uploaders.Product.url({data.image, data}, :original)
 
       :prize ->
-        Uploaders.Prize.url({data.image, data}, :original, signed: true)
+        Uploaders.Prize.url({data.image, data}, :original)
     end
   end
 end

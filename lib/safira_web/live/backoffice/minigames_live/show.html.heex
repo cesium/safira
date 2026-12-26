@@ -15,7 +15,7 @@
       <:col :let={{_id, item}} sortable label="Attendee" field={:attendee_name}>
         <div class="flex gap-4 flex-center items-center">
           <.avatar
-            handle={item.attendee.user.handle}
+            name={item.attendee.user.name}
             src={
               Uploaders.UserPicture.url(
                 {item.attendee.user.picture, item.attendee.user},

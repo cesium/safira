@@ -1,42 +1,48 @@
 defmodule SafiraWeb.UserResetPasswordLive do
-  use SafiraWeb, :landing_view
+  use SafiraWeb, :auth_view
 
   alias Safira.Accounts
 
-  import SafiraWeb.Components.Button
+  import SafiraWeb.UserAuth.Components.AuthPanel
 
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm my-32 px-4">
-      <.header class="text-center">
-        {gettext("Reset Password")}
-        <:subtitle>
-          {gettext("Select a new password here.")}
-        </:subtitle>
-      </.header>
-      <.simple_form
+    <.auth_panel title={gettext("Reset password")} back={~p"/users/log_in"}>
+      <:description>
+        {gettext(
+          "Choose a new password for your account. It needs at least 12 characters, so go for something memorable but hard to guess."
+        )}
+      </:description>
+
+      <.auth_form
         for={@form}
         id="reset_password_form"
         phx-submit="reset_password"
         phx-change="validate"
       >
-        <.input field={@form[:password]} type="password" label="New password" required />
-        <.input
-          field={@form[:password_confirmation]}
+        <.auth_input
+          field={@form[:password]}
           type="password"
-          label="Confirm new password"
+          label={gettext("New password")}
+          autocomplete="new-password"
           required
         />
+        <.auth_input
+          field={@form[:password_confirmation]}
+          type="password"
+          label={gettext("Confirm new password")}
+          autocomplete="new-password"
+          required
+        />
+
         <:actions>
-          <.action_button
-            title={gettext("Reset Password")}
-            title_class="text-lg !font-mono !normal-case"
-            class="!h-14"
+          <.auth_button
+            title={gettext("Reset password")}
             disabled={@form.errors != []}
           />
         </:actions>
-      </.simple_form>
-    </div>
+      </.auth_form>
+    </.auth_panel>
     """
   end
 
@@ -52,7 +58,10 @@ defmodule SafiraWeb.UserResetPasswordLive do
           %{}
       end
 
-    {:ok, assign_form(socket, form_source), temporary_assigns: [form: nil]}
+    {:ok,
+     socket
+     |> assign(:page_title, gettext("Log in or sign up"))
+     |> assign_form(form_source), temporary_assigns: [form: nil]}
   end
 
   # Do not log in the user after reset password to avoid a
@@ -62,7 +71,7 @@ defmodule SafiraWeb.UserResetPasswordLive do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Password reset successfully.")
+         |> put_flash(:success, "Password reset successfully.")
          |> redirect(to: ~p"/users/log_in")}
 
       {:error, changeset} ->

@@ -54,7 +54,7 @@ defmodule SafiraWeb.Backoffice.PurchaseLive.FormComponent do
       {:ok, _item} ->
         {:noreply,
          socket
-         |> put_flash(:info, "This purchase was successfully marked as delivered.")
+         |> put_flash(:success, "This purchase was successfully marked as delivered.")
          |> push_navigate(to: ~p"/dashboard/store/purchases")}
 
       {:error, _reason} ->
@@ -69,10 +69,10 @@ defmodule SafiraWeb.Backoffice.PurchaseLive.FormComponent do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "This purchase was successfully refunded.")
+         |> put_flash(:success, "This purchase was successfully refunded.")
          |> push_navigate(to: ~p"/dashboard/store/purchases")}
 
-      {:error, _} ->
+      {:error, _, _, _} ->
         {:noreply, socket}
     end
   end

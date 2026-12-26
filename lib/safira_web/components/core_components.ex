@@ -119,8 +119,17 @@ defmodule SafiraWeb.CoreComponents do
   attr :id, :string, doc: "the optional id of flash container"
   attr :flash, :map, default: %{}, doc: "the map of flash messages to display"
   attr :title, :string, default: nil
-  attr :kind, :atom, values: [:info, :error], doc: "used for styling and flash lookup"
+
+  attr :kind, :atom,
+    values: [:info, :error, :success],
+    doc: "used for styling and flash lookup"
+
   attr :rest, :global, doc: "the arbitrary HTML attributes to add to the flash container"
+
+  attr :variant, :atom,
+    values: [:default, :backoffice],
+    default: :default,
+    doc: "the flash card variant style"
 
   slot :inner_block, doc: "the optional inner block that renders the flash message"
 
@@ -131,24 +140,81 @@ defmodule SafiraWeb.CoreComponents do
     <div
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
-      phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
       class={[
-        "fixed top-2 right-2 mr-2 w-80 sm:w-96 z-50 rounded-lg p-3 ring-1",
-        @kind == :info && "bg-emerald-50 text-emerald-800 ring-emerald-500 fill-cyan-900",
-        @kind == :error && "bg-rose-50 text-rose-900 shadow-md ring-rose-500 fill-rose-900"
+        "flash-border fixed top-8 right-1 left-2 z-101 overflow-hidden sm:left-auto sm:right-6 sm:w-104 md:w-lg",
+        if(@variant == :backoffice,
+          do: "bg-[#f4f3fa] text-dark shadow-lg shadow-blue-landing/10",
+          else: "bg-[#111116] text-light shadow-[0_0_14px_1px] shadow-accent/10"
+        )
       ]}
       {@rest}
     >
-      <p :if={@title} class="flex items-center gap-1.5 text-sm font-semibold leading-6">
-        <.icon :if={@kind == :info} name="hero-information-circle-mini" class="h-4 w-4" />
-        <.icon :if={@kind == :error} name="hero-exclamation-circle-mini" class="h-4 w-4" />
-        {@title}
-      </p>
-      <p class="mt-2 text-sm leading-5">{msg}</p>
-      <button type="button" class="group absolute top-1 right-1 p-2" aria-label={gettext("close")}>
-        <.icon name="hero-x-mark-solid" class="h-5 w-5 opacity-40 group-hover:opacity-70" />
-      </button>
+      <div class={[
+        "flex flex-row justify-between bg-transparent py-3 sm:py-4"
+      ]}>
+        <div class="mx-3 flex shrink-0 flex-col items-center justify-center sm:mx-4">
+          <div class={[
+            "flex size-10 flex-col items-center justify-center border sm:size-12",
+            if(@variant == :backoffice,
+              do:
+                if(@kind == :error,
+                  do: "border-accent/20 bg-accent/5 text-accent",
+                  else: "border-blue-landing/15 bg-blue-landing/5 text-blue-landing"
+                ),
+              else:
+                if(@kind == :error,
+                  do: "border-accent/20 bg-accent/10 text-accent",
+                  else: "border-white/15 bg-blue-landing/15 text-white"
+                )
+            )
+          ]}>
+            <.icon name={get_flash_icon(@kind)} class="size-6 sm:size-7" />
+          </div>
+        </div>
+
+        <div class="my-auto flex min-w-0 flex-1 flex-col items-start justify-start pr-4">
+          <%= if @title do %>
+            <h3 class={[
+              "font-pixel text-base leading-tight sm:text-lg",
+              if(@variant == :backoffice, do: "text-dark", else: "text-light")
+            ]}>
+              {@title}
+            </h3>
+            <p class={[
+              "mt-1 wrap-break-word font-mono text-sm leading-snug sm:text-base",
+              if(@variant == :backoffice, do: "text-dark/75", else: "text-light/80")
+            ]}>
+              {msg}
+            </p>
+          <% else %>
+            <p class={[
+              "wrap-break-word font-mono text-sm leading-snug sm:text-base",
+              if(@variant == :backoffice, do: "text-dark", else: "text-light")
+            ]}>
+              {msg}
+            </p>
+          <% end %>
+        </div>
+      </div>
+
+      <div class={[
+        "my-auto flex min-h-9 flex-row flex-wrap items-center justify-start gap-3 border-t bg-transparent px-3 py-1.5 text-sm sm:h-10 sm:px-4 sm:py-0",
+        if(@variant == :backoffice, do: "border-dark/10", else: "border-white/10")
+      ]}>
+        <button
+          type="button"
+          class={[
+            "group ml-auto inline-flex cursor-pointer items-center gap-1 font-pixel text-xs uppercase leading-none tracking-wide transition-colors hover:text-accent",
+            if(@variant == :backoffice, do: "text-dark", else: "text-darkMuted")
+          ]}
+          aria-label={gettext("close")}
+          phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
+        >
+          <.icon name="hero-x-mark" class="block size-4 shrink-0 text-current" />
+          <span class="leading-none">{gettext("close")}</span>
+        </button>
+      </div>
     </div>
     """
   end
@@ -163,11 +229,17 @@ defmodule SafiraWeb.CoreComponents do
   attr :flash, :map, required: true, doc: "the map of flash messages"
   attr :id, :string, default: "flash-group", doc: "the optional id of flash container"
 
+  attr :variant, :atom,
+    values: [:default, :backoffice],
+    default: :default,
+    doc: "the flash card variant style"
+
   def flash_group(assigns) do
     ~H"""
     <div id={@id}>
-      <.flash kind={:info} title={gettext("Success!")} flash={@flash} />
-      <.flash kind={:error} title={gettext("Error!")} flash={@flash} />
+      <.flash kind={:info} flash={@flash} variant={@variant} />
+      <.flash kind={:success} flash={@flash} variant={@variant} />
+      <.flash kind={:error} flash={@flash} variant={@variant} />
       <.flash
         id="client-error"
         kind={:error}
@@ -175,9 +247,12 @@ defmodule SafiraWeb.CoreComponents do
         phx-disconnected={show(".phx-client-error #client-error")}
         phx-connected={hide("#client-error")}
         hidden
+        variant={@variant}
       >
-        {gettext("Attempting to reconnect")}
-        <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        <span class="flex items-center gap-2">
+          {gettext("Attempting to reconnect")}
+          <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        </span>
       </.flash>
 
       <.flash
@@ -187,13 +262,21 @@ defmodule SafiraWeb.CoreComponents do
         phx-disconnected={show(".phx-server-error #server-error")}
         phx-connected={hide("#server-error")}
         hidden
+        variant={@variant}
       >
-        {gettext("Hang in there while we get back on track")}
-        <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        <span class="flex items-center gap-2">
+          {gettext("Hang in there while we get back on track")}
+          <.icon name="hero-arrow-path" class="ml-1 h-3 w-3 animate-spin" />
+        </span>
       </.flash>
     </div>
     """
   end
+
+  defp get_flash_icon(:success), do: "hero-check-circle"
+  defp get_flash_icon(:error), do: "hero-exclamation-triangle"
+  defp get_flash_icon(:info), do: "hero-information-circle"
+  defp get_flash_icon(_), do: "hero-information-circle"
 
   @doc """
   Renders a simple form.
@@ -210,7 +293,10 @@ defmodule SafiraWeb.CoreComponents do
   """
   attr :for, :any, required: true, doc: "the datastructure for the form"
   attr :as, :any, default: nil, doc: "the server side parameter to collect all input under"
-  attr :class, :string, default: "", doc: "extra classes"
+
+  attr :class, :string,
+    default: "mt-10",
+    doc: "classes for the form body, replacing the default top margin"
 
   attr :rest, :global,
     include: ~w(autocomplete name rel action enctype method novalidate target multipart),
@@ -222,7 +308,7 @@ defmodule SafiraWeb.CoreComponents do
   def simple_form(assigns) do
     ~H"""
     <.form :let={f} for={@for} as={@as} {@rest}>
-      <div class={"mt-10 space-y-8 #{@class}"}>
+      <div class={"space-y-8 #{@class}"}>
         {render_slot(@inner_block, f)}
         <div :for={action <- @actions} class="mt-2 flex items-center justify-between gap-6">
           {render_slot(action, f)}
@@ -319,7 +405,10 @@ defmodule SafiraWeb.CoreComponents do
   def input(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     assigns
     |> assign(field: nil, id: assigns.id || field.id)
-    |> assign(:errors, Enum.map(field.errors, &translate_error(&1)))
+    |> assign(
+      :errors,
+      if(used_input?(field), do: Enum.map(field.errors, &translate_error(&1)), else: [])
+    )
     |> assign_new(:name, fn -> if assigns.multiple, do: field.name <> "[]", else: field.name end)
     |> assign_new(:value, fn -> field.value end)
     |> input()
@@ -332,7 +421,7 @@ defmodule SafiraWeb.CoreComponents do
       end)
 
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <label class="flex items-center gap-4 text-sm leading-6 text-zinc-600">
         <input type="hidden" name={@name} value="false" />
         <input
@@ -353,7 +442,7 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "select"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <select
         id={@id}
@@ -372,14 +461,14 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "textarea"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <textarea
         id={@id}
         name={@name}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-          "min-h-[6rem] phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400",
+          "min-h-[6rem]",
           @class,
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -393,11 +482,11 @@ defmodule SafiraWeb.CoreComponents do
 
   def input(%{type: "handle"} = assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <div class={[
         "mt-2 flex bg-white w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-        "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400 select-none",
+        "select-none",
         @class,
         @errors == [] && "border-zinc-300 focus:border-zinc-400",
         @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -423,7 +512,7 @@ defmodule SafiraWeb.CoreComponents do
   # All other inputs text, datetime-local, url, password, etc. are handled here...
   def input(assigns) do
     ~H"""
-    <div phx-feedback-for={@name} class={@wrapper_class}>
+    <div class={@wrapper_class}>
       <.label for={@id}>{@label}</.label>
       <input
         type={@type}
@@ -432,7 +521,6 @@ defmodule SafiraWeb.CoreComponents do
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
-          "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400",
           @class,
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
@@ -466,7 +554,7 @@ defmodule SafiraWeb.CoreComponents do
 
   def error(assigns) do
     ~H"""
-    <p class="mt-3 flex gap-3 text-sm leading-6 text-rose-600 phx-no-feedback:hidden">
+    <p class="mt-3 flex gap-3 text-sm leading-6 text-rose-600">
       <.icon name="hero-exclamation-circle-mini" class="mt-0.5 h-5 w-5 flex-none" />
       {render_slot(@inner_block)}
     </p>

@@ -34,7 +34,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.Awards do
           </div>
         </li>
       <% end %>
-      <li class="hidden only:flex w-full h-full flex-col items-center justify-center py-16 opacity-80 text-light/70">
+      <li class="hidden only:flex w-full h-full flex-col items-center justify-center py-16 opacity-80 text-light/70 font-pixel">
         {gettext("No awards have been added yet.")}
       </li>
     </ul>

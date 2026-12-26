@@ -7,7 +7,7 @@ defmodule Safira.Inventory.Item do
   @derive {
     Flop.Schema,
     filterable: [:product_name, :prize_name, :attendee_name, :prize_or_attendee_name],
-    sortable: [:redeemed_at, :inserted_at, :product_name, :attendee_name],
+    sortable: [:redeemed_at, :inserted_at, :product_name, :attendee_name, :id],
     default_limit: 11,
     compound_fields: [
       prize_or_attendee_name: [:prize_name, :attendee_name]

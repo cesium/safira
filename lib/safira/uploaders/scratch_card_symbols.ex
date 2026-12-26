@@ -15,11 +15,11 @@ defmodule Safira.Uploaders.ScratchCardSymbols do
   end
 
   def storage_dir(_, {_file, %ScratchCardSymbol{} = scratch_card_symbol}) do
-    "uploads/minigames/scratch_card/symbols/#{scratch_card_symbol.id}"
+    "public/uploads/minigames/scratch_card/symbols/#{scratch_card_symbol.id}"
   end
 
   def storage_dir(_, {_file, nil}) do
-    "uploads/minigames/scratch_card/symbols/"
+    "public/uploads/minigames/scratch_card/symbols/"
   end
 
   def filename(version, _) do

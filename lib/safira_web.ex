@@ -49,21 +49,6 @@ defmodule SafiraWeb do
     end
   end
 
-  def view do
-    quote do
-      use Phoenix.View,
-        root: "lib/safira_web/templates",
-        namespace: SafiraWeb
-
-      # Import convenience functions from controllers
-      import Phoenix.Controller,
-        only: [view_module: 1, view_template: 1]
-
-      # Include shared imports and aliases for views
-      unquote(html_helpers())
-    end
-  end
-
   def live_view do
     quote do
       use Phoenix.LiveView,
@@ -113,6 +98,15 @@ defmodule SafiraWeb do
     quote do
       use Phoenix.LiveView,
         layout: {SafiraWeb.Layouts, :landing}
+
+      unquote(html_helpers())
+    end
+  end
+
+  def auth_view do
+    quote do
+      use Phoenix.LiveView,
+        layout: {SafiraWeb.Layouts, :auth}
 
       unquote(html_helpers())
     end

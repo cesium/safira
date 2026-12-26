@@ -4,7 +4,7 @@
       current_user={@current_user}
       pages={SafiraWeb.Config.backoffice_pages(@current_user)}
       current_page={Map.get(assigns, :current_page, nil)}
-      logo_images={%{light: "/images/safira-light.svg", dark: "/images/safira-dark.svg"}}
+      logo_images={%{light: ~p"/images/safira-light.svg", dark: ~p"/images/safira-dark.svg"}}
       background="bg-light dark:bg-dark"
       border="border-lightShade dark:border-darkShade"
       logo_padding="px-8 pt-8 pb-4"
@@ -27,7 +27,7 @@
       </div>
       <main class="bg-light dark:bg-dark text-dark dark:text-light flex-1 relative z-0 overflow-y-auto focus:outline-none">
         <div class="px-4 sm:px-6 lg:px-8 py-8">
-          <.flash_group flash={@flash} />
+          <.flash_group flash={@flash} variant={:backoffice} />
           {@inner_content}
         </div>
       </main>

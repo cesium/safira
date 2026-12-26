@@ -28,7 +28,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
                   for={form}
                   phx-change="validate"
                   phx-target={@myself}
-                  class="!mt-0"
+                  class="mt-0"
                 >
                   <.field type="hidden" name="identifier" value={id} />
                   <div class="grid space-x-2 grid-cols-9 pl-1">
@@ -190,7 +190,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
         _ ->
           {:noreply,
            socket
-           |> put_flash(:info, "Slots paytable changed successfully")
+           |> put_flash(:success, "Slots paytable changed successfully")
            |> push_patch(to: socket.assigns.patch)}
       end
     else

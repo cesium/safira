@@ -60,7 +60,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.Speakers do
           class="select-none m-auto sm:m-0 sm:mb-auto mb-4"
           src={
             if @speaker.picture do
-              Uploaders.Speaker.url({@speaker.picture, @speaker}, :original, signed: true)
+              Uploaders.Speaker.url({@speaker.picture, @speaker}, :original)
             else
               "https://github.com/identicons/#{@speaker.name |> String.slice(0..2)}.png"
             end

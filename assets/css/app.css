@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './components.css';
+@import './components.css' layer(components);
 
 @plugin "@tailwindcss/forms";
 @plugin "../vendor/heroicons.js";
@@ -13,6 +13,8 @@
   --color-primary: #000000;
   --color-accent: #dc01df;
   --color-light: #ffffff;
+  --color-blue-landing: #1300C4;
+  --color-blue-landing-dark: #0A085D;
   --color-light-muted: #a1a1aa;
   --color-light-shade: #e5e7eb;
   --color-dark: #09090b;
@@ -93,6 +95,18 @@
   --animate-slide-in: slide-in 1.5s ease-in-out;
   --animate-fade-in: fade-in 0.5s ease-in-out;
   --animate-fade-in-slow: fade-in 1.5s ease-in-out;
+  --animate-gradient-slide: gradient-slide 7s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-slide {
+  from {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+  to {
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes slide-in {
@@ -116,7 +130,6 @@
 }
 
 /* Add variants based on LiveView classes */
-@custom-variant phx-no-feedback (.phx-no-feedback&, .phx-no-feedback &);
 @custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
 @custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
 @custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
@@ -147,8 +160,19 @@ select:-webkit-autofill:focus {
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* Rendered markdown (in a layer so utility classes passed to <.markdown> win) */
+/* Custom components (in a layer so utility classes win) */
 @layer components {
+  .flash-border {
+    border: 1px solid transparent;
+    border-image: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent),
+        color-mix(in srgb, var(--color-accent) 58%, transparent),
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent)
+      )
+      1;
+  }
+
   .markdown-body {
     background-color: transparent !important;
     color: inherit;

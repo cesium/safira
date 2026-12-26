@@ -37,7 +37,7 @@ defmodule SafiraWeb.PrizeLive.FormComponent do
               image_class="h-80"
               icon="hero-gift"
               upload={@uploads.image}
-              image={Uploaders.Prize.url({@prize.image, @prize}, :original, signed: true)}
+              image={Uploaders.Prize.url({@prize.image, @prize}, :original)}
             />
           </div>
         </div>
@@ -87,7 +87,7 @@ defmodule SafiraWeb.PrizeLive.FormComponent do
           {:ok, _prize} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Prize updated successfully")
+             |> put_flash(:success, "Prize updated successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 
@@ -103,7 +103,7 @@ defmodule SafiraWeb.PrizeLive.FormComponent do
           {:ok, _prize} ->
             {:noreply,
              socket
-             |> put_flash(:info, "Prize created successfully")
+             |> put_flash(:success, "Prize created successfully")
              |> push_patch(to: socket.assigns.patch)}
         end
 

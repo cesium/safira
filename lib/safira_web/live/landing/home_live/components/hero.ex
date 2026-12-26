@@ -9,7 +9,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Hero do
     ~H"""
     <section
       id="hero"
-      class="relative flex min-h-dvh snap-start flex-col justify-center overflow-x-clip px-10 md:px-15"
+      class="relative flex min-h-svh snap-start flex-col justify-center overflow-x-clip px-6.5 pt-35 pb-45 sm:py-0 md:px-15"
     >
       <div class="flex select-none flex-col gap-8 text-white animate-slide-in">
         <h1 class="font-pixel text-5xl leading-tight md:text-6xl lg:text-7xl">
@@ -17,7 +17,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Hero do
           <span class="font-pixel-grid opacity-70">{@event_start_date.year}</span>
         </h1>
 
-        <p class="font-mono text-lg lg:text-xl">
+        <p class="font-pixel text-lg lg:text-xl">
           {display_event_dates(@event_start_date, @event_end_date)}
         </p>
       </div>

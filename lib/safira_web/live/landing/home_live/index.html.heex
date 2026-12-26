@@ -1,12 +1,14 @@
 <.overlay fade={:in}>
   <.hero event_start_date={@event_start_date} event_end_date={@event_end_date} />
 </.overlay>
-<.overlay>
-  <div id="about" class="snap-start"></div>
-  <div class="px-10 md:px-15">
+<.overlay class="snap-start scroll-mb-300">
+  <div id="about" class="px-7.5 md:px-15.5">
+    <.about />
+  </div>
+  <div class="px-6.5 md:px-15">
     <.pitch :if={@has_schedule? || @has_highlighted_speakers? || @has_sponsors?} />
   </div>
-  <div class="px-5 md:px-32 xl:px-32 pt-20">
+  <div class="px-6.5 md:px-32 xl:px-32 pt-20">
     <.live_component
       :if={@has_schedule?}
       id={:schedule}
@@ -20,9 +22,8 @@
       current_user={@current_user}
     />
   </div>
-  <div class="px-10 md:px-15">
+  <div class="px-6.5 md:px-15">
     <.speakers :if={@has_highlighted_speakers?} speakers={@streams.speakers} />
     <.sponsors :if={@has_sponsors?} tiers={@tiers} />
-    <.partners />
   </div>
 </.overlay>
