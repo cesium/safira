@@ -9,12 +9,9 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
 
   @impl true
   def mount(_params, _session, socket) do
-    start_date = Event.get_event_start_date()
-    end_date = Event.get_event_end_date()
-
     {:ok,
      socket
-     |> assign(:days, Date.range(start_date, end_date) |> Enum.to_list())
+     |> assign(:days, Event.list_event_dates())
      |> assign(:schedule_enabled?, Event.get_feature_flag("schedule_enabled"))
      |> assign(:current_page, :speakers)}
   end
@@ -22,13 +19,16 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
   @impl true
   def handle_params(params, _url, socket) do
     date = fetch_date(params, socket.assigns.days)
-    entries = Activities.list_daily_speakers(date)
+    speakers = Activities.list_daily_speakers(date)
 
     {:noreply,
      socket
      |> assign(:date, date)
-     |> assign(:entries, entries)
-     |> assign(:selected_index, selected_index(entries, params))}
+     |> assign(:speakers, speakers)
+     |> assign(
+       :selected_index,
+       Enum.find_index(speakers, &(&1.id == params["speaker_id"])) || 0
+     )}
   end
 
   defp fetch_date(params, [first_day | _] = days) do
@@ -39,14 +39,5 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
     else
       _ -> first_day
     end
-  end
-
-  defp selected_index(entries, params) do
-    speaker_id = Map.get(params, "speaker_id")
-    activity_id = Map.get(params, "activity_id")
-
-    Enum.find_index(entries, fn %{speaker: s, activity: a} ->
-      s.id == speaker_id and (is_nil(activity_id) or a.id == activity_id)
-    end) || 0
   end
 end

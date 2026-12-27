@@ -1,9 +1,9 @@
-<div class="overflow-x-clip px-10 pt-6 pb-20 md:px-15">
+<div class="relative overflow-x-clip px-6.5 pt-6 pb-20 md:pb-35 md:px-15">
   <div class="relative z-20 animate-slide-in text-white">
     <h1 class="font-pixel text-4xl leading-tight md:text-5xl">
       {gettext("Speakers")}
     </h1>
-    <p class="mt-5 font-geist text-base font-light leading-normal">
+    <p class="mt-5 font-geist text-base font-light">
       {gettext(
         "Meet our star-studded cast of speakers for all our talks, workshops and panel discussions."
       )}
@@ -11,10 +11,9 @@
   </div>
 
   <.speakers
-    class="mt-10 md:mt-12"
     days={@days}
     date={@date}
-    entries={@entries}
+    speakers={@speakers}
     selected_index={@selected_index}
     schedule_enabled?={@schedule_enabled?}
   />

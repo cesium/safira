@@ -10,8 +10,8 @@ defmodule SafiraWeb.Landing.Components.Speaker do
 
   def speaker(assigns) do
     ~H"""
-    <a
-      href={speaker_link(@speaker)}
+    <.link
+      navigate={speaker_link(@speaker)}
       class="text-white grayscale filter transition-all hover:text-accent hover:filter-none"
     >
       <img
@@ -24,7 +24,7 @@ defmodule SafiraWeb.Landing.Components.Speaker do
       <p class="text-md font-pixel uppercase">{@speaker.name}</p>
       <p class="text-md max-w-[210px] font-mono">{@speaker.title}</p>
       <p class="text-md max-w-[210px] font-mono">{@speaker.company}</p>
-    </a>
+    </.link>
     """
   end
 
@@ -42,10 +42,10 @@ defmodule SafiraWeb.Landing.Components.Speaker do
   defp speaker_link(speaker) do
     case Enum.at(speaker.activities, 0) do
       nil ->
-        "/speakers"
+        ~p"/speakers"
 
       activity ->
-        "/speakers?date=#{activity.date}&speaker_id=#{speaker.id}&activity_id=#{activity.id}"
+        ~p"/speakers?date=#{Date.to_iso8601(activity.date)}&speaker_id=#{speaker.id}"
     end
   end
 end

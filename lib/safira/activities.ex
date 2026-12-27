@@ -329,19 +329,18 @@ defmodule Safira.Activities do
   end
 
   @doc """
-  Returns the list of daily speakers with their activities.
+  Returns the list of daily speakers, each with their activities of that day.
 
   ## Examples
     iex> list_daily_speakers(~D[2022-01-01])
-      [%{speaker: %Speaker{}, activity: %Activity{}}, ...]
+      [%Speaker{activities: [%Activity{}, ...]}, ...]
   """
   def list_daily_speakers(day) do
-    Activity
-    |> where([a], a.date == ^day)
-    |> join(:inner, [a], s in assoc(a, :speakers))
-    |> order_by([a, s], [a.time_start, a.id, s.name])
-    |> preload(:category)
-    |> select([a, s], %{speaker: s, activity: a})
+    Speaker
+    |> join(:inner, [s], a in assoc(s, :activities))
+    |> where([s, a], a.date == ^day)
+    |> order_by([s, a], [a.time_start, a.id, s.name])
+    |> preload([s, a], activities: {a, :category})
     |> Repo.all()
   end
 

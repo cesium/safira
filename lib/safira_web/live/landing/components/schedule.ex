@@ -151,7 +151,9 @@ defmodule SafiraWeb.Landing.Components.Schedule do
               </span>
             <% end %>
             <.link
-              navigate={"/speakers?date=#{@activity.date}&speaker_id=#{speaker.id}&activity_id=#{@activity.id}"}
+              navigate={
+                ~p"/speakers?date=#{Date.to_iso8601(@activity.date)}&speaker_id=#{speaker.id}"
+              }
               class="my-[0.4em] hover:underline"
             >
               {speaker.name}

@@ -7,21 +7,26 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
   import SafiraWeb.Components.Button
 
   attr :speaker, :map, required: true
-  attr :activity, :map, required: true
   attr :schedule_enabled?, :boolean, default: false
-  attr :class, :any, default: nil
 
   def speaker_details(assigns) do
-    assigns = assign(assigns, :id, "speaker-details-#{assigns.speaker.id}-#{assigns.activity.id}")
+    [activity | more] = assigns.speaker.activities
+
+    assigns =
+      assign(assigns,
+        id: "speaker-details-#{assigns.speaker.id}",
+        activity: activity,
+        more_count: length(more)
+      )
 
     ~H"""
-    <div id={@id} class={["group flex flex-col gap-6 text-white xl:gap-5", @class]}>
+    <div id={@id} class="group mt-6 flex flex-col gap-4 text-white xl:gap-5">
       <.row>
         <:speaker><.speaker_info speaker={@speaker} /></:speaker>
-        <:activity><.activity_info activity={@activity} /></:activity>
+        <:activity><.activity_info activity={@activity} more_count={@more_count} /></:activity>
         <:action :if={@schedule_enabled?}>
           <.action_button
-            navigate={~p"/schedule?#{[date: Date.to_iso8601(@activity.date)]}" <> "##{@activity.id}"}
+            navigate={~p"/schedule?date=#{Date.to_iso8601(@activity.date)}" <> "##{@activity.id}"}
             variant="softer"
             title={gettext("Go to Schedule")}
             icon="hero-arrow-right"
@@ -50,10 +55,10 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   defp row(assigns) do
     ~H"""
-    <div class="flex flex-col gap-4 xl:flex-row xl:gap-5">
-      <div class="min-w-0 xl:flex-1">{render_slot(@speaker)}</div>
+    <div class="contents xl:flex xl:gap-5">
+      <div class="order-first min-w-0 xl:flex-1">{render_slot(@speaker)}</div>
       <div class={[
-        "min-w-0 xl:min-h-20 xl:w-100",
+        "min-w-0 xl:w-100",
         @activity != [] && "border-l-2 border-white/20 pl-5"
       ]}>
         {render_slot(@activity)}
@@ -69,11 +74,14 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     ~H"""
     <h2 class="font-pixel text-3xl leading-snug">{@speaker.name}</h2>
     <p class="mt-2.5 font-pixel-grid text-lg leading-snug">{@speaker.title}</p>
-    <p class="font-pixel-grid text-lg leading-snug">{@speaker.company}</p>
+    <p class="font-pixel-grid text-lg leading-snug">
+      <span class="text-white/50">@</span> {@speaker.company}
+    </p>
     """
   end
 
   attr :activity, :map, required: true
+  attr :more_count, :integer, required: true
 
   defp activity_info(assigns) do
     ~H"""
@@ -87,6 +95,13 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
     <p class="truncate font-pixel text-lg leading-snug" title={@activity.title}>
       {@activity.title}
     </p>
+    <p :if={@more_count > 0} class="mt-1 font-geist text-sm font-light text-light-muted">
+      {ngettext(
+        "+%{count} more activity on this day",
+        "+%{count} more activities on this day",
+        @more_count
+      )}
+    </p>
     """
   end
 
@@ -94,7 +109,13 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   defp socials(assigns) do
     ~H"""
-    <div class="flex flex-wrap gap-1.5">
+    <div class="flex flex-wrap gap-1.5 max-xl:mb-2">
+      <.social
+        :if={@socials.website}
+        icon="fa-globe-solid"
+        title={gettext("Website")}
+        href={@socials.website}
+      />
       <.social
         :if={@socials.linkedin}
         icon="fa-brand-linkedin"
@@ -113,12 +134,6 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
         title={gettext("X (formerly Twitter)")}
         href={"https://x.com/#{@socials.x}"}
       />
-      <.social
-        :if={@socials.website}
-        icon="fa-globe-solid"
-        title={gettext("Website")}
-        href={@socials.website}
-      />
     </div>
     """
   end
@@ -133,12 +148,10 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
       href={@href}
       target="_blank"
       rel="noopener noreferrer"
-      variant="standard"
       title={@title}
       icon={@icon}
       icon_pos="top"
       class="m-0! gap-1! px-3! py-1.5!"
-      title_class="text-base font-normal"
     />
     """
   end
@@ -147,8 +160,8 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.SpeakerDetails do
 
   defp biography(assigns) do
     ~H"""
-    <div class="relative h-20 overflow-hidden group-data-expanded:h-auto">
-      <p class="whitespace-pre-line font-geist text-base leading-snug">{@text}</p>
+    <div class="relative font-geist text-base leading-snug">
+      <p class="line-clamp-3 whitespace-pre-line group-data-expanded:line-clamp-none">{@text}</p>
       <div class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 to-black group-data-expanded:hidden" />
     </div>
     """

@@ -9,29 +9,26 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.Speakers do
 
   attr :days, :list, required: true
   attr :date, Date, required: true
-  attr :entries, :list, required: true, doc: "list of `%{speaker: _, activity: _}`"
+  attr :speakers, :list, required: true
   attr :selected_index, :integer, required: true
   attr :schedule_enabled?, :boolean, default: false
-  attr :class, :any, default: nil
 
   def speakers(assigns) do
-    assigns = assign(assigns, :selected, Enum.at(assigns.entries, assigns.selected_index))
+    assigns = assign(assigns, :selected, Enum.at(assigns.speakers, assigns.selected_index))
 
     ~H"""
-    <div class={["flex flex-col gap-6 md:flex-row md:gap-10", @class]}>
+    <div class="mt-10 flex flex-col gap-6 md:mt-12 md:flex-row md:gap-0">
       <.day_selector
         days={@days}
         selected={@date}
-        class="relative z-10 shrink-0 md:w-20"
+        patch={&~p"/speakers?date=#{Date.to_iso8601(&1)}"}
       />
 
       <div class="min-w-0 flex-1">
         <%= if @selected do %>
-          <.carousel date={@date} entries={@entries} selected_index={@selected_index} />
+          <.carousel date={@date} speakers={@speakers} selected_index={@selected_index} />
           <.speaker_details
-            class="mt-6"
-            speaker={@selected.speaker}
-            activity={@selected.activity}
+            speaker={@selected}
             schedule_enabled?={@schedule_enabled?}
           />
         <% else %>
