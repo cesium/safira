@@ -6,8 +6,21 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.Index do
 
   alias Safira.Activities
   alias Safira.Activities.{Activity, ActivityCategory, Enrolment, Speaker}
+  alias SafiraWeb.StaffRoles
 
-  on_mount {SafiraWeb.StaffRoles, index: %{"schedule" => ["show"]}}
+  on_mount {SafiraWeb.StaffRoles,
+            index: %{"schedule" => ["show"]},
+            edit_schedule: %{"schedule" => ["edit"]},
+            new: %{"schedule" => ["edit"]},
+            edit: %{"schedule" => ["edit"]},
+            enrolments: %{"enrolments" => ["show"]},
+            enrolments_new: %{"enrolments" => ["edit"]},
+            speakers: %{"schedule" => ["edit"]},
+            speakers_new: %{"schedule" => ["edit"]},
+            speakers_edit: %{"schedule" => ["edit"]},
+            categories: %{"schedule" => ["edit"]},
+            categories_new: %{"schedule" => ["edit"]},
+            categories_edit: %{"schedule" => ["edit"]}}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -123,11 +136,16 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    activity = Activities.get_activity!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"schedule" => ["edit"]}) do
+      activity = Activities.get_activity!(id)
 
-    {:ok, _} = Activities.delete_activity(activity)
+      {:ok, _} = Activities.delete_activity(activity)
 
-    {:noreply, stream_delete(socket, :activities, activity)}
+      {:noreply, stream_delete(socket, :activities, activity)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 
   defp formatted_activity_times(activity) do

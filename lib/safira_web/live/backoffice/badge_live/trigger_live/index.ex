@@ -2,6 +2,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.TriggerLive.Index do
   use SafiraWeb, :live_component
 
   alias Safira.Contest
+  alias SafiraWeb.StaffRoles
 
   @impl true
   def render(assigns) do
@@ -69,14 +70,19 @@ defmodule SafiraWeb.Backoffice.BadgeLive.TriggerLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    trigger = Contest.get_badge_trigger!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"badges" => ["edit"]}) do
+      trigger = Contest.get_badge_trigger!(id)
 
-    case Contest.delete_badge_trigger(trigger) do
-      {:ok, _} ->
-        {:noreply, stream_delete(socket, :triggers, trigger)}
+      case Contest.delete_badge_trigger(trigger) do
+        {:ok, _} ->
+          {:noreply, stream_delete(socket, :triggers, trigger)}
 
-      {:error, _reason} ->
-        {:noreply, socket}
+        {:error, _reason} ->
+          {:noreply, socket}
+      end
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
   end
 

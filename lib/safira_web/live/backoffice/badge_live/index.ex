@@ -5,6 +5,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.Index do
 
   alias Safira.Contest
   alias Safira.Contest.{Badge, BadgeCategory, BadgeCondition, BadgeTrigger}
+  alias SafiraWeb.StaffRoles
 
   on_mount {SafiraWeb.StaffRoles,
             index: %{"badges" => ["show"]},
@@ -17,9 +18,10 @@ defmodule SafiraWeb.Backoffice.BadgeLive.Index do
             triggers: %{"badges" => ["edit"]},
             triggers_new: %{"badges" => ["edit"]},
             triggers_edit: %{"badges" => ["edit"]},
-            new: %{"products" => ["edit"]},
-            edit: %{"products" => ["edit"]},
-            import: %{"badges" => ["edit"]}}
+            new: %{"badges" => ["edit"]},
+            edit: %{"badges" => ["edit"]},
+            import: %{"badges" => ["edit"]},
+            redeem: %{"badges" => ["revoke"]}}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -142,9 +144,14 @@ defmodule SafiraWeb.Backoffice.BadgeLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    badge = Contest.get_badge!(id)
-    {:ok, _} = Contest.delete_badge(badge)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"badges" => ["delete"]}) do
+      badge = Contest.get_badge!(id)
+      {:ok, _} = Contest.delete_badge(badge)
 
-    {:noreply, stream_delete(socket, :badges, badge)}
+      {:noreply, stream_delete(socket, :badges, badge)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

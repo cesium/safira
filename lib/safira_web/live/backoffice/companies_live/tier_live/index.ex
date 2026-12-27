@@ -2,6 +2,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.TierLive.Index do
   use SafiraWeb, :live_component
 
   alias Safira.Companies
+  alias SafiraWeb.StaffRoles
   import SafiraWeb.Components.EnsurePermissions
 
   @impl true
@@ -76,10 +77,15 @@ defmodule SafiraWeb.Backoffice.CompanyLive.TierLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    tier = Companies.get_tier!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"companies" => ["edit"]}) do
+      tier = Companies.get_tier!(id)
 
-    {:ok, _} = Companies.delete_tier(tier)
+      {:ok, _} = Companies.delete_tier(tier)
 
-    {:noreply, stream_delete(socket, :tiers, tier)}
+      {:noreply, stream_delete(socket, :tiers, tier)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

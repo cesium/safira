@@ -6,6 +6,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.WheelDrops.FormComponent do
   alias Safira.Contest
   alias Safira.Minigames
   alias Safira.Minigames.WheelDrop
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Forms
 
@@ -180,18 +181,23 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.WheelDrops.FormComponent do
 
   @impl true
   def handle_event("delete-drop", %{"id" => id}, socket) do
-    drops = socket.assigns.drops
-    # Find the drop to delete in the drops list
-    drop = Enum.find(drops, fn {drop_id, _, _, _} -> drop_id == id end) |> elem(2)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"minigames" => ["edit"]}) do
+      drops = socket.assigns.drops
+      # Find the drop to delete in the drops list
+      drop = Enum.find(drops, fn {drop_id, _, _, _} -> drop_id == id end) |> elem(2)
 
-    # If the drop has an id, delete it from the database
-    if drop.id != nil do
-      Minigames.delete_wheel_drop(drop)
+      # If the drop has an id, delete it from the database
+      if drop.id != nil do
+        Minigames.delete_wheel_drop(drop)
+      end
+
+      # Remove the drop from the list
+      {:noreply,
+       socket |> assign(drops: Enum.reject(drops, fn {drop_id, _, _, _} -> drop_id == id end))}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
-
-    # Remove the drop from the list
-    {:noreply,
-     socket |> assign(drops: Enum.reject(drops, fn {drop_id, _, _, _} -> drop_id == id end))}
   end
 
   @impl true

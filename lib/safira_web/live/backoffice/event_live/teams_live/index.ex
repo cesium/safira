@@ -2,6 +2,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.Index do
   use SafiraWeb, :live_component
 
   alias Safira.Teams
+  alias SafiraWeb.StaffRoles
 
   @impl true
   def render(assigns) do
@@ -74,17 +75,22 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    team = Teams.get_team!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"event" => ["edit"]}) do
+      team = Teams.get_team!(id)
 
-    case Teams.delete_team(team) do
-      {:ok, _} ->
-        {:noreply,
-         socket
-         |> put_flash(:success, "Team deleted successfully")
-         |> stream_delete(:teams, team)}
+      case Teams.delete_team(team) do
+        {:ok, _} ->
+          {:noreply,
+           socket
+           |> put_flash(:success, "Team deleted successfully")
+           |> stream_delete(:teams, team)}
 
-      {:error, _reason} ->
-        {:noreply, socket |> put_flash(:error, "Failed to delete team")}
+        {:error, _reason} ->
+          {:noreply, socket |> put_flash(:error, "Failed to delete team")}
+      end
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
   end
 end

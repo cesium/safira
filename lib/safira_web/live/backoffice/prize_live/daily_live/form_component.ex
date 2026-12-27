@@ -5,6 +5,7 @@ defmodule SafiraWeb.PrizeLive.Daily.FormComponent do
   alias Safira.Contest
   alias Safira.Contest.DailyPrize
   alias Safira.Minigames
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Forms
 
@@ -103,19 +104,24 @@ defmodule SafiraWeb.PrizeLive.Daily.FormComponent do
 
   @impl true
   def handle_event("delete-prize", %{"id" => id}, socket) do
-    daily_prizes = socket.assigns.daily_prizes
-    # Find the daily prize to delete in the daily prizes list
-    daily_prize = Enum.find(daily_prizes, fn {dp_id, _, _} -> dp_id == id end) |> elem(1)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"minigames" => ["edit"]}) do
+      daily_prizes = socket.assigns.daily_prizes
+      # Find the daily prize to delete in the daily prizes list
+      daily_prize = Enum.find(daily_prizes, fn {dp_id, _, _} -> dp_id == id end) |> elem(1)
 
-    # If the daily prize has an id, delete it from the database
-    if daily_prize.id != nil do
-      Contest.delete_daily_prize(daily_prize)
+      # If the daily prize has an id, delete it from the database
+      if daily_prize.id != nil do
+        Contest.delete_daily_prize(daily_prize)
+      end
+
+      # Remove the daily prize from the list
+      {:noreply,
+       socket
+       |> assign(daily_prizes: Enum.reject(daily_prizes, fn {dp_id, _, _} -> dp_id == id end))}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
-
-    # Remove the daily prize from the list
-    {:noreply,
-     socket
-     |> assign(daily_prizes: Enum.reject(daily_prizes, fn {dp_id, _, _} -> dp_id == id end))}
   end
 
   @impl true

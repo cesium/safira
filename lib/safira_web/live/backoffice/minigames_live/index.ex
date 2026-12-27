@@ -8,6 +8,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.Index do
             edit_wheel: %{"minigames" => ["edit"]},
             edit_slots: %{"minigames" => ["edit"]},
             edit_slots_reel_icons_icons: %{"minigames" => ["edit"]},
+            edit_slots_reel_icons_position: %{"minigames" => ["edit"]},
             edit_slots_paytable: %{"minigames" => ["edit"]},
             edit_slots_payline: %{"minigames" => ["edit"]},
             edit_coin_flip: %{"minigames" => ["edit"]},

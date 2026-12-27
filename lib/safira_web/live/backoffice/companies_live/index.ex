@@ -5,8 +5,15 @@ defmodule SafiraWeb.Backoffice.CompanyLive.Index do
 
   alias Safira.{Companies, Contest}
   alias Safira.Companies.{Company, Tier}
+  alias SafiraWeb.StaffRoles
 
-  on_mount {SafiraWeb.StaffRoles, index: %{"companies" => ["edit"]}}
+  on_mount {SafiraWeb.StaffRoles,
+            index: %{"companies" => ["edit"]},
+            new: %{"companies" => ["edit"]},
+            edit: %{"companies" => ["edit"]},
+            tiers: %{"companies" => ["edit"]},
+            tiers_new: %{"companies" => ["edit"]},
+            tiers_edit: %{"companies" => ["edit"]}}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -70,10 +77,15 @@ defmodule SafiraWeb.Backoffice.CompanyLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    company = Companies.get_company!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"companies" => ["edit"]}) do
+      company = Companies.get_company!(id)
 
-    {:ok, _} = Companies.delete_company(company)
+      {:ok, _} = Companies.delete_company(company)
 
-    {:noreply, stream_delete(socket, :companies, company)}
+      {:noreply, stream_delete(socket, :companies, company)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

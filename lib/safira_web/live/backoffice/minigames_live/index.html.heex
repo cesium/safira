@@ -93,6 +93,7 @@
   <.live_component
     id="wheel-configurator"
     module={SafiraWeb.Backoffice.MinigamesLive.WheelDrops.FormComponent}
+    current_user={@current_user}
     patch={~p"/dashboard/minigames/wheel/"}
   />
 </.modal>
@@ -190,6 +191,7 @@
   <.live_component
     id="scratch-card-configurator"
     module={SafiraWeb.Backoffice.MinigamesLive.ScratchCardDrops.FormComponent}
+    current_user={@current_user}
     patch={~p"/dashboard/minigames/scratch_card/"}
   />
 </.modal>
@@ -203,6 +205,7 @@
   <.live_component
     id="scratch-card-configurator"
     module={SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.FormComponent}
+    current_user={@current_user}
     patch={~p"/dashboard/minigames/scratch_card/"}
   />
 </.modal>

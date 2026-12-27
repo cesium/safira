@@ -4,6 +4,14 @@ defmodule SafiraWeb.Backoffice.SpotlightLive.Index do
   alias Safira.Companies
   alias Safira.Spotlights
 
+  on_mount {SafiraWeb.StaffRoles,
+            index: %{"spotlights" => ["edit"]},
+            new: %{"spotlights" => ["edit"]},
+            confirm: %{"spotlights" => ["edit"]},
+            config: %{"spotlights" => ["edit"]},
+            tiers: %{"spotlights" => ["edit"]},
+            tiers_edit: %{"spotlights" => ["edit"]}}
+
   @impl true
   def mount(_params, _session, socket) do
     case Spotlights.get_current_spotlight() do

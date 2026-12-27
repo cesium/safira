@@ -40,7 +40,7 @@
         </.ensure_permissions>
       </:action>
       <:action :let={{id, prize}}>
-        <.ensure_permissions user={@current_user} permissions={%{"minigames" => ["delete"]}}>
+        <.ensure_permissions user={@current_user} permissions={%{"minigames" => ["edit"]}}>
           <.link
             phx-click={JS.push("delete", value: %{id: prize.id}) |> hide("##{id}")}
             data-confirm="Are you sure?"
@@ -79,6 +79,7 @@
     module={SafiraWeb.PrizeLive.Daily.FormComponent}
     id={:daily_new}
     title={@page_title}
+    current_user={@current_user}
     action={@live_action}
     prize={@prize}
     patch={~p"/dashboard/minigames/prizes"}
