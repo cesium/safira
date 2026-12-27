@@ -90,7 +90,7 @@ defmodule SafiraWeb.Backoffice.EventLive.FormComponent do
            Event.change_feature_flags(flags) do
       {:noreply,
        socket
-       |> put_flash(:info, "Event settings updated successfully")
+       |> put_flash(:success, "Event settings updated successfully")
        |> push_navigate(to: socket.assigns.navigate)}
     else
       {:error, _reason} ->

@@ -3,12 +3,14 @@ defmodule Safira.Repo.Seeds.Teams do
   alias Safira.Teams.Team
 
   @teams [
-    {"Main Organization", ["Alice", "Bob"]},
-    {"Tech", ["Dave", "Eve", "Frank", "Grace", "Heidi"]},
-    {"Marketing", ["Ivan", "Judy", "Mallory", "Niaj", "Olivia"]},
-    {"Program", ["Peggy", "Sybil", "Trent", "Victor", "Walter"]},
-    {"Sponsorships", ["Xander", "Yvonne", "Zara", "Aaron", "Betty"]},
-    {"Logistics", ["Carol"]}
+    {"Organization", ["Alice Johnson", "Daniel Smith", "Sofia Martin"]},
+    {"Technology", ["Lucas Brown", "Mia Davis", "Noah Wilson", "Emma Taylor", "Leo Anderson"]},
+    {"Design", ["Olivia Thomas", "Ethan Moore", "Isla Jackson", "James White"]},
+    {"Communication", ["Amelia Harris", "Benjamin Clark"]},
+    {"Program", ["Charlotte Lewis", "Henry Walker", "Grace Hall"]},
+    {"Sponsorships", ["Jack Young", "Ella Allen", "William King", "Chloe Wright"]},
+    {"Entertainment", ["Oliver Scott", "Lily Green", "Samuel Baker"]},
+    {"Logistics", ["Emily Adams", "Alexander Nelson"]}
   ]
 
   def run do
@@ -17,7 +19,7 @@ defmodule Safira.Repo.Seeds.Teams do
         seed_teams()
 
       _ ->
-        Mix.shell().error("Found teams, aborting seeding teams.")
+        Mix.shell().info("Found teams, skipping seeding teams.")
     end
   end
 
@@ -29,8 +31,7 @@ defmodule Safira.Repo.Seeds.Teams do
   defp insert_team_with_members({{name, members}, id}) do
     team_seed = %{
       name: name,
-      priority: id,
-      id: id
+      priority: id
     }
 
     case Teams.create_team(team_seed) do

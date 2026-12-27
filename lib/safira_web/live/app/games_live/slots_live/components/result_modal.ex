@@ -13,8 +13,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.ResultModal do
   attr :wrapper_class, :string, default: ""
 
   attr :content_class, :string,
-    default:
-      "bg-primary w-full max-w-lg mx-auto rounded-2xl border border-light/10 ring-white p-8 pt-9"
+    default: "bg-primary w-full max-w-lg mx-auto border border-light/10 ring-white p-8 pt-9"
 
   attr :container_class, :string, default: "flex min-h-full items-center justify-center"
 
@@ -32,11 +31,11 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Components.ResultModal do
     >
       <div class="flex flex-col items-center gap-6">
         <span class="text-center space-y-2">
-          <h2 class="uppercase text-3xl font-bold">{result_title(@multiplier)}</h2>
+          <h2 class="font-pixel uppercase text-3xl font-bold">{result_title(@multiplier)}</h2>
           <p class="text-lg text-light/50">{result_description(@multiplier, @winnings)}</p>
         </span>
 
-        <div class="flex flex-col items-center gap-3 mt-2 w-full bg-dark-muted/10 p-4 rounded-xl border border-light/5">
+        <div class="flex flex-col items-center gap-3 mt-2 w-full bg-dark-muted/10 p-4 border border-light/5">
           <p class="uppercase text-xs tracking-wide text-light/50">{gettext("Result")}</p>
           <p class="font-bold text-2xl text-center text-light">
             {gettext("%{winnings} tokens", winnings: @winnings)}

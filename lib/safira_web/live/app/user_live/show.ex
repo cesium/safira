@@ -62,4 +62,31 @@ defmodule SafiraWeb.App.UserLive.Show do
      |> assign(attendee_tokens: socket.assigns.attendee_tokens + redeem.badge.tokens)
      |> assign(attendee_entries: socket.assigns.attendee_entries + redeem.badge.entries)}
   end
+
+  attr :title, :string, required: true
+  attr :subtitle, :string, required: true
+  attr :rest, :global, include: ~w(navigate href)
+  slot :icon, required: true
+
+  defp profile_link(assigns) do
+    ~H"""
+    <.link
+      class="flex items-center transition-all duration-300 hover:bg-light/4 hover:border-light/10 cursor-pointer group w-full justify-between gap-2 p-4 bg-light/2 border border-light/5"
+      {@rest}
+    >
+      <div class="flex gap-2">
+        {render_slot(@icon)}
+        <span>
+          <p class="font-semibold">{@title}</p>
+          <p class="uppercase text-light/50 tracking-wider text-xs font-normal">{@subtitle}</p>
+        </span>
+      </div>
+
+      <.icon
+        name="fa-chevron-right-solid"
+        class="size-4 text-light/50 -translate-x-1 group-hover:translate-x-0 duration-300 transition-transform"
+      />
+    </.link>
+    """
+  end
 end

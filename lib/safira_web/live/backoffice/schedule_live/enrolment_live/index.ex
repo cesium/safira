@@ -46,7 +46,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
                   src={
                     Uploaders.UserPicture.url({attendee.picture, attendee}, :original, signed: true)
                   }
-                  handle={attendee.name}
+                  name={attendee.name}
                 />
                 <div class="self-center">
                   <p class="text-base font-semibold">{attendee.name}</p>
@@ -121,7 +121,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Enrolments changed successfully")
+       |> put_flash(:success, "Enrolments changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}

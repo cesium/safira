@@ -33,7 +33,7 @@ defmodule SafiraWeb.Landing.Components.Speaker do
   """
   def speaker_picture_url(%Speaker{} = speaker) do
     if speaker.picture do
-      Uploaders.Speaker.url({speaker.picture, speaker}, :original, signed: true)
+      Uploaders.Speaker.url({speaker.picture, speaker}, :original)
     else
       "https://github.com/identicons/#{speaker.name |> String.slice(0..2)}.png"
     end

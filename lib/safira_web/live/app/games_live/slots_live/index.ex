@@ -15,7 +15,7 @@ defmodule SafiraWeb.App.GamesLive.SlotsLive.Index do
 
     {:ok,
      socket
-     |> assign(:current_page, :slots)
+     |> assign(:current_page, :games)
      |> assign(:in_spin?, false)
      |> assign(:attendee_tokens, socket.assigns.current_user.attendee.tokens)
      |> assign(:result, nil)

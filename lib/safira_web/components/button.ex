@@ -10,6 +10,7 @@ defmodule SafiraWeb.Components.Button do
   attr :subtitle, :string, default: ""
   attr :subtitle_icon, :string, default: ""
   attr :icon, :string, default: ""
+  attr :icon_class, :string, default: nil
   attr :icon_pos, :string, values: ["left", "right", "top", "bottom"], default: "left"
   attr :class, :string, default: ""
   attr :title_class, :string, default: ""
@@ -28,14 +29,14 @@ defmodule SafiraWeb.Components.Button do
     ~H"""
     <.button_element
       class={[
-        "m-auto flex items-center justify-center gap-2 px-4.5 py-3.75 select-none cursor-pointer transition-colors duration-300 ease-in-out font-pixel text-xl font-semibold text-white disabled:cursor-not-allowed disabled:opacity-30",
+        "m-auto flex items-center justify-center gap-2 px-4.5 py-3 select-none cursor-pointer transition-colors duration-300 ease-in-out font-pixel text-base text-white disabled:cursor-not-allowed disabled:opacity-30",
         icon_position_class(@icon_pos),
         variant_class(@variant),
         @class
       ]}
       rest={@rest}
     >
-      <.icon :if={@icon != ""} name={@icon} />
+      <.icon :if={@icon != ""} name={@icon} class={@icon_class} />
       <div class="flex flex-col items-center">
         <p class={@title_class}>{@title}</p>
         <div
@@ -43,7 +44,7 @@ defmodule SafiraWeb.Components.Button do
           class="inline-flex items-center justify-center gap-2"
         >
           <.icon :if={@subtitle_icon != ""} name={"fa-" <> @subtitle_icon} class="size-3" />
-          <p class={["text-base font-light", @subtitle_class]}>{@subtitle}</p>
+          <p class={["text-xs font-light", @subtitle_class]}>{@subtitle}</p>
         </div>
       </div>
     </.button_element>

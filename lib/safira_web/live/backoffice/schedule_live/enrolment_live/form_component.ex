@@ -83,7 +83,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.FormComponent do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Enrolled successfully")
+         |> put_flash(:success, "Enrolled successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, _, _, _} ->

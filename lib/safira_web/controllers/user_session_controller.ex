@@ -1,7 +1,7 @@
 defmodule SafiraWeb.UserSessionController do
   use SafiraWeb, :controller
 
-  alias Safira.Accounts
+  alias Safira.{Accounts, Event}
   alias SafiraWeb.UserAuth
 
   def new(conn, %{"user" => user_params}) do
@@ -51,16 +51,24 @@ defmodule SafiraWeb.UserSessionController do
     action_id = Map.get(params, "action_id")
     return_to = Map.get(params, "return_to")
 
-    if user = Accounts.get_user_by_email_and_password(email, password) do
-      conn
-      |> process_action(action, action_id, user, return_to, info)
-      |> UserAuth.log_in_user(user, user_params)
-    else
-      # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
-      conn
-      |> put_flash(:error, "Invalid email or password")
-      |> put_flash(:email, String.slice(email, 0, 160))
-      |> redirect(to: conn.request_path)
+    user = Accounts.get_user_by_email_and_password(email, password)
+
+    cond do
+      is_nil(user) ->
+        conn
+        |> put_flash(:error, "Invalid email or password")
+        |> put_flash(:email, String.slice(email, 0, 160))
+        |> redirect(to: conn.request_path)
+
+      user.type != :staff and not Event.login_enabled?() ->
+        conn
+        |> put_flash(:error, "Login is currently disabled")
+        |> redirect(to: conn.request_path)
+
+      true ->
+        conn
+        |> process_action(action, action_id, user, return_to, info)
+        |> UserAuth.log_in_user(user, user_params)
     end
   end
 
@@ -74,7 +82,7 @@ defmodule SafiraWeb.UserSessionController do
 
     case Safira.Activities.enrol(attendee.id, id) do
       {:ok, _} ->
-        put_flash(conn, :info, "Successfully enrolled")
+        put_flash(conn, :success, "Successfully enrolled")
         |> put_session(:user_return_to, return_to)
 
       {:error, _, _, _} ->
@@ -85,5 +93,5 @@ defmodule SafiraWeb.UserSessionController do
   defp process_action(conn, _action, _id, _user, _return_to, nil), do: conn
 
   defp process_action(conn, _action, _id, _user, _return_to, info),
-    do: put_flash(conn, :info, info)
+    do: put_flash(conn, :success, info)
 end

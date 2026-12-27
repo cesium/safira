@@ -19,7 +19,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
             <.table_search
               id="attendees-table-name-search"
               params={@params}
-              field={:name}
+              field={:attendee_name}
               path={~p"/dashboard/badges/#{@badge.id}/redeems"}
               placeholder={gettext("Search for attendees")}
             />
@@ -36,7 +36,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
                     signed: true
                   )
                 }
-                handle={redeem.attendee.user.handle}
+                name={redeem.attendee.user.name}
               />
               <div class="self-center">
                 <p class="text-base font-semibold">{redeem.attendee.user.name}</p>

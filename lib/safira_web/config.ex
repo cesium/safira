@@ -3,6 +3,8 @@ defmodule SafiraWeb.Config do
   Web configuration for the app.
   """
 
+  use SafiraWeb, :verified_routes
+
   alias Safira.Event
 
   def landing_pages do
@@ -35,7 +37,7 @@ defmodule SafiraWeb.Config do
       },
       %{
         key: :faqs,
-        title: "FAQs",
+        title: "Info & Help",
         url: "/faqs",
         feature_flag: "faqs_enabled"
       },
@@ -55,42 +57,42 @@ defmodule SafiraWeb.Config do
         %{
           key: :home,
           title: "Home",
-          image: "/images/icons/home.svg",
+          image: ~p"/images/icons/home.svg",
           url: "/app/",
           enabled: true
         },
         %{
           key: :badges,
           title: "Badgedex",
-          image: "/images/icons/badgedex.svg",
+          image: ~p"/images/icons/badgedex.svg",
           url: "/app/badges",
           enabled: true
         },
         %{
           key: :games,
           title: "Minigames",
-          image: "/images/icons/games.svg",
+          image: ~p"/images/icons/games.svg",
           url: "/app/games",
           enabled: attendee_eligible?
         },
         %{
           key: :leaderboard,
           title: "Leaderboard",
-          image: "/images/icons/leaderboard.svg",
+          image: ~p"/images/icons/leaderboard.svg",
           url: "/app/leaderboard",
           enabled: true
         },
         %{
           key: :store,
           title: "Store",
-          image: "/images/icons/store.svg",
+          image: ~p"/images/icons/store.svg",
           url: "/app/store",
           enabled: true
         },
         %{
           key: :vault,
           title: "Vault",
-          image: "/images/icons/vault.svg",
+          image: ~p"/images/icons/vault.svg",
           url: "/app/vault",
           enabled: true
         }
