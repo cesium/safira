@@ -10,11 +10,11 @@ defmodule SafiraWeb.Landing.Components.Footer do
   def footer(assigns) do
     ~H"""
     <.overlay fade={:out}>
-      <footer class="relative flex min-h-95 flex-col justify-start px-10 md:px-15">
-        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 py-10 ">
+      <footer class="relative flex min-h-95 flex-col justify-start px-6.5 md:px-15">
+        <div class="grid grid-cols-2 lg:flex lg:justify-between lg:items-start lg:pr-28 gap-16 pt-10 pb-38 lg:pb-10">
           <div class="flex col-span-2 lg:col-span-1 justify-center select-none items-start gap-4">
             <img
-              src="/images/sei-logo.svg"
+              src={~p"/images/sei-logo.svg"}
               width={100}
               height={100}
               alt="SEI Logo"
@@ -107,7 +107,7 @@ defmodule SafiraWeb.Landing.Components.Footer do
           %{
             title: "App",
             url: ~p"/app",
-            enabled: Event.get_feature_flag("login_enabled")
+            enabled: Event.login_enabled?()
           },
           %{
             title: "Report a Problem",

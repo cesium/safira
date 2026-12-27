@@ -72,7 +72,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
       <div class={["mb-3.75", !@sponsor.logo && "max-md:hidden"]}>
         <img
           :if={@sponsor.logo}
-          src={Uploaders.Company.url({@sponsor.logo, @sponsor}, :original, signed: true)}
+          src={Uploaders.Company.url({@sponsor.logo, @sponsor}, :original)}
           alt={@sponsor.name}
           class={["object-contain object-bottom-left", logo_class(tier_kind(@tier))]}
         />

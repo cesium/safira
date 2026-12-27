@@ -23,6 +23,7 @@ erl_crash.dump
 /tmp/
 
 priv/uploads/
+priv/public/uploads/
 
 # Ignore package tarball (built via "mix hex.build").
 safira-*.tar

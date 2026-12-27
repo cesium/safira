@@ -85,7 +85,7 @@ defmodule SafiraWeb.Backoffice.StaffLive.FormComponent do
       {:ok, _staff} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Staff created successfully")
+         |> put_flash(:success, "Staff created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, _, %Ecto.Changeset{} = changeset, _} ->
@@ -101,7 +101,7 @@ defmodule SafiraWeb.Backoffice.StaffLive.FormComponent do
       {:ok, _staff} ->
         {:noreply,
          socket
-         |> put_flash(:info, gettext("Staff updated successfully."))
+         |> put_flash(:success, gettext("Staff updated successfully."))
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

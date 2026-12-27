@@ -27,7 +27,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Index do
 
       {:ok,
        socket
-       |> assign(:current_page, :wheel)
+       |> assign(:current_page, :games)
        |> assign(:in_spin?, false)
        |> assign(:attendee_tokens, socket.assigns.current_user.attendee.tokens)
        |> assign(:wheel_price, Minigames.get_wheel_price())

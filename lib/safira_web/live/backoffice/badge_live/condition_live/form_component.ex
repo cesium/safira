@@ -8,7 +8,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.ConditionLive.FormComponent do
   def render(assigns) do
     ~H"""
     <div>
-      <.flash_group flash={@flash} />
+      <.flash_group flash={@flash} variant={:backoffice} />
       <.page
         title={@title}
         subtitle={
@@ -139,7 +139,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.ConditionLive.FormComponent do
       {:ok, _condition} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge condition updated successfully")
+         |> put_flash(:success, "Badge condition updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -152,7 +152,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.ConditionLive.FormComponent do
       {:ok, _condition} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge condition added successfully")
+         |> put_flash(:success, "Badge condition added successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

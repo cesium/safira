@@ -15,7 +15,7 @@ defmodule Safira.Uploaders.Prize do
   end
 
   def storage_dir(_, {_file, %Prize{} = prize}) do
-    "uploads/prizes/prize/#{prize.id}"
+    "public/uploads/prizes/prize/#{prize.id}"
   end
 
   def filename(version, _) do

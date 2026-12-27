@@ -114,7 +114,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelIcons.FormComponent do
       {:ok, _results} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Reels created successfully")
+         |> put_flash(:success, "Reels created successfully")
          |> push_patch(to: ~p"/dashboard/minigames/slots")}
 
       {:error, reason} ->

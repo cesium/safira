@@ -1,44 +1,45 @@
 defmodule SafiraWeb.UserForgotPasswordLive do
-  use SafiraWeb, :landing_view
+  use SafiraWeb, :auth_view
 
   alias Safira.Accounts
 
-  import SafiraWeb.Components.Button
+  import SafiraWeb.UserAuth.Components.AuthPanel
 
   def render(assigns) do
     ~H"""
-    <div class="mx-auto max-w-sm my-32 px-4">
-      <.header class="text-center">
-        Forgot your password?
-        <:subtitle>We'll send a password reset link to your inbox</:subtitle>
-      </.header>
+    <.auth_panel title={gettext("Forgot your password?")} back={~p"/users/log_in"}>
+      <:description>
+        {gettext(
+          "Happens to the best of us. Enter the email you signed up with and we'll send you a link to choose a new password."
+        )}
+      </:description>
 
-      <.simple_form for={@form} id="reset_password_form" phx-submit="send_email">
-        <.input
+      <.auth_form for={@form} id="reset_password_form" phx-submit="send_email">
+        <.auth_input
           field={@form[:email]}
           type="email"
-          placeholder="john.doe@cesium.pt"
-          label="Email"
+          label={gettext("Email")}
+          autocomplete="email"
           required
         />
+
         <:actions>
-          <.action_button
-            title={gettext("Send password reset instructions")}
-            title_class="text-lg !font-mono !normal-case"
-            class="!h-14"
+          <.auth_button
+            title={gettext("Send reset link")}
+            phx-disable-with={gettext("Sending...")}
           />
         </:actions>
-      </.simple_form>
-      <p class="text-center text-sm mt-8">
-        <.link href={~p"/users/register"} class="hover:underline">Register</.link>
-        | <.link href={~p"/users/log_in"} class="hover:underline">Log in</.link>
-      </p>
-    </div>
+      </.auth_form>
+    </.auth_panel>
     """
   end
 
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, form: to_form(%{}, as: "user"))}
+    {:ok,
+     assign(socket,
+       form: to_form(%{}, as: "user"),
+       page_title: gettext("Log in or sign up")
+     )}
   end
 
   def handle_event("send_email", %{"user" => %{"email" => email}}, socket) do

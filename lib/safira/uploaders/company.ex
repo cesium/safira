@@ -15,7 +15,7 @@ defmodule Safira.Uploaders.Company do
   end
 
   def storage_dir(_, {_file, %Company{} = company}) do
-    "uploads/companies/company/#{company.id}"
+    "public/uploads/companies/company/#{company.id}"
   end
 
   def filename(version, _) do

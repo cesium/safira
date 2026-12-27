@@ -17,7 +17,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.LatestWins do
             class="flex gap-4 flex-center items-center min-w-0"
           >
             <.avatar
-              handle={entry.attendee.user.handle}
+              name={entry.attendee.user.name}
               size={:sm}
               src={
                 Uploaders.UserPicture.url(
@@ -43,7 +43,7 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.LatestWins do
           </div>
         </li>
       <% end %>
-      <li class="hidden only:flex w-full h-full flex-col items-center justify-center py-16 opacity-80 text-light/70">
+      <li class="hidden font-pixel only:flex w-full h-full flex-col items-center justify-center py-16 opacity-80 text-light/70">
         {gettext("No wins yet. Be the first to win!")}
       </li>
     </ul>

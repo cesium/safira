@@ -57,7 +57,6 @@ export const ScratchCard = {
     this.scratchArea.style.touchAction = this.canScratch ? "none" : "auto";
   },
 
-  // Scratch-off foil: Safira's accent with subtle diagonal stripes
   drawCover() {
     const ctx = this.context;
     const width = this.scratchAreaWidth;
@@ -66,10 +65,10 @@ export const ScratchCard = {
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, width, height);
 
-    ctx.fillStyle = "#ffdb0d";
+    ctx.fillStyle = "#0c0677";
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = "rgba(4, 4, 28, 0.08)";
+    ctx.strokeStyle = "#0a085d";
     ctx.lineWidth = 6;
     for (let x = -height; x < width; x += 18) {
       ctx.beginPath();
