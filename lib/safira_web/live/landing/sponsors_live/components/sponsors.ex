@@ -15,20 +15,27 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     <nav
       id="sponsors-tier-menu"
       phx-hook="ScrollSpy"
-      class="fixed inset-x-4 bottom-13 z-30 mx-auto flex h-11.25 w-fit overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none lg:bottom-25"
+      class="fixed inset-x-6 bottom-13 z-30 mx-auto flex h-11.25 overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none sm:inset-x-4 sm:w-fit lg:bottom-25"
     >
+      <span
+        id="sponsors-tier-menu-indicator"
+        data-indicator
+        aria-hidden="true"
+        phx-mounted={JS.ignore_attributes(["class", "style"])}
+        class="absolute top-1.25 left-0 h-8.75 bg-linear-to-b transition-all duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none"
+      />
       <.menu_tab
         :for={{tier, index} <- Enum.with_index(@tiers)}
         section_id={tier_id(tier)}
         active={index == 0}
-        class={tab_class(tier_kind(tier))}
+        gradient={tab_gradient(tier_kind(tier))}
       >
         <span>{tier.name} <span class="max-sm:hidden">{gettext("Sponsors")}</span></span>
       </.menu_tab>
       <.menu_tab
         section_id="partners"
         active={@tiers == []}
-        class="data-active:from-blue-landing data-active:to-blue-landing-dark"
+        gradient="from-blue-landing to-blue-landing-dark"
       >
         {gettext("Partners")}
       </.menu_tab>
@@ -38,7 +45,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
 
   attr :section_id, :string, required: true
   attr :active, :boolean, default: false
-  attr :class, :string, required: true
+  attr :gradient, :string, required: true
   slot :inner_block, required: true
 
   defp menu_tab(assigns) do
@@ -47,12 +54,9 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
       id={"sponsors-tier-menu-#{@section_id}"}
       href={"##{@section_id}"}
       data-active={@active}
+      data-gradient={@gradient}
       phx-mounted={JS.ignore_attributes(["data-active"])}
-      class={[
-        "flex h-8.75 shrink-0 items-center px-2.5 pt-1.5 pb-1.25 font-pixel text-base uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100 sm:px-3.75",
-        "data-active:bg-linear-to-b data-active:opacity-100",
-        @class
-      ]}
+      class="relative flex h-8.75 flex-1 items-center justify-center pt-1.5 pb-1.25 font-pixel text-sm uppercase text-white whitespace-nowrap opacity-70 transition-opacity hover:opacity-100 sm:flex-none sm:px-3.75 sm:text-base data-active:opacity-100"
     >
       {render_slot(@inner_block)}
     </.link>
@@ -64,17 +68,13 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
 
   def sponsor_card(assigns) do
     ~H"""
-    <div class="row-span-4 grid grid-rows-subgrid gap-y-2.5">
-      <div class={[
-        "mb-4.5 flex items-center",
-        logo_class(tier_kind(@tier)),
-        !@sponsor.logo && "max-md:hidden"
-      ]}>
+    <div class="flex flex-col gap-2.5 md:row-span-4 md:grid md:grid-rows-subgrid">
+      <div class={["mb-3.75", !@sponsor.logo && "max-md:hidden"]}>
         <img
           :if={@sponsor.logo}
           src={Uploaders.Company.url({@sponsor.logo, @sponsor}, :original, signed: true)}
           alt={@sponsor.name}
-          class="max-h-full max-w-full object-contain object-left"
+          class={["object-contain object-bottom-left", logo_class(tier_kind(@tier))]}
         />
       </div>
       <h3 class="font-pixel text-2xl/normal text-white">{@sponsor.name}</h3>
@@ -88,8 +88,8 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
         variant="softer"
         title={gettext("Go to %{host}", host: host(@sponsor.url))}
         icon="hero-link"
-        class="!m-0 place-self-start md:row-start-4"
-        title_class="max-sm:text-base"
+        class="m-0! place-self-start md:row-start-4 py-3!"
+        title_class="text-base"
       />
     </div>
     """
@@ -158,15 +158,15 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     end
   end
 
-  defp logo_class(:gold), do: "h-25 w-50"
-  defp logo_class(_), do: "size-25"
+  defp logo_class(:gold), do: "max-h-25 w-50 md:h-25"
+  defp logo_class(_), do: "max-h-20 w-40 md:h-20"
 
   defp partner_logo_size("eeum.svg"), do: "h-45 w-50"
   defp partner_logo_size("ipdj.svg"), do: "h-48 w-36"
   defp partner_logo_size("wumrm.svg"), do: "h-52 w-38"
   defp partner_logo_size(_), do: "h-45 w-auto"
 
-  defp tab_class(:gold), do: "data-active:from-gold data-active:to-gold-shade"
-  defp tab_class(:silver), do: "data-active:from-silver data-active:to-silver-shade"
-  defp tab_class(:bronze), do: "data-active:from-bronze data-active:to-bronze-shade"
+  defp tab_gradient(:gold), do: "from-gold to-gold-shade"
+  defp tab_gradient(:silver), do: "from-silver to-silver-shade"
+  defp tab_gradient(:bronze), do: "from-bronze to-bronze-shade"
 end
