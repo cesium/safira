@@ -157,7 +157,7 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.CredentialLive.FormComponent do
 
             {:noreply,
              socket
-             |> put_flash(:info, "New credential linked to the user")
+             |> put_flash(:success, "New credential linked to the user")
              |> push_patch(to: ~p"/dashboard/attendees/#{socket.assigns.attendee.id}")}
           end
         else

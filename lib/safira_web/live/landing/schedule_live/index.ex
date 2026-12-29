@@ -11,8 +11,7 @@ defmodule SafiraWeb.Landing.ScheduleLive.Index do
      socket
      |> assign(:current_page, :schedule)
      |> assign(:event_start_date, Event.get_event_start_date())
-     |> assign(:event_end_date, Event.get_event_end_date())
-     |> assign(:registrations_open?, Event.registrations_open?())}
+     |> assign(:event_end_date, Event.get_event_end_date())}
   end
 
   @impl true

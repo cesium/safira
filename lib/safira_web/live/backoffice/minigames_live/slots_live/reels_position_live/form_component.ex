@@ -27,7 +27,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelsPosition.FormComponent do
                 class="relative group"
               >
                 <img
-                  src={Uploaders.SlotsReelIcon.url({reel.image, reel}, :original, signed: true)}
+                  src={Uploaders.SlotsReelIcon.url({reel.image, reel}, :original)}
                   alt="Icon"
                   class="size-20 bg-primary"
                 />
@@ -156,7 +156,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ReelsPosition.FormComponent do
       {:ok, _results} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Reel configuration saved successfully")
+         |> put_flash(:success, "Reel configuration saved successfully")
          |> push_patch(to: ~p"/dashboard/minigames/slots")}
 
       {:error, reason} ->

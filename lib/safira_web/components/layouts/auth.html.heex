@@ -1,0 +1,29 @@
+<div class="text-light font-mono relative min-h-screen flex flex-col px-6.5 py-10 md:px-15">
+  <.metaballs dimmed />
+  <.flash_group flash={@flash} />
+
+  <header>
+    <.link href="/" class="select-none">
+      <img src={~p"/images/sei-logo.svg"} alt="SEI Logo" class="h-7 w-auto 2xl:h-8" />
+    </.link>
+    <h1 :if={assigns[:page_title]} class="mt-10 font-pixel text-3xl md:text-4xl 2xl:text-5xl">
+      {@page_title}
+    </h1>
+  </header>
+
+  <main class="flex flex-1 flex-col items-center">
+    <div class="min-h-8 grow-2 md:min-h-12"></div>
+    <div class="w-full max-w-210 2xl:max-w-5xl">
+      {@inner_content}
+    </div>
+    <div class="min-h-12 grow-3"></div>
+  </main>
+
+  <.link
+    href="/"
+    class="relative mx-auto flex items-center gap-2 font-pixel max-md:absolute max-md:top-12 max-md:right-6.5 max-md:after:hidden text-sm leading-none 2xl:text-base transition-colors hover:text-accent after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:bg-white/60 after:blur-sm"
+  >
+    <.icon name="hero-x-mark" class="-my-1 size-4.5 2xl:size-5" />
+    {gettext("Close")}
+  </.link>
+</div>

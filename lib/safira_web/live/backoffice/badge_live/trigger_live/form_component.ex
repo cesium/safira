@@ -84,7 +84,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.TriggerLive.FormComponent do
       {:ok, _trigger} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge trigger updated successfully")
+         |> put_flash(:success, "Badge trigger updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -97,7 +97,7 @@ defmodule SafiraWeb.Backoffice.BadgeLive.TriggerLive.FormComponent do
       {:ok, _trigger} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Badge trigger created successfully")
+         |> put_flash(:success, "Badge trigger created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

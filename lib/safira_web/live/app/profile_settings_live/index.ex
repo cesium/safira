@@ -14,7 +14,11 @@ defmodule SafiraWeb.App.ProfileSettingsLive do
         module={SafiraWeb.UserAuth.Components.UserProfileSettings}
         id="attendee-user-profile-settings"
         user={@current_user}
-      />
+      >
+        <:submit>
+          <.action_button title="Save Profile" class="w-full" />
+        </:submit>
+      </.live_component>
     </.page>
     """
   end

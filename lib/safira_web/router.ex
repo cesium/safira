@@ -86,7 +86,14 @@ defmodule SafiraWeb.Router do
       live "/users/settings/confirm_email/:token", UserUpdateEmailConfirmation
 
       live "/attendee/:credential_id", AttendeeLive.Index, :index
+    end
 
+    live_session :attendee,
+      on_mount: [
+        {SafiraWeb.UserAuth, :ensure_authenticated},
+        {SafiraWeb.UserAuth, {:ensure_confirmed, :attendee}},
+        {SafiraWeb.Spotlight, :fetch_current_spotlight}
+      ] do
       scope "/app", App do
         pipe_through [:require_confirmed_user, :require_attendee_user]
 
@@ -137,29 +144,43 @@ defmodule SafiraWeb.Router do
 
         live "/profile_settings", ProfileSettingsLive, :edit
       end
+    end
 
-      scope "/downloads" do
-        scope "/" do
-          pipe_through [:require_staff_user]
-          get "/attendees", DownloadController, :attendees_data
-          post "/qr_codes", DownloadController, :generate_credentials
-          get "/cv_challenge", DownloadController, :cv_challenge
-          get "/final_draw", DownloadController, :final_draw
-        end
-
-        scope "/" do
-          pipe_through [:require_company_user]
-          get "/cvs", DownloadController, :cvs
-        end
+    scope "/downloads" do
+      scope "/" do
+        pipe_through [:require_staff_user]
+        get "/attendees", DownloadController, :attendees_data
+        post "/qr_codes", DownloadController, :generate_credentials
+        get "/cv_challenge", DownloadController, :cv_challenge
+        get "/final_draw", DownloadController, :final_draw
       end
 
+      scope "/" do
+        pipe_through [:require_company_user]
+        get "/cvs", DownloadController, :cvs
+      end
+    end
+
+    live_session :company,
+      on_mount: [
+        {SafiraWeb.UserAuth, :ensure_authenticated},
+        {SafiraWeb.UserAuth, {:ensure_confirmed, :company}},
+        {SafiraWeb.Spotlight, :fetch_current_spotlight}
+      ] do
       scope "/sponsor", Sponsor do
         pipe_through [:require_confirmed_user, :require_company_user]
 
         live "/", HomeLive.Index, :index
         live "/scanner", ScannerLive.Index, :index
       end
+    end
 
+    live_session :staff,
+      on_mount: [
+        {SafiraWeb.UserAuth, :ensure_authenticated},
+        {SafiraWeb.UserAuth, {:ensure_confirmed, :staff}},
+        {SafiraWeb.Spotlight, :fetch_current_spotlight}
+      ] do
       scope "/dashboard", Backoffice do
         pipe_through [:require_confirmed_user, :require_staff_user]
 

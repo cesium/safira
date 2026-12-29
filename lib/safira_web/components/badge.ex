@@ -26,7 +26,7 @@ defmodule SafiraWeb.Components.Badge do
     >
       <img
         :if={@badge.image}
-        src={Uploaders.Badge.url({@badge.image, @badge}, :original, signed: true)}
+        src={Uploaders.Badge.url({@badge.image, @badge}, :original)}
         alt={@badge.name}
         loading="lazy"
         class={[
@@ -43,7 +43,7 @@ defmodule SafiraWeb.Components.Badge do
           @hover_zoom &&
             "group-hover:scale-105 transition-transform duration-300 ease-in-out select-none"
         ]}
-        src="/images/badges/404-fallback.svg"
+        src={~p"/images/badges/404-fallback.svg"}
       />
       <span class={["w-full wrap-break-word font-semibold text-center", get_name_class(@desc_size)]}>
         {@badge.name}

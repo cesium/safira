@@ -12,7 +12,7 @@ defmodule SafiraWeb.Backoffice.SpotlightLive.FormComponent do
   def render(assigns) do
     ~H"""
     <div>
-      <.flash_group flash={@flash} />
+      <.flash_group flash={@flash} variant={:backoffice} />
       <.page title={@title}>
         <:actions>
           <.link navigate={~p"/dashboard/spotlights/config/tiers"}>

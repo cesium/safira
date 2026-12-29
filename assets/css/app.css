@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './components.css';
+@import './components.css' layer(components);
 
 @plugin "@tailwindcss/forms";
 @plugin "../vendor/heroicons.js";
@@ -131,7 +131,6 @@
 }
 
 /* Add variants based on LiveView classes */
-@custom-variant phx-no-feedback (.phx-no-feedback&, .phx-no-feedback &);
 @custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
 @custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
 @custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
@@ -171,6 +170,13 @@ select:-webkit-autofill:focus {
         var(--color-blue-landing),
         var(--color-accent),
         var(--color-blue-landing)
+  .flash-border {
+    border: 1px solid transparent;
+    border-image: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent),
+        color-mix(in srgb, var(--color-accent) 58%, transparent),
+        color-mix(in srgb, var(--color-blue-landing) 65%, transparent)
       )
       1;
   }

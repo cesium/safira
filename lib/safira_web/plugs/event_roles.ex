@@ -19,6 +19,17 @@ defmodule SafiraWeb.EventRoles do
   end
 
   @doc """
+  Same check as `registrations_open/2`, for live navigation, which skips plugs.
+  """
+  def on_mount(:registrations_open, _params, _session, socket) do
+    if Event.registrations_open?() do
+      {:cont, socket}
+    else
+      raise %Ecto.NoResultsError{}
+    end
+  end
+
+  @doc """
   Used to check if attendees can already access the backoffice
   """
   def backoffice_enabled(conn, _opts) do

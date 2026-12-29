@@ -99,7 +99,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.FormComponent do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Member deleted successfully")
+         |> put_flash(:success, "Member deleted successfully")
          |> stream_delete(:members, member)}
 
       {:error, _reason} ->
@@ -112,7 +112,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.FormComponent do
       {:ok, _team} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Team updated successfully")
+         |> put_flash(:success, "Team updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -130,7 +130,7 @@ defmodule SafiraWeb.Live.Backoffice.EventLive.TeamsLive.FormComponent do
       {:ok, _team} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Team created successfully")
+         |> put_flash(:success, "Team created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

@@ -3,7 +3,7 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
 
   import SafiraWeb.Landing.SpeakersLive.Components.Speakers
 
-  alias Safira.Event
+  alias Safira.{Activities, Event}
 
   on_mount {SafiraWeb.VerifyFeatureFlag, "speakers_enabled"}
 
@@ -11,13 +11,33 @@ defmodule SafiraWeb.Landing.SpeakersLive.Index do
   def mount(_params, _session, socket) do
     {:ok,
      socket
-     |> assign(:event_start_date, Event.get_event_start_date())
-     |> assign(:event_end_date, Event.get_event_end_date())
+     |> assign(:days, Event.list_event_dates())
+     |> assign(:schedule_enabled?, Event.get_feature_flag("schedule_enabled"))
      |> assign(:current_page, :speakers)}
   end
 
   @impl true
   def handle_params(params, _url, socket) do
-    {:noreply, socket |> assign(:params, params)}
+    date = fetch_date(params, socket.assigns.days)
+    speakers = Activities.list_daily_speakers(date)
+
+    {:noreply,
+     socket
+     |> assign(:date, date)
+     |> assign(:speakers, speakers)
+     |> assign(
+       :selected_index,
+       Enum.find_index(speakers, &(&1.id == params["speaker_id"])) || 0
+     )}
+  end
+
+  defp fetch_date(params, [first_day | _] = days) do
+    with day when is_binary(day) <- Map.get(params, "date"),
+         {:ok, date} <- Date.from_iso8601(day),
+         true <- date in days do
+      date
+    else
+      _ -> first_day
+    end
   end
 end

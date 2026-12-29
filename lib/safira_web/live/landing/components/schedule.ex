@@ -150,13 +150,14 @@ defmodule SafiraWeb.Landing.Components.Schedule do
                 {if index != 0, do: ","}
               </span>
             <% end %>
-            <!-- Must be an <a> tag as to force page to reload completely so the #id rerouting works -->
-            <a
-              href={"/speakers?date=#{@activity.date}&speaker_id=#{speaker.id}#sp-#{speaker.id}-#{@activity.id}"}
+            <.link
+              navigate={
+                ~p"/speakers?date=#{Date.to_iso8601(@activity.date)}&speaker_id=#{speaker.id}"
+              }
               class="my-[0.4em] hover:underline"
             >
               {speaker.name}
-            </a>
+            </.link>
           </li>
         </ul>
 
@@ -379,7 +380,7 @@ defmodule SafiraWeb.Landing.Components.Schedule do
   defp actual_enrol(activity_id, socket) do
     case Activities.enrol(socket.assigns.current_user.attendee.id, activity_id) do
       {:ok, _} ->
-        send(self(), {:update_flash, {:info, gettext("Successfully enrolled")}})
+        send(self(), {:update_flash, {:success, gettext("Successfully enrolled")}})
 
         {:noreply,
          socket

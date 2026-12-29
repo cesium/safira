@@ -62,7 +62,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.TierLive.FormComponent do
       {:ok, _tier} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Company tier updated successfully")
+         |> put_flash(:success, "Company tier updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->
@@ -78,7 +78,7 @@ defmodule SafiraWeb.Backoffice.CompanyLive.TierLive.FormComponent do
       {:ok, _tier} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Company tier created successfully")
+         |> put_flash(:success, "Company tier created successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

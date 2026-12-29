@@ -70,7 +70,7 @@ defmodule SafiraWeb.Backoffice.SpotlightLive.Tiers.FormComponent do
       {:ok, _tier} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Company tier updated successfully")
+         |> put_flash(:success, "Company tier updated successfully")
          |> push_patch(to: socket.assigns.patch)}
 
       {:error, %Ecto.Changeset{} = changeset} ->

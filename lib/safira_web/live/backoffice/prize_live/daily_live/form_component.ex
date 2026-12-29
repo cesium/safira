@@ -28,7 +28,7 @@ defmodule SafiraWeb.PrizeLive.Daily.FormComponent do
                   for={form}
                   phx-change="validate"
                   phx-target={@myself}
-                  class="!mt-0"
+                  class="mt-0"
                 >
                   <div class="grid space-x-2 grid-cols-10 pl-1">
                     <.field type="hidden" name="identifier" value={id} required />
@@ -154,7 +154,7 @@ defmodule SafiraWeb.PrizeLive.Daily.FormComponent do
 
       {:noreply,
        socket
-       |> put_flash(:info, "Daily prizes changed successfully")
+       |> put_flash(:success, "Daily prizes changed successfully")
        |> push_patch(to: socket.assigns.patch)}
     else
       {:noreply, socket}
