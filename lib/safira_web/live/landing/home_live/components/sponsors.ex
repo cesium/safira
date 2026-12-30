@@ -7,7 +7,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Sponsors do
   def sponsors(assigns) do
     ~H"""
     <div class="flex items-center justify-center flex-col">
-      <h2 class="font-pixel uppercase flex justify-center py-10 text-center text-4xl xs:text-5xl sm:text-6xl md:text-7xl">
+      <h2 class="font-pixel uppercase flex justify-center pb-10 text-center text-2xl md:text-4xl">
         {gettext("Our amazing sponsors")}
       </h2>
       <%= for tier <- @tiers do %>
