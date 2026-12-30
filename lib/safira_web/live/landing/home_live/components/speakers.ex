@@ -59,11 +59,11 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Speakers do
               data-current={index == 0}
               class="col-start-1 row-start-1 min-w-0 wrap-break-word not-data-current:invisible"
             >
-              <h3 class="font-pixel text-3xl leading-snug">{speaker.name}</h3>
-              <p class="mt-1 font-pixel-grid text-lg leading-snug text-white/70">
+              <h3 class="font-pixel text-xl leading-none md:text-3xl">{speaker.name}</h3>
+              <p class="mt-2.5 font-pixel-grid text-base leading-snug text-white/70 md:text-lg">
                 {speaker.title}
               </p>
-              <p class="mt-1 font-pixel-grid text-lg leading-snug text-white/70">
+              <p class="mt-2 font-pixel-grid text-base leading-none text-white/70 md:text-lg">
                 <span class="text-white/50">@</span> {speaker.company}
               </p>
             </div>
