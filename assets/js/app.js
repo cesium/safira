@@ -40,7 +40,8 @@ import {
   Metaballs,
   HeroScrollLink,
   ActivityCarousel,
-  ScrollSpy
+  ScrollSpy,
+  SpeakersCarousel
 } from "./hooks";
 
 let Hooks = {
@@ -62,6 +63,7 @@ let Hooks = {
   HeroScrollLink: HeroScrollLink,
   ActivityCarousel: ActivityCarousel,
   ScrollSpy: ScrollSpy,
+  SpeakersCarousel: SpeakersCarousel,
   ...live_select
 };
 
