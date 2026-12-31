@@ -47,7 +47,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Sponsors do
         <.partners_section
           class="lg:flex"
           panel_class="h-32 max-w-90 text-xl lg:h-40 lg:w-105 lg:max-w-none lg:text-2xl"
-          row_class="flex-1 justify-between gap-x-2 gap-y-5 px-7.5 pt-4 pb-8.25 sm:justify-center sm:gap-x-15 lg:py-5.5"
+          row_class="flex-1 justify-between gap-x-2 gap-y-5 px-7.5 pt-4 pb-8.25 sm:justify-center sm:gap-x-15 lg:py-7"
           logo_class="h-19 lg:h-29"
         />
       </div>
