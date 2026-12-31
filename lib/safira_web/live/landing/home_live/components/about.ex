@@ -9,7 +9,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
 
     ~H"""
     <div class="flex flex-col items-center text-white">
-      <div class="max-w-3xl text-center space-y-6 mb-16">
+      <div class="max-w-3xl text-center space-y-6 mb-10">
         <h2 class="font-pixel text-2xl md:text-4xl leading-tight">
           The Software Engineering Week is back, <br /> let's just
           <span class="underline underline-offset-8">SEI</span>
@@ -46,7 +46,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
         </div>
 
         <div
-          class="mt-10 flex justify-center lg:hidden"
+          class="mt-1.5 flex justify-center lg:hidden"
           role="group"
           aria-label="Selecionar atividade"
         >
@@ -134,7 +134,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
   defp activity_card(assigns) do
     ~H"""
     <div class={[
-      "relative aspect-square w-full shrink-0 overflow-hidden p-3 snap-center md:p-4 lg:row-span-2 lg:snap-align-none",
+      "relative flex aspect-square w-full shrink-0 flex-col justify-end overflow-hidden p-3 snap-center md:p-4 lg:row-span-2 lg:snap-align-none",
       @class
     ]}>
       <img
@@ -144,7 +144,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
         class="absolute inset-0 w-full h-full object-cover"
       />
       <div class="absolute inset-0 bg-linear-to-t from-black/60 to-black/20" />
-      <div class="flex h-full flex-col justify-end gap-2 relative z-10 ">
+      <div class="relative z-10 flex flex-col gap-2">
         <p class="font-pixel leading-none text-2xl xl:text-3xl">{@title}</p>
         <p class="font-geist leading-snug text-sm lg:text-xs xl:text-sm">{@description}</p>
       </div>
