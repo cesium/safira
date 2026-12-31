@@ -39,6 +39,7 @@ import {
   ScratchCard,
   Metaballs,
   HeroScrollLink,
+  HighlightedSpeakers,
   ActivityCarousel,
   ScrollSpy,
   SpeakersCarousel
@@ -61,6 +62,7 @@ let Hooks = {
   ScratchCard: ScratchCard,
   Metaballs: Metaballs,
   HeroScrollLink: HeroScrollLink,
+  HighlightedSpeakers: HighlightedSpeakers,
   ActivityCarousel: ActivityCarousel,
   ScrollSpy: ScrollSpy,
   SpeakersCarousel: SpeakersCarousel,

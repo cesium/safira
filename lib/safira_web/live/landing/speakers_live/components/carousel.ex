@@ -4,8 +4,6 @@ defmodule SafiraWeb.Landing.SpeakersLive.Components.Carousel do
   """
   use SafiraWeb, :component
 
-  import SafiraWeb.Landing.Components.Speaker, only: [speaker_picture_url: 1]
-
   attr :date, Date, required: true
   attr :speakers, :list, required: true
   attr :selected_index, :integer, required: true

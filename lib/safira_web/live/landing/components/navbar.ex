@@ -102,7 +102,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
         <.link
           :if={@current_page != :home}
           navigate={~p"/"}
-          class="pointer-events-auto lg:col-start-1 lg:justify-self-start flex items-center gap-2 font-pixel text-base text-white opacity-80 transition duration-300 ease-out hover:text-accent max-lg:group-data-menu-open:invisible max-lg:group-data-menu-open:opacity-0"
+          class="pointer-events-auto hidden lg:flex lg:col-start-1 lg:justify-self-start items-center gap-2 font-pixel text-base text-white opacity-80 transition duration-300 ease-out hover:text-accent"
         >
           <.icon name="hero-arrow-left-mini" class="size-4" /> Back to homepage
         </.link>

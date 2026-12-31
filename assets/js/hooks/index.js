@@ -17,3 +17,4 @@ export { HeroScrollLink } from "./hero_scroll_link.js";
 export { ActivityCarousel } from "./activity_carousel.js";
 export { ScrollSpy } from "./scroll_spy.js";
 export { SpeakersCarousel } from "./speakers_carousel.js";
+export { HighlightedSpeakers } from "./highlighted_speakers.js";
