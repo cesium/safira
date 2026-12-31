@@ -25,8 +25,13 @@ defmodule SafiraWeb.Endpoint do
     gzip: false,
     only: SafiraWeb.static_paths()
 
-  # Serve uploads from the "uploads" directory in development
+  # Serve uploads from the "uploads" directories in development
   if Mix.env() == :dev do
+    plug Plug.Static,
+      at: "/public/uploads",
+      from: Path.expand("./priv/public/uploads"),
+      gzip: false
+
     plug Plug.Static,
       at: "/uploads",
       from: Path.expand("./priv/uploads"),

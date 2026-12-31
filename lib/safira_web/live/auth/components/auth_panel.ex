@@ -140,7 +140,6 @@ defmodule SafiraWeb.UserAuth.Components.AuthPanel do
       icon_pos="right"
       icon_class="size-4.5 2xl:size-5"
       class="mx-0 py-2.25! 2xl:py-2.5!"
-      title_class="font-pixel text-sm font-normal 2xl:text-base"
       {@rest}
     />
     """

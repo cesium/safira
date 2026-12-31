@@ -24,7 +24,7 @@ defmodule SafiraWeb.ErrorHTML do
 
       <header>
         <.link href="/" class="select-none">
-          <img src="/images/sei-logo.svg" alt="SEI Logo" class="h-7 w-auto 2xl:h-8" />
+          <img src={~p"/images/sei-logo.svg"} alt="SEI Logo" class="h-7 w-auto 2xl:h-8" />
         </.link>
       </header>
 
@@ -46,7 +46,6 @@ defmodule SafiraWeb.ErrorHTML do
             icon="hero-arrow-left"
             icon_class="size-4.5 2xl:size-5"
             class="mx-0 mt-4 py-2.25! 2xl:py-2.5!"
-            title_class="text-sm font-normal 2xl:text-base"
           />
         </section>
       </main>

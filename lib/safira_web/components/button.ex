@@ -29,7 +29,7 @@ defmodule SafiraWeb.Components.Button do
     ~H"""
     <.button_element
       class={[
-        "m-auto flex items-center justify-center gap-2 px-4.5 py-3.75 select-none cursor-pointer transition-colors duration-300 ease-in-out font-pixel text-xl font-semibold text-white disabled:cursor-not-allowed disabled:opacity-30",
+        "m-auto flex items-center justify-center gap-2 px-4.5 py-3 select-none cursor-pointer transition-colors duration-300 ease-in-out font-pixel text-base text-white disabled:cursor-not-allowed disabled:opacity-30",
         icon_position_class(@icon_pos),
         variant_class(@variant),
         @class
@@ -44,7 +44,7 @@ defmodule SafiraWeb.Components.Button do
           class="inline-flex items-center justify-center gap-2"
         >
           <.icon :if={@subtitle_icon != ""} name={"fa-" <> @subtitle_icon} class="size-3" />
-          <p class={["text-base font-light", @subtitle_class]}>{@subtitle}</p>
+          <p class={["text-xs font-light", @subtitle_class]}>{@subtitle}</p>
         </div>
       </div>
     </.button_element>
