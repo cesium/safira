@@ -33,10 +33,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Speakers do
         phx-hook="HighlightedSpeakers"
         phx-update="ignore"
       >
-        <ul
-          aria-hidden="true"
-          class="relative mx-auto h-48 w-16 md:h-63 md:w-21 2xl:h-96 2xl:w-32"
-        >
+        <ul aria-hidden="true" class="relative mx-auto aspect-1/3 h-55 md:h-63 lg:h-75">
           <li
             :for={speaker <- @slides}
             data-slide
