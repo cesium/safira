@@ -32,7 +32,8 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
                 src={
                   Uploaders.UserPicture.url(
                     {redeem.attendee.user.picture, redeem.attendee.user},
-                    :original
+                    :original,
+                    signed: true
                   )
                 }
                 name={redeem.attendee.user.name}

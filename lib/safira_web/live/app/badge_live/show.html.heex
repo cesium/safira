@@ -39,7 +39,8 @@
                 src={
                   Uploaders.UserPicture.url(
                     {redeem.attendee.user.picture, redeem.attendee.user},
-                    :original
+                    :original,
+                    signed: true
                   )
                 }
                 link={~p"/app/user/#{redeem.attendee.user.handle}"}

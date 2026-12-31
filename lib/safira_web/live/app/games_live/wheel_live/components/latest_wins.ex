@@ -22,7 +22,8 @@ defmodule SafiraWeb.App.GamesLive.WheelLive.Components.LatestWins do
               src={
                 Uploaders.UserPicture.url(
                   {entry.attendee.user.picture, entry.attendee.user},
-                  :original
+                  :original,
+                  signed: true
                 )
               }
             />
