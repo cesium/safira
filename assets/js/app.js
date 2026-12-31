@@ -51,6 +51,7 @@ let Hooks = {
   Confetti: Confetti,
   Sorting: Sorting,
   Countdown: Countdown,
+  EventCountdown: EventCountdown,
   Banner: Banner,
   CoinFlip: CoinFlip,
   Redirect: Redirect,
