@@ -15,7 +15,7 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     <nav
       id="sponsors-tier-menu"
       phx-hook="ScrollSpy"
-      class="fixed inset-x-6 bottom-31 z-40 mx-auto flex transition-opacity duration-300 [body:has(#landing-navbar[data-menu-open])_&]:invisible [body:has(#landing-navbar[data-menu-open])_&]:opacity-0 h-11.25 overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none sm:inset-x-4 sm:w-fit lg:bottom-25"
+      class="fixed inset-x-6 bottom-23 z-40 mx-auto flex h-11.25 overflow-x-auto scrollbar-hide bg-gray-landing p-1.25 select-none transition-all duration-300 max-lg:in-has-data-menu-open:invisible max-lg:in-has-data-menu-open:opacity-0 sm:inset-x-4 sm:w-fit lg:bottom-25"
     >
       <span
         id="sponsors-tier-menu-indicator"
