@@ -3,15 +3,17 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
   use SafiraWeb, :landing_view
 
   import SafiraWeb.Landing.Components.Overlay
-  import SafiraWeb.Landing.HomeLive.Components.{About, Hero, Pitch, Sponsors, Speakers}
+  import SafiraWeb.Landing.HomeLive.Components.{About, Hero, Sponsors, Speakers}
 
   alias Safira.{Activities, Event}
+
+  @min_highlighted_speakers 3
 
   @impl true
   def mount(_params, _session, socket) do
     speakers =
       if Event.get_feature_flag("speakers_enabled"),
-        do: Enum.take_random(Activities.list_highlighted_speakers(), 6),
+        do: Enum.shuffle(Activities.list_highlighted_speakers()),
         else: []
 
     {:ok,
@@ -20,13 +22,13 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
      |> assign(:tiers, Companies.list_tiers_with_companies())
      |> assign(:event_start_date, Event.get_event_start_date())
      |> assign(:event_end_date, Event.get_event_end_date())
-     |> assign(:has_highlighted_speakers?, speakers != [])
+     |> assign(:speakers, speakers)
+     |> assign(:has_enough_speakers?, length(speakers) >= @min_highlighted_speakers)
      |> assign(:has_sponsors?, Companies.get_companies_count() > 0)
      |> assign(
        :has_schedule?,
        Event.get_feature_flag("schedule_enabled") and Activities.get_activities_count() > 0
-     )
-     |> stream(:speakers, speakers |> Enum.shuffle())}
+     )}
   end
 
   @impl true

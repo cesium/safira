@@ -2,28 +2,26 @@
   <.hero event_start_date={@event_start_date} event_end_date={@event_end_date} />
 </.overlay>
 <.overlay class="snap-start scroll-mb-300">
-  <div id="about" class="px-7.5 md:px-15.5">
-    <.about />
-  </div>
-  <div class="px-6.5 md:px-15">
-    <.pitch :if={@has_schedule? || @has_highlighted_speakers? || @has_sponsors?} />
-  </div>
-  <div class="px-6.5 md:px-32 xl:px-32 pt-20">
-    <.live_component
-      :if={@has_schedule?}
-      id={:schedule}
-      module={SafiraWeb.Landing.Components.Schedule}
-      event_start_date={@event_start_date}
-      event_end_date={@event_end_date}
-      url={~p"/"}
-      params={@params}
-      has_filters?={false}
-      descriptions_enabled={false}
-      current_user={@current_user}
-    />
-  </div>
-  <div class="px-6.5 md:px-15">
-    <.speakers :if={@has_highlighted_speakers?} speakers={@streams.speakers} />
-    <.sponsors :if={@has_sponsors?} tiers={@tiers} />
+  <div class="flex flex-col gap-20 pb-20">
+    <div id="about" class="px-7.5 pt-20 md:px-15.5">
+      <.about />
+    </div>
+    <div :if={@has_schedule?} class="px-6.5 pt-8 md:px-32 md:pt-10">
+      <.live_component
+        id={:schedule}
+        module={SafiraWeb.Landing.Components.Schedule}
+        event_start_date={@event_start_date}
+        event_end_date={@event_end_date}
+        url={~p"/"}
+        params={@params}
+        has_filters?={false}
+        descriptions_enabled={false}
+        current_user={@current_user}
+      />
+    </div>
+    <.speakers :if={@has_enough_speakers?} speakers={@speakers} />
+    <div :if={@has_sponsors?} class="px-6.5 md:px-15">
+      <.sponsors tiers={@tiers} />
+    </div>
   </div>
 </.overlay>

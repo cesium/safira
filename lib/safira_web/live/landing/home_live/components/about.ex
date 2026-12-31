@@ -8,9 +8,9 @@ defmodule SafiraWeb.Landing.HomeLive.Components.About do
     assigns = assign(assigns, :activities, activities())
 
     ~H"""
-    <div class="flex flex-col items-center py-12 text-white">
+    <div class="flex flex-col items-center text-white">
       <div class="max-w-3xl text-center space-y-6 mb-16">
-        <h2 class="font-pixel lg:text-3xl text-4xl md:text-5xl leading-tight">
+        <h2 class="font-pixel text-2xl md:text-4xl leading-tight">
           The Software Engineering Week is back, <br /> let's just
           <span class="underline underline-offset-8">SEI</span>
           that

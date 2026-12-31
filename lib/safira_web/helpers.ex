@@ -9,6 +9,7 @@ defmodule SafiraWeb.Helpers do
     "bg-[radial-gradient(circle_at_40%_40%,rgb(15,26,26),rgb(4,4,28))]"
   ]
 
+  alias Safira.Uploaders
   alias Timex.Format.DateTime.Formatters.Relative
 
   require Timex.Translator
@@ -211,6 +212,17 @@ defmodule SafiraWeb.Helpers do
       |> rem(length(@product_gradients))
 
     Enum.at(@product_gradients, index)
+  end
+
+  @doc """
+  URL of the speaker's picture, falling back to a generated identicon.
+  """
+  def speaker_picture_url(speaker) do
+    if speaker.picture do
+      Uploaders.Speaker.url({speaker.picture, speaker}, :original)
+    else
+      "https://github.com/identicons/#{String.slice(speaker.name, 0..2)}.png"
+    end
   end
 
   @doc """
