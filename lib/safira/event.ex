@@ -129,6 +129,7 @@ defmodule Safira.Event do
       "schedule_enabled",
       "challenges_enabled",
       "speakers_enabled",
+      "sponsors_enabled",
       "team_enabled",
       "survival_guide_enabled",
       "faqs_enabled",

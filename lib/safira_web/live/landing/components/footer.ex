@@ -68,9 +68,8 @@ defmodule SafiraWeb.Landing.Components.Footer do
           },
           %{
             title: "Sponsors",
-            # TODO: needs changes when implemented
-            url: "/sponsors",
-            enabled: false
+            url: ~p"/sponsors",
+            enabled: Event.get_feature_flag("sponsors_enabled")
           },
           %{
             title: "Challenges",

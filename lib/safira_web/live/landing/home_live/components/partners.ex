@@ -2,6 +2,8 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Partners do
   @moduledoc false
   use SafiraWeb, :component
 
+  alias SafiraWeb.Config
+
   def partners(assigns) do
     ~H"""
     <div class="spacing w-full bg-secondary pt-20 pb-20">
@@ -10,7 +12,7 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Partners do
       </h2>
       <div class="my-10 flex flex-wrap items-center justify-center gap-10">
         <div
-          :for={partner <- event_partners()}
+          :for={partner <- Config.event_partners()}
           class="m-auto w-40 select-none opacity-80 hover:opacity-100 hover:scale-105 duration-500 transition-all"
         >
           <.link href={partner.url} target="_blank" rel="noreferrer">
@@ -20,25 +22,5 @@ defmodule SafiraWeb.Landing.HomeLive.Components.Partners do
       </div>
     </div>
     """
-  end
-
-  defp event_partners do
-    [
-      %{
-        name: "UMinho School of Engineering",
-        url: "https://www.eng.uminho.pt",
-        logo: "eeum.svg"
-      },
-      %{
-        name: "IPDJ",
-        url: "https://ipdj.gov.pt",
-        logo: "ipdj.svg"
-      },
-      %{
-        name: "wUMrm",
-        url: "https://wumrm.github.io/",
-        logo: "wumrm.svg"
-      }
-    ]
   end
 end

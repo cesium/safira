@@ -22,11 +22,12 @@ defmodule Safira.Companies.Company do
   }
 
   @required_fields ~w(name tier_id)a
-  @optional_fields ~w(badge_id user_id url)a
+  @optional_fields ~w(badge_id user_id url description)a
 
   schema "companies" do
     field :name, :string
     field :url, :string
+    field :description, :string
     field :logo, Uploaders.Company.Type
 
     belongs_to :user, User
@@ -48,6 +49,7 @@ defmodule Safira.Companies.Company do
     |> cast_assoc(:badge)
     |> cast_assoc(:tier)
     |> validate_url(:url)
+    |> validate_length(:description, max: 300)
     |> unsafe_validate_unique(:badge_id, Safira.Repo)
   end
 

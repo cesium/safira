@@ -41,6 +41,7 @@ import {
   HeroScrollLink,
   HighlightedSpeakers,
   ActivityCarousel,
+  ScrollSpy,
   SpeakersCarousel
 } from "./hooks";
 
@@ -63,6 +64,7 @@ let Hooks = {
   HeroScrollLink: HeroScrollLink,
   HighlightedSpeakers: HighlightedSpeakers,
   ActivityCarousel: ActivityCarousel,
+  ScrollSpy: ScrollSpy,
   SpeakersCarousel: SpeakersCarousel,
   ...live_select
 };
