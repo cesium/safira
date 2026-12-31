@@ -19,7 +19,13 @@
       <.sponsor_card :for={sponsor <- tier.companies} sponsor={sponsor} tier={tier} />
     </div>
   </.tier_section>
-  <.partners />
+  <.partners_section
+    id="partners"
+    class="scroll-mt-10 pb-20"
+    panel_class="h-50 max-w-132.5 text-3xl"
+    row_class="justify-center gap-x-32 gap-y-10 px-7.5"
+    logo_class="h-48"
+  />
 
   <div class="pt-12.5">
     <.sponsor_us />

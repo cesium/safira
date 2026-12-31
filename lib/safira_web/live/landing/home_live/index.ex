@@ -16,15 +16,20 @@ defmodule SafiraWeb.Landing.HomeLive.Index do
         do: Enum.shuffle(Activities.list_highlighted_speakers()),
         else: []
 
+    tiers =
+      if Event.get_feature_flag("sponsors_enabled"),
+        do: Companies.list_tiers_with_companies(),
+        else: []
+
     {:ok,
      socket
      |> assign(:current_page, :home)
-     |> assign(:tiers, Companies.list_tiers_with_companies())
+     |> assign(:tiers, tiers)
      |> assign(:event_start_date, Event.get_event_start_date())
      |> assign(:event_end_date, Event.get_event_end_date())
      |> assign(:speakers, speakers)
      |> assign(:has_enough_speakers?, length(speakers) >= @min_highlighted_speakers)
-     |> assign(:has_sponsors?, Companies.get_companies_count() > 0)
+     |> assign(:has_sponsors?, tiers != [])
      |> assign(
        :has_schedule?,
        Event.get_feature_flag("schedule_enabled") and Activities.get_activities_count() > 0

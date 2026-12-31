@@ -77,6 +77,16 @@ defmodule Safira.CompaniesTest do
       assert Companies.list_tiers() == [tier]
     end
 
+    test "list_tiers_with_companies/0 leaves out tiers without companies" do
+      tier = tier_fixture()
+      tier_fixture()
+      company = company_fixture(%{"tier_id" => tier.id})
+
+      assert [listed_tier] = Companies.list_tiers_with_companies()
+      assert listed_tier.id == tier.id
+      assert Enum.map(listed_tier.companies, & &1.id) == [company.id]
+    end
+
     test "get_tier!/1 returns the tier with given id" do
       tier = tier_fixture()
       assert Companies.get_tier!(tier.id) == tier

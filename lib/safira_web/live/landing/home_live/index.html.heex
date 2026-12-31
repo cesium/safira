@@ -20,8 +20,6 @@
       />
     </div>
     <.speakers :if={@has_enough_speakers?} speakers={@speakers} />
-    <div :if={@has_sponsors?} class="px-6.5 md:px-15">
-      <.sponsors tiers={@tiers} />
-    </div>
+    <.sponsors :if={@has_sponsors?} tiers={@tiers} />
   </div>
 </.overlay>
