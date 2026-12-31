@@ -9,10 +9,13 @@ defmodule Safira.Contest.Badge do
   @required_fields ~w(name description begin end tokens entries category_id)a
   @optional_fields ~w(image counts_for_day givable is_checkpoint)a
 
-  @derive {
-    Flop.Schema,
-    filterable: [:name], sortable: [:name, :id], default_limit: 30
-  }
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name],
+    sortable: [:name, :id],
+    default_limit: 30
+  ]
 
   schema "badges" do
     field :name, :string

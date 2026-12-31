@@ -10,21 +10,26 @@ defmodule Safira.Contest.BadgeRedeem do
   @required_fields ~w(badge_id attendee_id)a
   @optional_fields ~w(redeemed_by_id)a
 
-  @derive {Flop.Schema,
-           filterable: [:badge_id, :attendee_id, :redeemed_by_id, :name, :attendee_name],
-           sortable: [:inserted_at, :updated_at, :id],
-           default_limit: 10,
-           max_limit: 50,
-           join_fields: [
-             name: [
-               binding: :badge,
-               field: :name
-             ],
-             attendee_name: [
-               binding: :user,
-               field: :name
-             ]
-           ]}
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:badge_id, :attendee_id, :redeemed_by_id, :name, :attendee_name],
+    sortable: [:inserted_at, :updated_at, :id],
+    default_limit: 10,
+    max_limit: 50,
+    join_fields: [
+      name: [
+        binding: :badge,
+        ecto_type: :string,
+        field: :name
+      ],
+      attendee_name: [
+        binding: :user,
+        ecto_type: :string,
+        field: :name
+      ]
+    ]
+  ]
 
   schema "badge_redeems" do
     belongs_to :badge, Badge

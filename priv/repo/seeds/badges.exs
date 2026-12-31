@@ -43,7 +43,7 @@ defmodule Safira.Repo.Seeds.Badges do
   end
 
   def seed_badges do
-    category = Repo.one(BadgeCategory, name: "General")
+    category = Repo.get_by!(BadgeCategory, name: "General")
     {:ok, begin_time} = DateTime.from_unix(:erlang.system_time(:second))
     {:ok, end_time} = DateTime.from_unix(:erlang.system_time(:second) + 400_000)
     attendees = Repo.all(Attendee)

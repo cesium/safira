@@ -7,7 +7,12 @@ defmodule Safira.Companies.Tier do
   @required_fields ~w(name priority)a
   @optional_fields ~w(full_cv_access)a
 
-  @derive {Flop.Schema, sortable: [:priority], filterable: []}
+  use Flop.Schema
+
+  @flop_options [
+    sortable: [:priority],
+    filterable: []
+  ]
 
   schema "tiers" do
     field :name, :string

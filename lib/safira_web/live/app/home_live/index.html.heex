@@ -58,8 +58,7 @@
             index == @user_level && "border-2 bg-accent/10 border-accent text-accent"
           ]}>
             <%= if index == @user_level do %>
-              <span class="absolute inset-0 rounded-full shadow-[0px_0px_20px_2px] shadow-accent animate-pulse">
-              </span>
+              <span class="absolute inset-0 rounded-full shadow-[0px_0px_20px_2px] shadow-accent animate-pulse"></span>
             <% end %>
             <%= if index < @user_level do %>
               <.icon name="fa-check-solid" class="size-4 sm:size-5 stroke-2 text-light" />

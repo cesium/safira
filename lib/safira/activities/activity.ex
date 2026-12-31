@@ -9,8 +9,9 @@ defmodule Safira.Activities.Activity do
   @required_fields ~w(title date time_start time_end)a
   @optional_fields ~w(description category_id location has_enrolments max_enrolments enrolment_count)a
 
-  @derive {
-    Flop.Schema,
+  use Flop.Schema
+
+  @flop_options [
     filterable: [:title],
     sortable: [:title, :timestamp, :id],
     default_limit: 11,
@@ -23,7 +24,7 @@ defmodule Safira.Activities.Activity do
       order_by: [:timestamp, :id],
       order_directions: [:asc, :asc]
     }
-  }
+  ]
 
   schema "activities" do
     field :title, :string

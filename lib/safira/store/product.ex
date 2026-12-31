@@ -7,10 +7,13 @@ defmodule Safira.Store.Product do
   @required_fields ~w(name description price stock max_per_user)a
   @optional_fields ~w(image)a
 
-  @derive {
-    Flop.Schema,
-    filterable: [:name], sortable: [:name, :price, :stock], default_limit: 11
-  }
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name],
+    sortable: [:name, :price, :stock],
+    default_limit: 11
+  ]
 
   schema "products" do
     field :name, :string

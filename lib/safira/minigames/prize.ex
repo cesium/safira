@@ -7,10 +7,13 @@ defmodule Safira.Minigames.Prize do
   @required_fields ~w(name stock)a
   @optional_fields ~w(image)a
 
-  @derive {
-    Flop.Schema,
-    filterable: [:name], sortable: [:name, :stock, :id], default_limit: 11
-  }
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name],
+    sortable: [:name, :stock, :id],
+    default_limit: 11
+  ]
 
   schema "prizes" do
     field :name, :string

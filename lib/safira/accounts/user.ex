@@ -11,8 +11,9 @@ defmodule Safira.Accounts.User do
   @required_fields ~w(name email handle password type)a
   @optional_fields ~w(confirmed_at allows_marketing)a
 
-  @derive {
-    Flop.Schema,
+  use Flop.Schema
+
+  @flop_options [
     filterable: [:name],
     sortable: [:name, :tokens, :entries, :inserted_at, :id],
     default_limit: 8,
@@ -30,7 +31,7 @@ defmodule Safira.Accounts.User do
         ecto_type: :integer
       ]
     ]
-  }
+  ]
 
   schema "users" do
     field :name, :string
