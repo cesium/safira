@@ -70,7 +70,7 @@ defmodule Safira.MixProject do
       {:earmark, "~> 1.4.50"},
 
       # frontend
-      {:tailwind, "~> 0.5.2", runtime: Mix.env() == :dev},
+      {:tailwind, "~> 0.5.3", runtime: Mix.env() == :dev},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
