@@ -6,7 +6,6 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
   import SafiraWeb.Landing.Components.SponsorTiers
 
   alias Safira.Uploaders
-  alias SafiraWeb.Config
 
   attr :tiers, :list, required: true
 
@@ -95,38 +94,6 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
     """
   end
 
-  def partners(assigns) do
-    assigns = assign(assigns, :partners, Config.event_partners())
-
-    ~H"""
-    <section id="partners" class="scroll-mt-10 overflow-hidden bg-blue-landing-darker pb-20">
-      <div class="relative mx-auto h-50 w-full max-w-132.5">
-        <img
-          src="/images/sponsors/partners-metaballs.webp"
-          alt=""
-          class="pointer-events-none absolute inset-0 size-full object-cover select-none"
-        />
-        <.partners_heading class="relative pt-16 text-center text-3xl" />
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-x-32 gap-y-10 px-7.5">
-        <.link
-          :for={partner <- @partners}
-          href={partner.url}
-          target="_blank"
-          rel="noreferrer"
-          class="opacity-90 transition-opacity hover:opacity-100"
-        >
-          <img
-            src={"/images/partners/#{partner.logo}"}
-            alt={partner.name}
-            class={partner_logo_size(partner.logo)}
-          />
-        </.link>
-      </div>
-    </section>
-    """
-  end
-
   def sponsor_us(assigns) do
     ~H"""
     <section class="mx-auto flex max-w-150 flex-col items-center gap-4 text-center">
@@ -160,11 +127,6 @@ defmodule SafiraWeb.Landing.SponsorsLive.Components.Sponsors do
 
   defp logo_class(:gold), do: "max-h-25 w-50 md:h-25"
   defp logo_class(_), do: "max-h-20 w-40 md:h-20"
-
-  defp partner_logo_size("eeum.svg"), do: "h-45 w-50"
-  defp partner_logo_size("ipdj.svg"), do: "h-48 w-36"
-  defp partner_logo_size("wumrm.svg"), do: "h-52 w-38"
-  defp partner_logo_size(_), do: "h-45 w-auto"
 
   defp tab_gradient(:gold), do: "from-gold to-gold-shade"
   defp tab_gradient(:silver), do: "from-silver to-silver-shade"
