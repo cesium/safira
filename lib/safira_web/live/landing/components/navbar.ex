@@ -129,7 +129,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
               "pointer-events-auto font-pixel text-base text-white transition-colors duration-75 ease-in",
               if(page.key == @current_page,
                 do:
-                  "relative after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:bg-white/60 after:blur-sm",
+                  "relative after:absolute after:top-full after:left-1/2 after:-z-10 after:-mt-2.5 after:h-5 after:w-20 after:-translate-x-1/2 after:bg-radial after:from-white/20 after:to-transparent after:to-70%",
                 else: "opacity-70 hover:text-accent"
               )
             ]}
@@ -138,7 +138,7 @@ defmodule SafiraWeb.Landing.Components.Navbar do
             <.icon
               :if={page.key == @current_page}
               name="fa-circle-solid"
-              class="absolute -bottom-2.5 left-1/2 size-1.5 -translate-x-1/2"
+              class="absolute -bottom-2.5 left-1/2 size-1 -translate-x-1/2"
             />
           </.link>
         </div>
