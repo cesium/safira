@@ -2,10 +2,9 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
   use SafiraWeb, :live_component
 
   alias Safira.Contest
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.{Table, TableSearch}
-
-  on_mount {SafiraWeb.StaffRoles, index: %{"badges" => ["revoke"]}}
 
   @limit 5
 
@@ -97,17 +96,22 @@ defmodule SafiraWeb.Backoffice.BadgeLive.RedeemLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    badge_redeem = Contest.get_badge_redeem!(id)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"badges" => ["revoke"]}) do
+      badge_redeem = Contest.get_badge_redeem!(id)
 
-    case Contest.revoke_badge_redeem_from_attendee(id) do
-      {:ok, _} ->
-        {:noreply, stream_delete(socket, :redeems, badge_redeem)}
+      case Contest.revoke_badge_redeem_from_attendee(id) do
+        {:ok, _} ->
+          {:noreply, stream_delete(socket, :redeems, badge_redeem)}
 
-      {:error, _, _, _} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, gettext("Failed to revoke the badge redeem."))
-         |> push_patch(to: ~p"/dashboard/badges/#{socket.assigns.badge.id}/redeems")}
+        {:error, _, _, _} ->
+          {:noreply,
+           socket
+           |> put_flash(:error, gettext("Failed to revoke the badge redeem."))
+           |> push_patch(to: ~p"/dashboard/badges/#{socket.assigns.badge.id}/redeems")}
+      end
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
   end
 

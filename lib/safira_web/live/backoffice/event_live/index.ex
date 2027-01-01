@@ -6,10 +6,17 @@ defmodule SafiraWeb.Backoffice.EventLive.Index do
   alias Safira.Teams
 
   on_mount {SafiraWeb.StaffRoles,
-            show: %{"event" => ["show"]},
+            index: %{"event" => ["show"]},
             edit: %{"event" => ["edit"]},
+            credentials: %{"event" => ["generate_credentials"]},
+            faqs: %{"event" => ["show"]},
             faqs_edit: %{"event" => ["edit_faqs"]},
-            faqs_new: %{"event" => ["edit_faqs"]}}
+            faqs_new: %{"event" => ["edit_faqs"]},
+            teams: %{"event" => ["show"]},
+            teams_new: %{"event" => ["edit"]},
+            teams_edit: %{"event" => ["edit"]},
+            teams_members: %{"event" => ["edit"]},
+            teams_members_edit: %{"event" => ["edit"]}}
 
   @impl true
   def mount(_params, _session, socket) do

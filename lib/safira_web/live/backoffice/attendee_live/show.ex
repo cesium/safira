@@ -4,7 +4,11 @@ defmodule SafiraWeb.Backoffice.AttendeeLive.Show do
   alias Safira.Accounts
 
   on_mount {SafiraWeb.StaffRoles,
-            show: %{"attendees" => ["show"]}, edit: %{"attendees" => ["edit"]}}
+            show: %{"attendees" => ["show"]},
+            tokens_edit: %{"attendees" => ["edit"]},
+            eligibility_edit: %{"attendees" => ["edit"]},
+            redeem: %{"badges" => ["revoke"]},
+            credential: %{"attendees" => ["edit"]}}
 
   def mount(_params, _session, socket) do
     {:ok, socket |> assign(:current_page, :attendees)}

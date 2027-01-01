@@ -3,6 +3,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.Index do
 
   alias Safira.Activities
   alias Safira.Uploaders
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.{EnsurePermissions, Table, TableSearch}
 
@@ -79,9 +80,14 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.SpeakerLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    speaker = Activities.get_speaker!(id)
-    {:ok, _} = Activities.delete_speaker(speaker)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"schedule" => ["edit"]}) do
+      speaker = Activities.get_speaker!(id)
+      {:ok, _} = Activities.delete_speaker(speaker)
 
-    {:noreply, stream_delete(socket, :speakers, speaker)}
+      {:noreply, stream_delete(socket, :speakers, speaker)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

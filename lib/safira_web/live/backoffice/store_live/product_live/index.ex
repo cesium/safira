@@ -3,6 +3,7 @@ defmodule SafiraWeb.Backoffice.ProductLive.Index do
 
   alias Safira.Store
   alias Safira.Store.Product
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Table
   import SafiraWeb.Components.TableSearch
@@ -54,9 +55,14 @@ defmodule SafiraWeb.Backoffice.ProductLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    product = Store.get_product!(id)
-    {:ok, _} = Store.delete_product(product)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"products" => ["delete"]}) do
+      product = Store.get_product!(id)
+      {:ok, _} = Store.delete_product(product)
 
-    {:noreply, stream_delete(socket, :products, product)}
+      {:noreply, stream_delete(socket, :products, product)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

@@ -3,12 +3,16 @@ defmodule SafiraWeb.Backoffice.PrizeLive.Index do
 
   alias Safira.Minigames
   alias Safira.Minigames.Prize
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Table
   import SafiraWeb.Components.TableSearch
 
   on_mount {SafiraWeb.StaffRoles,
-            index: %{"minigames" => ["show"]}, new: %{"minigames" => ["edit"]}}
+            index: %{"minigames" => ["show"]},
+            new: %{"minigames" => ["edit"]},
+            edit: %{"minigames" => ["edit"]},
+            daily: %{"minigames" => ["edit"]}}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -58,9 +62,14 @@ defmodule SafiraWeb.Backoffice.PrizeLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    prize = Minigames.get_prize!(id)
-    {:ok, _} = Minigames.delete_prize(prize)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"minigames" => ["edit"]}) do
+      prize = Minigames.get_prize!(id)
+      {:ok, _} = Minigames.delete_prize(prize)
 
-    {:noreply, stream_delete(socket, :prizes, prize)}
+      {:noreply, stream_delete(socket, :prizes, prize)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 end

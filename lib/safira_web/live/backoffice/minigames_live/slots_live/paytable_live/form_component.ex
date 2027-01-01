@@ -5,6 +5,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
 
   alias Safira.Contest
   alias Safira.Minigames
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Forms
 
@@ -117,22 +118,27 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.SlotsPaytable.FormComponent do
 
   @impl true
   def handle_event("delete-entry", %{"id" => id}, socket) do
-    entries = socket.assigns.entries
-    # Find the entry to delete in the entries list
-    entry = Enum.find(entries, fn {entry_id, _, _} -> entry_id == id end) |> elem(1)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"minigames" => ["edit"]}) do
+      entries = socket.assigns.entries
+      # Find the entry to delete in the entries list
+      entry = Enum.find(entries, fn {entry_id, _, _} -> entry_id == id end) |> elem(1)
 
-    # If the entry has an id, delete it from the database
-    if entry.id != nil do
-      Minigames.delete_slots_paytable(entry)
+      # If the entry has an id, delete it from the database
+      if entry.id != nil do
+        Minigames.delete_slots_paytable(entry)
+      end
+
+      nothing_probability = calculate_nothing_probability(entries)
+
+      # Remove the entry from the list
+      {:noreply,
+       socket
+       |> assign(entries: Enum.reject(entries, fn {entry_id, _, _} -> entry_id == id end))
+       |> assign(nothing_probability: nothing_probability)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
-
-    nothing_probability = calculate_nothing_probability(entries)
-
-    # Remove the entry from the list
-    {:noreply,
-     socket
-     |> assign(entries: Enum.reject(entries, fn {entry_id, _, _} -> entry_id == id end))
-     |> assign(nothing_probability: nothing_probability)}
   end
 
   @impl true

@@ -7,6 +7,7 @@ defmodule SafiraWeb.Backoffice.ChallengeLive.Index do
   alias Safira.Minigames
 
   alias SafiraWeb.Helpers
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.Table
   import SafiraWeb.Components.TableSearch
@@ -59,10 +60,15 @@ defmodule SafiraWeb.Backoffice.ChallengeLive.Index do
 
   @impl true
   def handle_event("delete", %{"id" => id}, socket) do
-    challenge = Challenges.get_challenge!(id)
-    {:ok, _} = Challenges.delete_challenge(challenge)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"challenges" => ["delete"]}) do
+      challenge = Challenges.get_challenge!(id)
+      {:ok, _} = Challenges.delete_challenge(challenge)
 
-    {:noreply, stream_delete(socket, :challenges, challenge)}
+      {:noreply, stream_delete(socket, :challenges, challenge)}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
+    end
   end
 
   @impl true

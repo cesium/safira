@@ -18,13 +18,6 @@ defmodule SafiraWeb.Components.EnsurePermissions do
   end
 
   def verify_permissions(user, permissions) do
-    user_permissions = user.staff.role.permissions
-
-    scope_key = Map.keys(permissions) |> List.first()
-    scope_value = Map.get(permissions, scope_key, [])
-
-    values = Map.get(user_permissions, scope_key, [])
-
-    Enum.all?(scope_value, fn x -> Enum.member?(values, x) end)
+    SafiraWeb.StaffRoles.has_permission?(user, permissions)
   end
 end

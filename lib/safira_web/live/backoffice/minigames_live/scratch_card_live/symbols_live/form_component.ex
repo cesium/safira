@@ -4,6 +4,7 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.FormComponent do
 
   alias Safira.Minigames
   alias Safira.Minigames.ScratchCardSymbol
+  alias SafiraWeb.StaffRoles
 
   @impl true
   def render(assigns) do
@@ -132,15 +133,21 @@ defmodule SafiraWeb.Backoffice.MinigamesLive.ScratchCardSymbols.FormComponent do
 
   @impl true
   def handle_event("delete-symbol", %{"id" => id}, socket) do
-    symbols = socket.assigns.symbols
-    symbol = Enum.find(symbols, fn {symbol_id, _, _} -> symbol_id == id end) |> elem(1)
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"minigames" => ["edit"]}) do
+      symbols = socket.assigns.symbols
+      symbol = Enum.find(symbols, fn {symbol_id, _, _} -> symbol_id == id end) |> elem(1)
 
-    if symbol.id != nil do
-      Minigames.delete_scratch_card_symbol(symbol)
+      if symbol.id != nil do
+        Minigames.delete_scratch_card_symbol(symbol)
+      end
+
+      {:noreply,
+       socket
+       |> assign(symbols: Enum.reject(symbols, fn {symbol_id, _, _} -> symbol_id == id end))}
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
-
-    {:noreply,
-     socket |> assign(symbols: Enum.reject(symbols, fn {symbol_id, _, _} -> symbol_id == id end))}
   end
 
   @impl true

@@ -12,14 +12,16 @@
             <.icon name="hero-shield-exclamation" class="w-5 h-5" />
           </.button>
         </.link>
-        <.link patch={~p"/dashboard/attendees/#{@attendee.id}/redeem"}>
-          <.button>
-            <.icon name="hero-check-badge" class="w-5 h-5" />
-          </.button>
-        </.link>
         <.link patch={~p"/dashboard/attendees/#{@attendee.id}/credential"}>
           <.button>
             <.icon name="hero-qr-code" class="w-5 h-5" />
+          </.button>
+        </.link>
+      </.ensure_permissions>
+      <.ensure_permissions user={@current_user} permissions={%{"badges" => ["revoke"]}}>
+        <.link patch={~p"/dashboard/attendees/#{@attendee.id}/redeem"}>
+          <.button>
+            <.icon name="hero-check-badge" class="w-5 h-5" />
           </.button>
         </.link>
       </.ensure_permissions>

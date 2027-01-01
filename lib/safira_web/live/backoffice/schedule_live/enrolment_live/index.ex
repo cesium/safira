@@ -3,6 +3,7 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
 
   alias Safira.Accounts
   alias Safira.Activities
+  alias SafiraWeb.StaffRoles
 
   import SafiraWeb.Components.{EnsurePermissions, Table, TableSearch}
 
@@ -89,16 +90,21 @@ defmodule SafiraWeb.Backoffice.ScheduleLive.EnrolmentLive.Index do
         %{"activity_id" => activity_id, "attendee_id" => attendee_id},
         socket
       ) do
-    case Activities.unenrol(activity_id, attendee_id) do
-      {:ok, _} ->
-        {:noreply,
-         stream_delete(socket, :enrolled_attendees, Accounts.get_attendee!(attendee_id))}
+    if StaffRoles.has_permission?(socket.assigns.current_user, %{"enrolments" => ["edit"]}) do
+      case Activities.unenrol(activity_id, attendee_id) do
+        {:ok, _} ->
+          {:noreply,
+           stream_delete(socket, :enrolled_attendees, Accounts.get_attendee!(attendee_id))}
 
-      {:error, _, _, _} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, gettext("Unable to remove the enrolment"))
-         |> push_patch(to: ~p"/dashboard/schedule/activities/#{activity_id}/enrolments")}
+        {:error, _, _, _} ->
+          {:noreply,
+           socket
+           |> put_flash(:error, gettext("Unable to remove the enrolment"))
+           |> push_patch(to: ~p"/dashboard/schedule/activities/#{activity_id}/enrolments")}
+      end
+    else
+      {:noreply,
+       put_flash(socket, :error, gettext("You are not authorized to perform this action."))}
     end
   end
 
